@@ -8,6 +8,6 @@ Site édité par Julien Rude. Il n'est ni produit ni validé par les candidats, 
 - [Édouard Philippe](https://www.edouardphilippe.fr/programme), première version, suite annoncée pour janvier 2027 ;
 - [Dominique de Villepin](https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html).
 
-Les candidats sont présentés par ordre alphabétique, avec les mêmes thèmes. L'onglet « Plaidoyer », propre à Jean-Luc Mélenchon, est le seul à défendre un point de vue.
+Les candidats sont présentés par ordre alphabétique, avec les mêmes thèmes. Les onglets « Plaidoyer », un par candidat, sont les seuls à défendre un point de vue.
 
 Tout le site tient dans `index.html`, sans installation ni étape de construction. La police Archivo est distribuée sous licence SIL Open Font License (`OFL.txt`).
