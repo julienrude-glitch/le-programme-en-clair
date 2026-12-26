@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Le programme en clair : Jean-Luc Mélenchon 2027</title>
-<meta name="description" content="Un site indépendant pour explorer le programme de Jean-Luc Mélenchon : 1 066 mesures résumées, le budget annoncé, les critiques et les réponses.">
+<title>Le programme en clair : présidentielle 2027</title>
+<meta name="description" content="Un site indépendant pour explorer et comparer les programmes de Jean-Luc Mélenchon, Édouard Philippe et Dominique de Villepin : mesures résumées, budget, critiques.">
 <link rel="canonical" href="https://julienrude-glitch.github.io/le-programme-en-clair/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le programme en clair">
-<meta property="og:title" content="Le programme en clair : Jean-Luc Mélenchon 2027"><meta property="og:description" content="Un site indépendant pour explorer le programme de Jean-Luc Mélenchon : 1 066 mesures résumées, le budget annoncé, les critiques et les réponses."><meta property="og:url" content="https://julienrude-glitch.github.io/le-programme-en-clair/">
-<meta property="og:image" content="https://julienrude-glitch.github.io/le-programme-en-clair/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Le programme en clair, avec six affiches : écologie, économie, social, savoirs, démocratie, monde">
+<meta property="og:title" content="Le programme en clair : présidentielle 2027"><meta property="og:description" content="Un site indépendant pour explorer et comparer les programmes de Jean-Luc Mélenchon, Édouard Philippe et Dominique de Villepin : mesures résumées, budget, critiques."><meta property="og:url" content="https://julienrude-glitch.github.io/le-programme-en-clair/">
+<meta property="og:image" content="https://julienrude-glitch.github.io/le-programme-en-clair/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Le programme en clair : choisir entre Jean-Luc Mélenchon, Édouard Philippe et Dominique de Villepin">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <style>
@@ -22,7 +22,17 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
 #nav{position:sticky;top:0;z-index:3;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:max(6px,calc((100vw - 1200px)/2 - 14px),calc(4vw - 14px))}
 #nav a{flex:none;padding:13px 14px 10px;text-decoration:none;border-bottom:3px solid transparent}#nav a:hover{text-decoration:underline}#nav a[aria-current]{border-color:var(--ink);font-weight:650}#nav a:focus-visible{outline-offset:-4px}
-.v,#mes{display:none}[data-v=mesures] #mes,[data-v=budget] #budget,[data-v=evolution] #evolution,[data-v=debat] #debat,[data-v=defense] #defense,[data-v=methode] #methode{display:block}
+.v,#mes{display:none}[data-v=mesures] #mes,.v.on{display:block}.v{scroll-margin-top:400px}
+#sub{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding:12px max(12px,calc((100vw - 1200px)/2 - 4px),calc(4vw - 4px)) 0}#sub a{flex:none;min-height:44px;padding:10px 12px;text-decoration:none;border-radius:12px;line-height:24px}#sub a:hover{text-decoration:underline}#sub a[aria-current]{background:var(--sun);font-weight:650}#sub b{flex:none;padding:10px 12px 10px 4px;line-height:24px}
+#sub:not([hidden])~* #top.home{padding-top:20px}
+#choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:32px}
+.ca{display:flex;flex-direction:column;border:1px solid var(--soft);border-radius:18px;padding:20px 22px 18px;text-decoration:none;transition:background .15s,color .15s}.ca b{font-weight:750;font-size:clamp(34px,3.7vw,50px);line-height:1;font-stretch:85%;letter-spacing:-.01em}.ca b small{display:block;font-size:19px;font-weight:500;font-stretch:100%;letter-spacing:0;margin-bottom:4px;line-height:1.2}.ca span{display:block;margin-top:14px;line-height:1.4}.ca u{margin-top:auto;padding-top:18px;font-weight:650;text-underline-offset:4px}.ca:hover{background:var(--ink);color:var(--bg)}
+.pt{color:var(--soft);font-size:15px;margin-top:12px}
+.suj h3{font-size:16px;color:var(--c);margin:18px 0 8px}.suj div{display:flex;flex-wrap:wrap;gap:8px}.suj a{min-height:44px;padding:9px 14px;border:1px solid var(--c);color:var(--c);border-radius:12px;text-decoration:none}.suj a:hover{background:var(--c);color:var(--bg)}
+#sujets{padding-top:34px}#sujets h2{font-size:clamp(24px,2.6vw,32px)}#sujets .suj,#cible .suj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 36px}
+#cible{margin-top:20px}#cible label{display:block;margin-bottom:6px;color:var(--soft)}#cible select{font:inherit;font-weight:650;color:inherit;background:var(--field);border:1px solid var(--soft);border-radius:12px;height:48px;padding:0 12px;width:100%;max-width:420px}
+.col{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 36px;margin-top:26px}.col>div{border-top:3px solid var(--c);padding-top:12px}.col h3{font-size:22px;margin-bottom:6px}.col ul{list-style:none;margin:0;padding:0}.col li a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.42}.col li a:hover{text-decoration:underline}.col .tt{display:inline-block;padding:12px 0;color:var(--c)}
+.no{font-size:14px;color:var(--soft);white-space:nowrap;margin-left:4px}.se>h3+.th{color:var(--c)}
 #top{padding-bottom:0}#top p{margin-top:10px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}#top:not(.home) .row{margin-top:0}
 .row input{flex:1 1 240px;height:46px;padding:0 14px;border:1px solid var(--soft);background:var(--field);border-radius:12px}
@@ -64,7 +74,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 .at{border-top:1px solid var(--line)}.at:last-child{border-bottom:1px solid var(--line)}.at summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;font-size:18px;font-weight:650;line-height:1.3}
 .at summary::-webkit-details-marker{display:none}.at summary::after{content:"+";font-size:26px;line-height:1;color:var(--c);flex:none;width:24px;text-align:center}.at[open] summary::after{content:"–"}.at summary:hover{color:var(--c)}
 .at>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 44px;padding:4px 0 26px}.at strong{display:block;margin-bottom:6px;color:var(--soft)}.at div div:last-child strong{color:var(--c)}.at small{display:block;font-size:14px;margin-top:10px}
-#methode h2{margin-bottom:16px}#methode p+p{margin-top:12px}
+#methode h2{margin-bottom:16px}#methode h3{font-size:21px;margin:28px 0 8px}#methode p+p{margin-top:12px}
 #ask{position:fixed;right:max(16px,calc((100vw - 1200px)/2));bottom:16px;z-index:4;height:50px;padding:0 20px;border:2px solid var(--bg);border-radius:14px;background:var(--ink);color:var(--bg);font-weight:650}body{padding-bottom:84px}
 #bot{position:fixed;right:16px;bottom:16px;z-index:4;width:420px;height:min(680px,calc(100dvh - 80px));background:var(--bg);border:1px solid var(--soft);border-radius:18px;overflow:hidden;box-shadow:0 12px 40px #0003;display:flex;flex-direction:column}
 #bot header{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px;border-bottom:1px solid var(--line)}#bot h2{font-size:19px;flex:1}#bot header button{height:44px;border:0;background:none;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
@@ -77,57 +87,104 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 @media(max-width:820px){#bot{inset:0;width:auto;height:100dvh;border:0;border-radius:0}#corps.th{display:block}#toc{top:48px;z-index:2;background:var(--bg);margin:-22px -16px 18px;padding:0 16px;border-bottom:1px solid var(--line);max-height:calc(100vh - 60px)}
 #toc>button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;min-height:48px;border:0;background:none;padding:8px 0;text-align:left;font-weight:650;line-height:1.25;color:var(--c)}#toc>button::after{content:"Sommaire";font-weight:400;text-decoration:underline;flex:none}#toc>div{display:none;padding-bottom:14px}#toc.on>div{display:block}#toc.on>button::after{content:"Fermer"}
 .two,.at>div{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:821px){.home #intro{text-align:center;padding-top:20px}.home h1{font-size:clamp(46px,5.6vw,72px);font-stretch:100%;letter-spacing:-.03em}.home #intro p{margin:14px auto 0;font-size:18px;max-width:58ch;text-wrap:balance}.home .row{max-width:820px;margin:28px auto 0}.home .row>*{height:50px!important}#idea{justify-content:center}}
+@media(max-width:820px){#sub b{display:none}}
+@media(max-width:600px){#choix{gap:10px;margin-top:20px}.ca{padding:14px 16px}.ca b{font-size:30px}.ca b small{font-size:16px;margin-bottom:2px}.ca span{margin-top:6px;font-size:15px}.ca u{padding-top:8px}}
+@media(min-width:821px){.home #intro{text-align:center;padding-top:20px}.home h1{font-size:clamp(46px,5.6vw,72px);font-stretch:100%;letter-spacing:-.03em}#choix{margin-top:36px}.home #intro p{margin:14px auto 0;font-size:18px;max-width:58ch;text-wrap:balance}.home .row{max-width:820px;margin:28px auto 0}.home .row>*{height:50px!important}#idea{justify-content:center}}
 @media(max-width:600px){#top.home{padding-top:18px}#top.home p{font-size:15px;line-height:1.4}.row{margin-top:14px;gap:8px}.row input{flex-basis:100%}.row .bt{flex:1}
 .panel{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;gap:8px}.af{aspect-ratio:auto;height:138px;border-radius:12px;padding:8px 8px 0}.af b{font-size:16px}.af small{font-size:13px;margin-top:2px}.af svg{width:calc(100% + 16px);margin:0 -8px}
 .cmp{grid-template-columns:minmax(0,1fr)}.cmp.h{display:none}.cmp [data-l]::before{content:attr(data-l) " : ";font-weight:400;color:var(--soft)}.ic button{width:36px;padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{#ask,#bot{display:none!important}body{padding:0}#intro{display:block!important}:root{color-scheme:light}#nav,.row,#tabs,#act,.ic,#toc,.pas,#dit,.panel,#idea{display:none!important}#top.home{background:none}#corps.th{display:block}.m,.se>h3{break-inside:avoid}.band{padding:0 0 12px}}
+@media print{#ask,#bot{display:none!important}body{padding:0}#intro{display:block!important}:root{color-scheme:light}#nav,#sub,#choix,#sujets,.row,#tabs,#act,.ic,#toc,.pas,#dit,.panel,#idea{display:none!important}#top.home{background:none}#corps.th{display:block}.m,.se>h3{break-inside:avoid}.band{padding:0 0 12px}}
 </style></head><body data-v="mesures">
-<nav id="nav" aria-label="Rubriques"><a href="#mesures">Les mesures</a><a href="#budget">Budget 2027</a><a href="#evolution">Depuis 2022</a><a href="#debat">Ce qui fait débat</a><a href="#defense">Plaidoyer</a><a href="#methode">Méthode</a></nav>
+<nav id="nav" aria-label="Candidats et pages communes"></nav>
+<nav id="sub" aria-label="Rubriques du candidat" hidden></nav>
 <div id="mes">
 <header class="band home" id="top">
-<div id="intro"><h1>Le programme en clair</h1>
-<p>Les <span id="nb"></span> mesures du programme de <span style="white-space:nowrap">Jean-Luc</span> Mélenchon pour 2027, résumées et classées. Site indépendant, ni édité ni validé par la campagne. Premier tour le 11 avril 2027, second tour le 25 avril.</p></div>
+<div id="intro"></div>
+<div id="choix"></div>
 <div class="row"><input id="q" type="search" placeholder="Chercher : retraite, loyer, IA, eau" aria-label="Chercher dans toutes les mesures" autocomplete="off">
 <button class="bt" id="new" aria-pressed="false">Nouveautés</button><button class="bt" id="fav" aria-pressed="false">Ma sélection (0)</button></div>
 <div id="tabs" role="group" aria-label="Thèmes" hidden></div>
 <div id="aff"><div class="panel" id="panel"></div></div>
 </header>
 <div class="band" id="idea" role="group" aria-label="Recherches fréquentes"></div>
+<section class="band" id="sujets" hidden><h2>Ou comparez les trois sur un sujet</h2><div class="suj"></div></section>
 <main class="band" id="corps" hidden><nav id="toc" aria-label="Sommaire du thème"></nav><div><p id="etat" aria-live="polite"></p>
 <div id="act" hidden><button class="bt" id="copy">Copier la sélection</button><button class="bt" id="print">Version imprimable</button></div><div id="liste"></div></div></main>
 </div>
-<section class="band v" id="budget"><h2>Le budget annoncé pour 2027</h2>
+<section class="band v" id="comparer"><h2>Comparer les programmes</h2><p style="margin-top:12px">Quelques mesures par candidat sur chaque sujet, dans l’ordre alphabétique des noms. Ce choix est fait par le site : touchez une mesure pour la voir dans son chapitre, avec les autres.</p><div id="cible"></div></section>
+<section class="band v" id="budget" data-k="melenchon"><h2>Le budget annoncé pour 2027</h2>
 <p style="margin-top:12px">Chiffres présentés par Jean-Luc Mélenchon et Éric Coquerel le 14 octobre 2026, dans un projet de budget rectificatif. Ils couvrent une seule année. Le chiffrage complet du programme est annoncé pour début 2027.</p>
 <div class="two"><div><div class="big">106,4 Md€</div><p>de recettes supplémentaires</p><div id="rec"></div></div><div><div class="big">81,7 Md€</div><p>de dépenses nouvelles</p><div id="dep"></div></div></div>
 <p style="margin-top:28px">Solde affiché : 24,7 Md€ affectés à la réduction du déficit. Le détail provient de <a href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027">Public Sénat</a>, qui rapporte les chiffres de La France insoumise.</p></section>
-<section class="band v" id="evolution"><h2>Ce qui a bougé depuis 2022</h2><div id="cmp" style="margin-top:22px"></div>
+<section class="band v" id="evolution" data-k="melenchon"><h2>Ce qui a bougé depuis 2022</h2><div id="cmp" style="margin-top:22px"></div>
 <p style="margin-top:18px">Sources : <a href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841">LCP</a>, <a href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme">Public Sénat</a> et le <a href="https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE_0611_PROGRAMME_ST.pdf">dossier de presse</a> de la campagne.</p></section>
-<section class="band v" id="debat"><h2>Ce qui fait débat</h2><div class="two">
+<section class="band v" id="debat" data-k="melenchon"><h2>Ce qui fait débat</h2><div class="two">
 <div class="cr"><h3>Le financement</h3><p>Guillaume Duval juge le programme non financé. Il en estime le coût à plus de 10 points de PIB par an, pour des recettes d’environ 5 points au plus. La campagne défend des estimations de recettes «&nbsp;raisonnables&nbsp;».</p><p><a href="https://www.lagrandeconversation.com/politique/programme-de-jean-luc-melenchon-une-kyrielle-de-promesses-non-financees/">La Grande Conversation, revue de Terra Nova, 7 décembre 2026</a></p></div>
 <div class="cr"><h3>La voie vers la 6e République</h3><p>Le programme veut lancer la Constituante par un référendum fondé sur l’article 11. Des constitutionnalistes jugent cette voie contraire à l’article 89, qui organise la révision de la Constitution.</p><p><a href="https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/">L’Essentiel de l’Éco, 8 novembre 2026</a></p></div>
 <div class="cr"><h3>L’Europe et la dette</h3><p>Modifier les traités et le statut de la BCE suppose l’accord unanime des 27 États. Des économistes voient dans le gel de la dette détenue par la BCE une opération à peu près neutre pour les comptes ; des critiques craignent l’inflation.</p><p><a href="https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/">L’Essentiel de l’Éco, 8 novembre 2026</a></p></div>
 <div class="cr"><h3>La « Nouvelle France »</h3><p>Ce thème structure le récit de la campagne. Marine Le Pen parle de « projet de démantèlement de la France ». Édouard Philippe et Fabien Roussel emploient le terme « communautariste ».</p><p><a href="https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/">L’Essentiel de l’Éco, 8 novembre 2026</a></p></div>
 </div></section>
-<section class="band v" id="defense"><h2>La défense du programme face aux attaques</h2>
-<div class="parti"><b>Plaidoyer</b><p>Cette partie prend parti, contrairement aux autres onglets. Elle résume, sans les citer mot à mot, des attaques fréquentes, puis la réponse des insoumis, tirée de leurs déclarations ou du programme. Reprendre une réponse ne veut pas dire qu’elle est vérifiée : les sources permettent de juger.</p></div>
+<section class="band v" id="defense" data-k="melenchon"><h2>La défense du programme face aux attaques</h2>
+<div class="parti"><b>Plaidoyer</b><p>Cette partie prend parti pour Jean-Luc Mélenchon, contrairement au reste du site. Elle n’a pas d’équivalent pour les autres candidats. Elle résume, sans les citer mot à mot, des attaques fréquentes, puis la réponse des insoumis, tirée de leurs déclarations ou du programme. Reprendre une réponse ne veut pas dire qu’elle est vérifiée : les sources permettent de juger.</p></div>
 <h3>Contre le programme</h3><div id="d1"></div><h3>Contre La France insoumise et son candidat</h3><div id="d2"></div></section>
+<section class="band v" id="philippe-budget" data-k="philippe"><h2>Le budget annoncé</h2>
+<p style="margin-top:12px">Le programme en ligne fixe un cap pour le quinquennat, sans tableau complet des recettes et des dépenses. Voici les montants qu’il donne.</p>
+<div class="two"><div><div class="big">2,5 %</div><p>Déficit public maximal visé en fin de quinquennat, en part de la richesse nationale.</p></div><div><div class="big">150 Md€</div><p>Économies visées, « près de » ce montant : la moitié sur les dépenses sociales, un quart sur l’État et les collectivités, un quart par la croissance.</p></div>
+<div class="cr"><h3>Entreprises</h3><p>50 Md€ d’impôts de production en moins, contre 50 Md€ d’aides publiques supprimées.</p><p><a href="https://www.edouardphilippe.fr/programme/entreprises">Entreprises et industrie</a></p></div>
+<div class="cr"><h3>Impôts et emplois publics</h3><p>Aucun nouvel impôt pendant cinq ans et 250 000 postes de fonctionnaires en moins.</p><p><a href="https://www.edouardphilippe.fr/programme/comptes-publics">Finances publiques</a></p></div>
+<div class="cr"><h3>Climat</h3><p>Un fonds d’adaptation de 2 Md€ par an, par fusion de deux fonds existants.</p><p><a href="https://www.edouardphilippe.fr/programme/adaptation-climatique">Adaptation climatique</a></p></div>
+<div class="cr"><h3>Ce qui manque</h3><p>Nous n’avons relevé ni chiffrage d’ensemble des dépenses nouvelles, ni montant pour la défense.</p></div>
+</div>
+<p style="margin-top:28px">Pour situer ces objectifs parmi ceux des autres candidats : <a href="https://lcp.fr/actualites/faut-il-baisser-d-urgence-le-deficit-ce-qu-en-pensent-les-candidats-a-la-presidentielle">LCP, 24 décembre 2026</a>.</p></section>
+<section class="band v" id="philippe-evolution" data-k="philippe"><h2>Depuis 2022</h2><p style="margin-top:12px">Édouard Philippe n’était pas candidat à l’élection présidentielle de 2022. Il n’y a donc pas de programme précédent à comparer.</p></section>
+<section class="band v" id="philippe-debat" data-k="philippe"><h2>Ce qui fait débat</h2><div class="two">
+<div class="cr"><h3>L’interdiction des syndicats de magistrats</h3><p>Le juriste Nicolas Hervieu et Les Surligneurs jugent cette interdiction contraire à la Constitution et aux traités. Édouard Philippe invoque l’impartialité de la justice.</p><p><a href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-peut-on-interdire-les-syndicats-de-magistrats-comme-le-propose-edouard-philippe">Public Sénat, 13 novembre 2026</a>, <a href="https://lessurligneurs.eu/peut-on-interdire-aux-magistrats-de-se-syndiquer-comme-le-propose-edouard-philippe/">Les Surligneurs, 16 novembre 2026</a></p></div>
+<div class="cr"><h3>La suspension du regroupement familial</h3><p>Selon la professeure de droit public Catherine-Amélie Chassin, supprimer ce dispositif violerait le droit de l’Union européenne. Édouard Philippe propose un moratoire et un protocole ajouté à la Convention européenne des droits de l’homme.</p><p><a href="https://www.boursorama.com/actualite-economique/actualites/presidentielle-ce-qu-il-faut-savoir-du-regroupement-familial-cible-designee-du-centre-et-de-la-droite-3d9c1fed0bc85a20c1642fa93fbe174e">Boursorama, 15 décembre 2026</a></p></div>
+<div class="cr"><h3>Les retraites</h3><p>L’Institut économique Molinari, d’orientation libérale, juge la partie sur la capitalisation trop peu détaillée. Il note aussi que les pensions des fonctionnaires n’y sont pas traitées.</p><p><a href="https://www.institutmolinari.org/2026/10/04/retraites-edouard-philippe-peut-il-vraiment-sauver-le-systeme-2/">Institut Molinari, 4 octobre 2026</a></p></div>
+<div class="cr"><h3>L’écologie</h3><p>Le collectif Nous sommes vivants donne 32 % au programme sur sa propre grille. Il relève que le coût de l’adaptation au climat y apparaît peu.</p><p><a href="https://noussommesvivants.co/programmes-droite-2027-villepin-philippe-le-pen-lisnard-ecologie-entreprises/">Nous sommes vivants, 25 décembre 2026</a></p></div>
+</div></section>
+<section class="band v" id="villepin-budget" data-k="villepin"><h2>Le budget annoncé</h2>
+<p style="margin-top:12px">Le programme en ligne fixe un cap et donne des montants mesure par mesure. Nous n’y avons pas relevé de chiffrage d’ensemble.</p>
+<div class="two"><div><div class="big">2,9 %</div><p>Déficit public visé en 2031, avec une hypothèse de croissance de 0,8 % les premières années.</p></div><div><div class="big">35 Md€</div><p>Environ, par an : niches fiscales et sociales à supprimer en cinq ans.</p></div>
+<div class="cr"><h3>Cotisations et CSG</h3><p>Plus de 200 Md€ de cotisations transférées vers la CSG en dix ans. C’est un transfert, pas une économie.</p><p><a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html">Chapitre 12</a></p></div>
+<div class="cr"><h3>Impôts</h3><p>Neuf impôts à la place de plus de 400 taxes, et retour d’un impôt sur la fortune proche de celui de 2016.</p><p><a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html">Chapitre 5</a>, <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html">chapitre 1</a></p></div>
+<div class="cr"><h3>Dépenses nouvelles chiffrées</h3><p>Par an : 4,5 Md€ pour le climat, 3 Md€ contre les violences faites aux femmes et aux enfants, 1,5 Md€ pour l’agriculture, 5 Md€ pour la recherche en fin de quinquennat.</p><p><a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html">Chapitres 1</a>, <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-7.html">7</a>, <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-21.html">21</a>, <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html">22</a></p></div>
+<div class="cr"><h3>Investissement</h3><p>100 Md€ de plus à mobiliser par un Fonds France, et 15 Md€ par an de capitalisation publique pour les retraites.</p><p><a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-19.html">Chapitres 19</a>, <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html">16</a></p></div>
+</div></section>
+<section class="band v" id="villepin-evolution" data-k="villepin"><h2>Depuis 2022</h2><p style="margin-top:12px">Dominique de Villepin n’était pas candidat à l’élection présidentielle de 2022. Il n’y a donc pas de programme précédent à comparer.</p></section>
+<section class="band v" id="villepin-debat" data-k="villepin"><h2>Ce qui fait débat</h2><div class="two">
+<div class="cr"><h3>Le financement</h3><p>Unidivers rappelle que le nombre de mesures ne prouve ni leur faisabilité ni leur financement. L’Essentiel de l’Éco souligne l’effort à fournir : le déficit atteignait 5,1 % du PIB en 2025.</p><p><a href="https://unidivers.fr/dominique-de-villepin-candidature-presidentielle-programme-parrainages/">Unidivers</a>, <a href="https://lessentieldeleco.fr/9698-dominique-de-villepin-nouveau-candidat-du-en-meme-temps/">L’Essentiel de l’Éco, 21 novembre 2026</a></p></div>
+<div class="cr"><h3>Les 200 € de salaire net en plus</h3><p>Parlons Politique note qu’il s’agit d’une moyenne visée et que le financement n’est pas détaillé. La hausse de la CSG toucherait aussi les retraités et les revenus du capital.</p><p><a href="https://www.parlons-politique.fr/elections/villepin-promet-200-euros-de-plus-par-mois-qui-paiera-le-transfert-et-quels-salaries-en-beneficieront-vraiment_33259/">Parlons Politique, 16 décembre 2026</a></p></div>
+<div class="cr"><h3>L’impôt sur la fortune</h3><p>Un cabinet d’avocats rappelle qu’un barème proche de l’ancien ISF doit être plafonné, selon une décision du Conseil constitutionnel de 2012.</p><p><a href="https://kohenavocats.com/retablir-isf-supprimer-ifi-taxe-zucman-presidentielle-2027-candidats-constitution/">Kohen Avocats, 27 novembre 2026</a></p></div>
+<div class="cr"><h3>L’écologie</h3><p>Le collectif Nous sommes vivants donne 51 % au programme sur sa propre grille. Il salue les mesures sur l’eau et la biodiversité, mais relève un discours descendant et un budget biodiversité peu précisé hors agriculture.</p><p><a href="https://noussommesvivants.co/programme-ecologique-villepin-capacity-score/">Nous sommes vivants, 25 décembre 2026</a></p></div>
+</div></section>
 <section class="band v" id="methode"><h2>Méthode et sources</h2>
-<p>Ce site est indépendant : il n’est ni édité ni validé par Jean-Luc Mélenchon, sa campagne ou La France insoumise. Les mesures sont résumées à partir des 23 chapitres du <a href="https://melenchon2027.fr/programme/livre/">livre en ligne</a>, consulté le 26 décembre 2026. Certains intitulés sont raccourcis. Seul le texte officiel fait foi. L’onglet « Plaidoyer » est le seul à défendre un point de vue.</p>
-<p>La campagne annonce 1&nbsp;069 mesures. Nous en avons relevé 1&nbsp;066 sur le site officiel, en comptant la mesure clé de chaque section et les sous-points ; l’écart de 3 n’est pas expliqué. L’étiquette « Nouveau » n’apparaît que si le dossier de presse, LCP ou Public Sénat présente la mesure comme nouvelle. La campagne annonce 238 mesures nouvelles, soit l’écart avec les 831 de l’édition 2025 : la plupart ne sont donc pas étiquetées ici.</p>
+<p>Ce site n’est ni édité ni validé par les candidats, leurs partis ou leurs campagnes. Les mesures ont été résumées et classées avec l’aide d’une intelligence artificielle, à partir des textes officiels consultés le 26 décembre 2026. Certains intitulés sont raccourcis. Seul le texte officiel fait foi : chaque chapitre y renvoie.</p>
+<h3>Le même traitement pour chacun</h3>
+<p>Les candidats sont toujours présentés dans l’ordre alphabétique de leur nom. Les six thèmes sont les mêmes pour tous. Les rubriques aussi ; quand la matière manque, la rubrique le dit. Le site retient des candidats dont le programme écrit est assez détaillé pour ce travail. Il pourra en accueillir d’autres.</p>
+<p>Une exception : l’onglet « Plaidoyer » n’existe que pour Jean-Luc Mélenchon. Il résume les réponses des insoumis aux attaques. C’est la seule partie du site qui défend un point de vue.</p>
+<h3>Le nombre de mesures ne se compare pas</h3>
+<p>Il dépend de la façon dont chaque texte est découpé. Un programme qui compte plus de lignes n’est pas forcément plus complet.</p>
+<p><b>Jean-Luc Mélenchon : 1&nbsp;066 mesures</b>, tirées des 23 chapitres du <a href="https://melenchon2027.fr/programme/livre/">livre en ligne</a>. La campagne en annonce 1&nbsp;069 ; l’écart de 3 n’est pas expliqué. L’étiquette « Nouveau » n’apparaît que si le dossier de presse, LCP ou Public Sénat présente la mesure comme nouvelle. La campagne annonce 238 mesures nouvelles, soit l’écart avec les 831 de l’édition 2025 : la plupart ne sont donc pas étiquetées ici.</p>
+<p><b>Édouard Philippe : <span id="nbp"></span> mesures</b>, relevées dans les 18 pages thématiques de <a href="https://www.edouardphilippe.fr/programme">son site</a>. C’est une première version : <a href="https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et">Public Sénat</a> parle d’un livret de 142 mesures et d’une suite en janvier 2027, notamment sur la culture, le sport et les institutions. Notre compte est plus élevé parce que nous séparons les mesures regroupées dans une même phrase.</p>
+<p><b>Dominique de Villepin : 258 mesures</b>, soit toutes les propositions numérotées des 25 chapitres de <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html">son programme en ligne</a>. Leur numéro officiel est indiqué. Quatre chapitres abordent des sujets éloignés et sont répartis entre plusieurs thèmes.</p>
+<h3>La comparaison et l’assistant</h3>
+<p>Dans la page « Comparer », nous avons choisi au plus quatre mesures par candidat et par sujet, parmi les plus structurantes. « Aucune mesure relevée » veut dire que nous n’en avons pas trouvé dans les textes consultés, pas que le candidat n’a pas de position.</p>
 <p>L’assistant fonctionne sans intelligence artificielle. Il compare les mots de la question à ceux des mesures et des rubriques, puis affiche les plus proches. Il ne rédige pas de réponse et peut passer à côté d’une mesure formulée autrement.</p>
+<h3>Qui édite ce site</h3>
 <p>Éditeur du site : Julien Rude.</p>
 <p>Ce site n’utilise ni cookie ni mesure d’audience. Les questions et la sélection de mesures restent dans votre navigateur. Le site est hébergé par GitHub, qui peut enregistrer l’adresse IP des visiteurs.</p>
 <p>Dates du scrutin : <a href="https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1">communiqué de l’Élysée du 23 décembre 2026</a>. Dans plusieurs territoires d’outre-mer, le vote a lieu la veille.</p>
 </section>
-<footer class="band" id="pied"><p>Le programme en clair est un site indépendant, édité par Julien Rude. Il n’est ni produit ni validé par Jean-Luc Mélenchon, sa campagne ou La France insoumise. Texte officiel : <a href="https://melenchon2027.fr/programme/livre/">melenchon2027.fr</a>. <a href="#methode">Méthode et sources</a></p></footer>
+<footer class="band" id="pied"><p>Le programme en clair est un site indépendant, édité par Julien Rude. Il n’est ni produit ni validé par Jean-Luc Mélenchon, Édouard Philippe, Dominique de Villepin, leurs partis ou leurs campagnes. Textes officiels : <a href="https://melenchon2027.fr/programme/livre/">melenchon2027.fr</a>, <a href="https://www.edouardphilippe.fr/programme">edouardphilippe.fr</a>, <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html">lafrancehumaniste.fr</a>. <a href="#methode">Méthode et sources</a></p></footer>
 <button id="ask" aria-expanded="false" aria-controls="bot">Poser une question</button>
 <section id="bot" role="dialog" aria-labelledby="bott" hidden><header><h2 id="bott">Assistant (sans IA)</h2><button id="raz" hidden>Effacer</button><button id="ferme">Fermer</button></header>
 <div id="fil" tabindex="0" aria-label="Conversation"></div>
 <form id="envoi"><textarea id="mot" rows="1" maxlength="600" placeholder="Votre question" aria-label="Votre question"></textarea><button class="bt" id="ok" style="height:48px">Envoyer</button></form></section>
 <div id="dit" role="status" hidden></div>
 <script type="text/plain" id="data">
+@ melenchon
 # Écologie|ecologie|Pour une bifurcation écologique et sociale|pour-une-bifurcation-ecologique-et-sociale
 ## Planification écologique|1
 ### La bifurcation écologique pour une société de l’harmonie
@@ -1334,6 +1391,992 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 - Participer à la création d’une grande revue scientifique francophone
 - Créer une université francophone de l’espace
 - Recréer des espaces culturels francophones, comme des scènes nationales
+@ philippe
+# ecologie
+## Énergie|energie
+### Électricité et industrie
+- Lancer huit réacteurs EPR en plus des six déjà prévus, soit quatorze au total
+- Développer les énergies renouvelables à côté du nucléaire, là où elles sont efficaces
+- Électrifier les usages pour sortir du pétrole et du gaz sans peser sur le pouvoir d’achat
+- Accélérer la décarbonation de l’industrie lourde et investir dans la capture du carbone
+- Renforcer le prix du carbone aux frontières européennes
+- Lancer un plan pour la géothermie et le biométhane avec les collectivités et les agriculteurs
+- Financer le nucléaire et les interconnexions européennes par la Banque européenne d’investissement
+### Transports et logement
+- Porter la part du fret ferroviaire à 20 % en fin de quinquennat, contre moins de 10 % aujourd’hui
+- Accorder la même aide à l’achat d’une voiture électrique d’occasion que d’une neuve
+- Faire de la rénovation des logements une priorité et rafraîchir les logements sociaux par des réseaux de froid
+## Adaptation climatique|adaptation-climatique
+### Chaleur, eau et risques
+- Créer un fonds d’adaptation de 2 milliards d’euros par an en fusionnant le fonds Barnier et le Fonds vert
+- Créer un opérateur unique de l’adaptation en fusionnant quatre agences
+- Climatiser les lieux qui accueillent des personnes fragiles, dont les Ehpad
+- Planter davantage d’arbres en ville et lever les règles d’urbanisme qui freinent l’adaptation à la chaleur
+- Lancer un plan baignade : rivières baignables, piscines rénovées, apprentissage de la nage
+- Revoir l’assurance des risques climatiques, notamment les sols argileux et l’érosion du littoral
+- Stocker davantage l’eau et réutiliser 10 % des eaux usées traitées, contre moins de 1 % aujourd’hui
+- Construire en France des avions bombardiers d’eau contre les incendies
+- Créer dans les communes des réserves de volontaires formés aux risques
+- Organiser chaque année une journée nationale d’alerte
+- Former tous les Français aux premiers secours
+- Donner un volet environnemental au futur service national
+### Agriculture
+- Mettre fin à la surtransposition des règles européennes en agriculture
+- Alléger la fiscalité des transmissions agricoles par un « super Dutreil »
+- Lancer un plan de transmission et de modernisation des exploitations et aider les jeunes à s’installer
+- Inscrire le développement agricole dans la Charte de l’environnement
+- Créer 100 territoires de souveraineté alimentaire
+- Accélérer le stockage de l’eau agricole, en plaçant la protection avant la procédure
+# economie
+## Travail et salaires|travail
+### Salaires et temps de travail
+- Augmenter le salaire net en baissant la dépense sociale
+- Permettre aux entreprises de fixer leur temps de travail par accord, sans obligation des 35 heures
+- Exonérer d’impôt et de cotisations salariales les heures au-delà de 35 heures
+- Supprimer les cotisations patronales au-delà de la 37e heure
+### Chômage, arrêts maladie et fins de carrière
+- Limiter à 12 mois l’indemnisation du chômage des moins de 50 ans, contre 18 mois aujourd’hui
+- Instaurer trois jours de carence pour tous les salariés, dans le privé et le public
+- Imposer un délai de 3 à 6 mois entre un arrêt maladie et une rupture conventionnelle
+- Former, recruter et accompagner les salariés après 50 ans
+### Formation
+- Développer l’apprentissage
+- Adapter l’enseignement, le recrutement et la formation continue à l’intelligence artificielle
+- Créer un droit à la reconversion pour les salariés dont le métier est menacé par l’IA
+## Entreprises et industrie|entreprises
+### Impôts, aides et épargne
+- Baisser de 50 milliards d’euros les impôts de production et supprimer 50 milliards d’aides publiques aux entreprises
+- Créer un « livret capital France » pour orienter l’épargne vers les entreprises et les champions technologiques
+- Financer l’innovation en France par l’épargne retraite par capitalisation
+- Créer des fonds de capitalisation pour diriger l’épargne vers les entreprises
+- Baisser le coût du travail
+- Maintenir le pacte Dutreil pour les entreprises familiales
+### Normes et procédures
+- Geler toute nouvelle norme pendant le quinquennat
+- Mettre fin à la surtransposition des règles européennes
+- Adopter chaque année une loi de suppression de normes
+- Remplacer de nombreuses autorisations par de simples déclarations
+- Diviser par deux les délais des projets
+- Supprimer la Commission nationale du débat public
+- Supprimer le code français des marchés publics dès l’entrée en vigueur du futur règlement européen
+### Agriculture et partage de la valeur
+- Partager la valeur agricole sur plusieurs années et supprimer l’obligation de négociations commerciales annuelles
+### Protection européenne
+- Instaurer une préférence européenne massive dans l’industrie
+- Protéger l’automobile, la sidérurgie et le nucléaire face à la concurrence chinoise
+- Imposer aux entreprises chinoises des secteurs stratégiques des transferts de technologie, des quotas et des coentreprises
+- Achever l’union européenne des marchés de capitaux
+- Supprimer les spécifications nationales qui freinent le marché unique
+## Finances publiques|comptes-publics
+### Dette et déficit
+- Inscrire par référendum une règle d’or budgétaire dans la Constitution, dès le début du quinquennat
+- Ramener le déficit public sous 2,5 % de la richesse nationale en fin de quinquennat
+- Réaliser près de 150 milliards d’euros d’économies d’ici la fin du quinquennat
+- Répartir l’effort : la moitié sur les dépenses sociales, un quart sur l’État et les collectivités, un quart par la croissance
+- Ne créer aucun nouvel impôt pendant cinq ans
+### État et prestations
+- Supprimer 250 000 postes de fonctionnaires sur le quinquennat
+- Ne pas remplacer un départ à la retraite sur trois dans les fonctions de bureau
+- Fusionner, supprimer ou privatiser une trentaine d’agences, dont France Travail et le CESE
+- Réduire de 30 % le nombre d’allocataires du RSA par le suivi individuel, l’insertion et la lutte contre les abus
+- Simplifier les procédures administratives grâce à l’IA
+# social
+## Retraites|retraites
+### Âge et durée
+- Porter progressivement l’âge de départ à 65 ans, en moins de dix ans
+- Porter la durée de cotisation à 45 ans, en moins de dix ans
+- Permettre à un Français sur trois de partir avant 65 ans
+- Garder l’âge actuel en cas de handicap (55 ans), d’incapacité permanente (60 ans) ou d’invalidité (62 ans)
+- Maintenir les départs anticipés pour carrière longue
+- Développer la retraite progressive et le cumul emploi-retraite
+### Capitalisation et gestion
+- Généraliser la capitalisation collective à tous les salariés, en complément de la répartition
+- Ouvrir un plan d’épargne retraite à chaque Français, avec 500 € versés par l’État au premier emploi
+- Confier la gestion des retraites aux partenaires sociaux une fois l’équilibre atteint
+- Confier dès le départ aux partenaires sociaux la négociation sur la pénibilité
+- Ne pas augmenter les cotisations et ne pas baisser les pensions
+## Famille|famille
+### Allocations et impôts
+- Verser une allocation unique de 350 € par mois dès le premier enfant, dégressive selon le revenu
+- Supprimer l’impôt sur le revenu des classes moyennes pendant les trois premières années de l’enfant
+- Accorder aux familles aisées qui travaillent une réduction d’impôt de 3 000 € par an pendant ces trois années
+- Doubler pendant trois ans les plafonds de donation aux enfants et petits-enfants
+### Garde et temps
+- Lancer un grand plan pour la garde d’enfants
+- Permettre un temps partiel à 80 % payé 100 % pendant deux mois après un congé parental
+## Protection de l’enfance|protection-de-l-enfance
+### Violences et contrôle
+- Permettre aux parents de vérifier le passé des adultes proches de leur enfant
+- Rendre imprescriptibles les crimes sur mineurs
+- Éloigner l’adulte mis en cause dès qu’une plainte concerne un enfant
+- Créer une Inspection nationale de l’enfance contrôlant chaque lieu d’accueil au moins tous les trois ans, avec pouvoir de fermeture
+- Vérifier les antécédents de tous ceux qui encadrent des enfants
+- Former massivement les encadrants
+- Imposer un responsable formé à la protection des enfants à chaque temps périscolaire
+- Publier les parcours des éducateurs du périscolaire
+### Internet
+- Renforcer la responsabilité pénale des plateformes face aux contenus pédopornographiques
+- Augmenter les amendes des plateformes qui ne modèrent pas correctement
+- Fermer les sites qui laissent prospérer le proxénétisme
+- Défendre en Europe une régulation de l’IA qui protège les enfants
+- Réécrire la loi interdisant les réseaux sociaux aux moins de 15 ans
+## Logement|logement
+### Construire
+- Construire 4 millions de logements en dix ans, soit 400 000 par an
+- Geler pendant cinq ans les normes de construction et d’habitation
+- Suspendre les prochaines étapes de la norme RE2020 et l’interdiction de louer les passoires thermiques
+- Verser aux maires la TVA des logements neufs construits dans leur commune
+- Créer des zones d’accélération du logement, avec normes simplifiées et fiscalité allégée
+### Acheter et louer
+- Supprimer les frais de notaire du premier achat des moins de 35 ans
+- Créer un prêt à taux zéro à chaque naissance et pérenniser le prêt à taux zéro existant
+- Défiscaliser durablement les donations aux enfants et petits-enfants pour un premier achat
+- Taxer les loyers de longue durée par un prélèvement forfaitaire unique, avec amortissement accéléré
+- Supprimer l’impôt sur la fortune immobilière pour les logements loués en longue durée
+- Raccourcir les procédures d’impayés et sanctionner plus durement les mauvais payeurs
+- Inciter les seniors à vendre la nue-propriété de leur logement
+### Logement social
+- Confier aux maires l’encadrement des loyers, l’attribution des logements sociaux et les aides à la rénovation
+- Regrouper les bailleurs sociaux en foncières de 100 000 logements, avec des objectifs de production
+- Supprimer la réduction de loyer de solidarité imposée aux bailleurs sociaux
+- Faciliter la vente de logements sociaux à leurs occupants
+- Réexaminer chaque année la situation des locataires et appliquer des surloyers au-delà des plafonds
+- Encourager la construction privée dans les communes qui comptent plus de 40 % de logements sociaux
+- Permettre au préfet d’expulser d’un logement social un occupant condamné pour troubles graves et répétés
+## Handicap|handicap
+### Accompagnement
+- Garantir une solution d’accompagnement à chaque enfant et adulte handicapé, y compris pendant l’attente
+- Adopter une loi sur l’école inclusive pour mettre fin aux listes d’attente en institut médico-éducatif
+- Assurer la continuité entre l’école et le secteur médico-social
+- Rendre l’offre médico-sociale plus souple et créer des places là où elles manquent
+- Garantir 15 jours de répit par an aux aidants les plus mobilisés
+### Droits et accessibilité
+- Permettre de cumuler l’AAH et un salaire pendant un an après la reprise d’un emploi, contre 6 mois aujourd’hui
+- Garantir une première réponse de la MDPH sous deux mois et une décision sous trois mois
+- Informer chaque demandeur de l’avancement de son dossier dès la première réponse
+- Rendre accessibles les centres-villes et centres-bourgs, avec un plan d’action par bassin de vie
+- Créer 100 000 logements ou places en habitat partagé et inclusif d’ici 2035
+# futur
+## École|ecole
+### Enseignants et établissements
+- Augmenter de 20 % en moyenne le salaire des enseignants pendant le quinquennat
+- Créer un statut d’école publique autonome, libre d’adapter ses méthodes, horaires et classes
+- Permettre aux chefs d’établissement de participer au recrutement et à l’évaluation de leur équipe
+- Recréer des écoles normales et ouvrir l’enseignement à des professionnels extérieurs
+- Ouvrir aux enseignants des évolutions de carrière, dans ou hors de l’Éducation nationale
+- Publier les évaluations de performance de chaque établissement
+- Laisser chaque établissement décider de l’uniforme et de sa discipline
+### Apprentissages
+- Diminuer le nombre d’élèves par classe en maternelle et en primaire
+- Recentrer l’école primaire sur lire, écrire et compter
+- Commencer l’apprentissage de la lecture dès la maternelle, avec des tests de repérage
+- Viser la maîtrise de 2 500 mots à l’entrée au CP
+- Créer un soutien scolaire public ouvert à tous, avec un assistant IA
+- Compter les notes de juin dans le bulletin de l’année suivante
+- Apprendre à nager à tous les enfants dès la maternelle
+- Exclure l’IA avant le collège, puis l’introduire progressivement ; les professeurs pourront l’utiliser pour préparer leurs cours
+### Vie scolaire et orientation
+- Interdire strictement le téléphone portable à l’école, au collège et au lycée
+- Créer une amende pour les parents d’enfants harceleurs, perturbateurs ou absentéistes et pour les parents violents, prononcée par le maire
+- Renforcer le 3018, numéro national contre le harcèlement
+- Renforcer la santé mentale à l’école et mieux repérer les élèves en difficulté
+- Reconnaître le métier d’AESH et faire intervenir des professionnels du handicap à l’école
+- Créer un service public de l’orientation dès le collège
+### Université
+- Laisser chaque université choisir son mode de sélection
+- Fermer les formations dont les taux de diplôme et d’insertion sont faibles
+- Passer de 40 000 à 100 000 ingénieurs formés par an en cinq ans
+## Santé|sante
+### Accès aux soins
+- Réguler l’installation des médecins dans les zones surdotées si la concertation échoue
+- Imposer à chaque médecin au moins une semaine de solidarité par an, sous peine de sanction
+- Former 14 000 médecins par an pendant le quinquennat
+- Recruter 20 000 assistants médicaux et 10 000 infirmiers en pratique avancée
+- Donner à chaque Français une équipe de soins de plusieurs professions
+- Confier aux infirmiers et aux pharmaciens une partie du suivi des maladies chroniques
+- Garantir une équipe de soins à chaque personne âgée ou handicapée, coordonnée par le médecin traitant
+### Prévention
+- Dépister l’hypertension en pharmacie
+- Rendre obligatoire le vaccin contre la grippe pour les soignants et les résidents d’Ehpad, sans vaccination forcée
+- Rendre obligatoire le vaccin contre les papillomavirus entre 11 et 14 ans
+- Viser une génération sans tabac en 2032
+- Prévenir les drogues avec les parents, les écoles et les associations, sur le modèle islandais
+- Viser zéro alcool pendant la grossesse
+- Rendre le Nutri-Score obligatoire et favoriser le sport dès l’école
+- Punir l’usage de cannabis d’une amende proportionnelle aux revenus, sans dépénalisation ni légalisation
+### Écrans et santé mentale
+- Adopter une « loi Évin des écrans » : aucun écran avant 3 ans, pas de téléphone avant 11 ans, réseaux sociaux à 15 ans
+- Renforcer le contrôle parental sur les téléphones
+- Faire un bilan de santé mentale à l’école à six et à douze ans
+- Créer dans chaque région des centres d’intervention précoce pour les adolescents
+- Former davantage de psychiatres et de pédopsychiatres, et ouvrir une télé-expertise aux médecins traitants
+### Hôpital et assurance maladie
+- Rétablir l’équilibre de l’assurance maladie sans nouvel impôt, en faisant évoluer ses dépenses comme la richesse nationale
+- Ne pas procéder à un déremboursement général ni à une hausse du reste à charge
+- Donner aux hôpitaux publics plus de liberté pour recruter leurs médecins et investir
+- Payer en partie au mérite à l’hôpital, selon des indicateurs de qualité
+- Publier les résultats de chaque hôpital et clinique
+- Lancer un plan d’investissement pour les bâtiments, les équipements et la cybersécurité
+- Contrôler les arrêts de travail de la même façon dans le public et le privé
+- Rembourser les médicaments selon leur utilité réelle et réévaluer les plus anciens
+- Diviser par deux le nombre d’agences sanitaires, aujourd’hui 19
+### Femmes, recherche et numérique
+- Faire de la santé des femmes une priorité et doubler le nombre de maisons des femmes
+- Installer dans chaque région un centre mobile de dépistage du cancer du sein
+- Faire de la périnatalité une priorité des premiers mois
+- Rattacher la santé scolaire au ministère de la Santé
+- Soutenir les médicaments dont les principes actifs sont fabriqués en Europe
+- Simplifier les essais cliniques et accélérer l’accès aux traitements innovants
+- Offrir à chaque Français un assistant médical personnel fondé sur l’IA, gratuit et hébergé en France
+- Verser automatiquement les résultats d’examens dans Mon espace santé
+## Intelligence artificielle|intelligence-artificielle
+### Puissance européenne
+- Adopter un pacte européen de puissance numérique et acheter en priorité des technologies européennes
+- Construire une infrastructure d’IA européenne et soutenir des champions comme Mistral
+- Créer des « zones d’accélération de l’IA », avec permis accélérés et normes allégées
+- Donner aux acteurs européens de l’IA un accès préférentiel à l’électricité décarbonée
+- Financer des centres de calcul et les louer aux opérateurs
+- Lancer un plan Horizon 2050 après France 2030, avec un euro public pour un euro privé
+### Services publics et protection
+- Transformer les services publics grâce à l’IA, avec des décisions plus rapides
+- Simplifier le cadre européen de l’IA en gardant la protection des enfants
+- Déployer un « bouclier cyber » pour les administrations
+- Lutter contre la désinformation et les ingérences étrangères
+- Étudier un contrôle préalable des contenus illicites générés par IA
+# democratie
+## Sécurité|securite
+### Narcotrafic
+- Créer un « état d’urgence narco » limité dans le temps et aux zones les plus touchées
+- Mobiliser les services de renseignement contre les trafiquants et saisir leurs avoirs
+- Sanctionner davantage les consommateurs de drogue
+- Établir une liste noire européenne des pays qui ne coopèrent pas
+- Mieux contrôler les postes sensibles contre la corruption par les trafiquants
+- Informer l’employeur des agents publics poursuivis pour usage de drogue
+### Ordre public
+- Autoriser la vidéosurveillance assistée par IA pour identifier émeutiers et criminels
+- Autoriser une reconnaissance faciale ciblée, dans l’état d’urgence narco et pendant les émeutes
+- Appliquer aux émeutiers des outils de prévention du terrorisme : fichier, visites à domicile, assignations
+- Permettre aux maires de sanctionner les incivilités
+- Prélever les amendes impayées sur les prestations sociales
+- Suspendre automatiquement le RSA des délinquants condamnés, sauf avis contraire du maire
+- Éradiquer les Frères musulmans et les organisations affiliées
+## Justice|justice
+### Peines
+- Rétablir les peines planchers pour les violences graves et les agressions de dépositaires de l’autorité publique
+- Prononcer de courtes peines de prison dès le premier délit
+- Supprimer le juge de l’application des peines
+- Construire 30 000 places de prison pour les courtes peines
+- Exécuter les peines des grands trafiquants comme celles des terroristes
+- Lever l’excuse de minorité pour les infractions liées aux drogues et juger ces mineurs en comparution immédiate
+- Créer des établissements de réinsertion pour les mineurs condamnés
+### Magistrats et procédure
+- Interdire aux magistrats de se syndiquer
+- Permettre aux citoyens de saisir directement le Conseil supérieur de la magistrature au sujet d’un juge
+- Permettre au ministre de la Justice de donner des instructions individuelles écrites aux procureurs
+- Ouvrir la magistrature à d’autres professions du droit
+- Rétablir des juges de paix
+- Réécrire le code de procédure pénale en 100 jours et utiliser l’IA dans les enquêtes
+## Outre-mer|outre-mer
+### Mayotte et Guyane
+- Suspendre toute immigration à Mayotte pendant le quinquennat
+- Suspendre les nouvelles demandes d’asile à Mayotte et en Guyane pendant le quinquennat
+- Suspendre le droit du sol à Mayotte pendant plusieurs années
+- Créer un centre de retour en Afrique de l’Est pour les étrangers en situation irrégulière à Mayotte
+- Demander l’aide de Frontex pour accélérer les retours depuis Mayotte
+- Agir sur l’aide au développement et les visas face aux pressions étrangères sur Mayotte
+- Construire une piste d’aéroport sur Grande-Terre et un deuxième hôpital à Combani
+- Garantir le financement de l’eau à Mayotte jusqu’en 2032
+- Faire converger le Smic et les retraites de Mayotte vers le niveau national
+- Accompagner les petites entreprises mahoraises face à cette hausse
+- Lier le futur aéroport et le port de Longoni dans une même plateforme logistique
+### Tous les outre-mer
+- Moderniser l’octroi de mer et ouvrir les transports à la concurrence contre la vie chère
+- Doubler le nombre de navires de la Marine aux Antilles contre le narcotrafic
+- Développer la présence en mer de l’État et des armées
+- Adopter une loi de programmation économique pour l’outre-mer
+- Ne pas toucher à la surrémunération des fonctionnaires pendant le quinquennat
+- Aider l’agriculture ultramarine à s’adapter au climat et créer des retenues d’eau à La Réunion
+- Repenser les projets ferroviaires à La Réunion et en Guyane
+- Faciliter les accords universitaires et économiques avec les pays voisins
+- Relancer une conférence régionale sur les sargasses
+- Protéger les mangroves et les coraux
+- Développer les énergies renouvelables et l’économie de la mer
+# monde
+## Immigration|immigration
+### Séjour et nationalité
+- Diviser par deux l’immigration légale, pour revenir au niveau d’il y a 15 ans
+- Fixer des quotas pour l’immigration de travail
+- Suspendre le regroupement familial pendant le quinquennat
+- Dénoncer l’accord franco-algérien de 1968
+- Rendre l’acquisition de la nationalité jamais automatique, sans remettre en cause le droit du sol
+- Renforcer l’intégration par la langue, le travail et les valeurs républicaines
+- Aligner les aides sociales des étrangers sur la moyenne européenne
+- Vérifier les ressources des étudiants étrangers et augmenter les droits d’inscription hors Europe
+### Éloignement et asile
+- Rétablir la « double peine » : expulser les étrangers délinquants et leur retirer les aides sociales
+- Ne pas procéder à une régularisation massive
+- Utiliser des centres de retour à l’étranger
+- Supprimer l’asile à vie
+- Faire voter chaque année par le Parlement la liste des pays sûrs
+### Europe
+- Geler les avoirs des passeurs et leur interdire le territoire européen
+- Empêcher un État de l’espace Schengen de régulariser seul au-delà d’un seuil commun
+- Permettre à l’Europe de suspendre les demandes d’asile en cas de chantage migratoire
+## Défense|defense
+### Armées et industrie
+- Adopter une loi de programmation militaire pour plus de soldats, de munitions, de drones et de navires
+- Rétablir un service national obligatoire pour 600 000 jeunes par an, militaire ou civil
+- Passer de 45 000 à 250 000 réservistes
+- Moderniser la dissuasion nucléaire
+- Produire massivement des drones tactiques
+- Passer d’environ 100 000 à 700 000 obus produits par an
+### Europe et Ukraine
+- Consacrer au moins 1 % de la richesse des pays de l’Union à des équipements fabriqués en Europe
+- Soutenir pleinement l’Ukraine, en vue de son entrée dans l’OTAN et de son arrimage à l’Union européenne
+@ villepin
+# ecologie
+## Et si on se disait tout ? Affronter les trois dettes de la France|1
+### La dette climatique
+- 4. Fixer un prix du carbone et encadrer le litre de carburant entre 1,75 € et 2,50 €, ainsi que le prix du gaz
+- 5. Inscrire dans la Constitution la neutralité carbone en 2050 et une empreinte de 2 tonnes de CO₂ par habitant
+- 6. Produire une électricité abondante, souveraine et décarbonée, en poursuivant les six EPR2 après évaluation de tous les coûts
+- 7. Clarifier la comptabilité carbone nationale et adosser la programmation de l’énergie à une trajectoire mesurée
+- 8. Augmenter d’environ 4,5 milliards d’euros par an le budget d’atténuation et d’adaptation au changement climatique
+## Rendre aux Français le pouvoir de vivre|12
+### Transports
+- 112. Distribuer une carte-mobilité de 100 € sous conditions de ressources dans les communes de moins de 3 500 habitants
+- 113. Garantir une desserte quotidienne à prix unique au kilomètre entre préfectures, sous-préfectures, capitales régionales et Paris
+- 114. Proposer un million de petits véhicules électriques en leasing social sur le quinquennat
+- 115. Soutenir des voitures communales électriques à conducteurs bénévoles et des taxis collectifs en zone rurale
+### Électricité
+- 116. Garantir aux ménages et aux entreprises un prix proche du coût de production pour 95 % de leur facture d’électricité
+- 117. Décider des nouvelles capacités électriques technologie par technologie, selon leur coût de long terme
+### Alimentation
+- 118. Rendre obligatoire un rayon bio et local dans les grandes surfaces
+- 119. Étendre les contrats écrits de la loi EGalim aux céréales, fruits et légumes et renforcer les contrôles
+- 120. Réunir chaque filière autour de contrats de long terme fixant volumes et prix
+- 121. Financer la modernisation agroalimentaire, notamment des abattoirs et légumeries de proximité
+## Et si on redescendait sur Terre ? L’écologie et l’économie réconciliées|22
+### Eau, air et sols
+- 214. Nommer un défenseur des communs et définir juridiquement l’eau, l’air, les sols, les sous-sols et la mer comme des communs
+- 215. Élaborer un plan de partage de l’eau à l’horizon 2050, avec des allocations collectives non transférables
+- 216. Rémunérer les agriculteurs pour l’eau retenue par les haies, les mares, les zones humides et l’agroforesterie
+- 217. Aménager des sanctuaires de fraîcheur et de calme à moins de 20 minutes, d’abord pour les publics fragiles face aux canicules
+### Santé et biodiversité
+- 218. Créer un Institut de santé environnementale sur les effets des pollutions et des phytosanitaires, avec des données en libre accès
+- 219. Réduire de moitié l’usage des phytosanitaires d’ici 2030 et restaurer haies, bandes enherbées et mares
+- 220. Placer 15 % du territoire en protection forte, contre 5,9 % aujourd’hui, et 50 % en protection limitée
+- 221. Appliquer le « zéro artificialisation nette » par un marché intercommunal de droits à artificialiser, lié à la renaturation
+### Agriculture
+- 222. Bâtir avec les agriculteurs une stratégie de transformation agricole, avec 1,5 milliard d’euros de plus par an
+- 223. Créer un statut d’exploitation familiale avec un revenu minimum annuel, pour garder 400 000 exploitations en fin de quinquennat
+- 224. Créer un statut d’exploitation commerciale exportatrice, permettant des fermes plus grandes et des contrôles phytosanitaires différenciés
+- 225. Créer un fonds de transition pour atteindre 20 % d’exploitations bio en fin de quinquennat
+- 226. Ouvrir à toutes les fermes des prêts de consolidation garantis par BPI France, avec un report d’un an des annuités de capital
+- 227. Désigner les opérateurs d’intérêt vital de l’agroalimentaire et protéger leurs infrastructures des cyberattaques
+### Économie circulaire et reconversion
+- 228. Structurer la filière de l’économie circulaire au sein du Conseil national de l’industrie
+- 229. Créer des dotations nationales et territoriales pour les acteurs engagés dans la transition
+- 230. Ouvrir dans les établissements des grandes agglomérations des filières préparant aux métiers ruraux et agricoles
+## Le territoire réaménagé et l’adaptation collective|25
+### Aménager et moderniser
+- 249. Créer des DATAR régionales et des directions départementales de l’équipement pour définir des projets de territoire à l’horizon 2040
+- 250. Déployer avec l’Union européenne une stratégie « Grands réseaux » pour moderniser et adapter les infrastructures majeures
+- 256. Verser une contrepartie aux habitants des communes qui accueillent de grands équipements énergétiques ou de calcul
+### Adapter les villes
+- 251. Signer avec les grandes villes un plan d’adaptation : végétalisation, réseaux de froid, espaces de fraîcheur, rénovation des écoles
+- 252. Rendre les villes praticables à pied, à vélo et pour le sport libre, par un volet obligatoire des documents d’urbanisme
+- 253. Imposer des espaces communs ouverts et gratuits dans les rénovations urbaines et les logements aidés
+### Services de proximité, littoral et montagne
+- 254. Faire de la sous-préfecture la maille de base de l’administration, avec des budgets pluriannuels et des délégués auprès des mairies
+- 255. Offrir des services publics essentiels à moins de vingt minutes grâce aux Maisons du lien, des arts, des sciences et du sport
+- 257. Lancer la concertation d’un Plan Littoral 2050 sur le recul du trait de côte, les assurances et le tourisme
+- 258. Élaborer avec les élus un plan économique pour la montagne, avec un Plan Montagne 2050 et des préfets de massif
+# economie
+## Et si on se disait tout ? Affronter les trois dettes de la France|1
+### La dette publique
+- 1. Fixer par une loi organique une règle pluriannuelle de déficit pour toute la législature, contrôlée par le Conseil constitutionnel
+- 2. Ramener le déficit public sous 3 % en 2031, à 2,9 %, avec une hypothèse de croissance de 0,8 % les premières années
+- 3. Créer une commission d’enquête sur la dégradation des comptes publics depuis dix ans
+### La dette sociale
+- 9. Exonérer les héritages en ligne directe jusqu’à 1 million d’euros, puis taxer de 50 à 60 % au-delà de 1 et de 5 millions
+- 10. Rétablir un impôt sur la fortune proche du barème de 2016, en exonérant les biens professionnels
+- 11. Évaluer l’effet de chaque loi de finances par tranche de revenu de la population
+## Au nom de la règle commune. Rétablir la légitimité de l’État|5
+### Impôts et normes
+- 47. Supprimer en cinq ans les niches fiscales et sociales, soit environ 35 milliards d’euros par an
+- 48. Remplacer plus de 400 taxes par neuf impôts
+- 49. Réécrire les codes de l’environnement, de l’urbanisme et du travail en divisant leur taille par quatre
+## Rendre aux Français le pouvoir de vivre|12
+### Salaires et partage des richesses
+- 105. Étendre la participation aux entreprises de plus de 50 salariés et imposer un euro de participation pour deux euros de dividendes
+- 106. Transférer en dix ans plus de 200 milliards d’euros de cotisations vers la CSG, pour augmenter les salaires nets de 200 € en moyenne
+## La démocratie du travail|16
+### Droits et pouvoir des salariés
+- 153. Inscrire une Charte des droits sociaux dans la Constitution, qui confie aux partenaires sociaux la durée du travail et les salaires, Smic compris
+- 154. Proposer l’adhésion syndicale à l’embauche, avec un chèque syndical versé par l’État
+- 155. Réserver aux salariés 30 % des sièges des conseils d’administration dans les entreprises de plus de 1 000 salariés
+- 160. Organiser un dialogue social technologique dans les entreprises de plus de 50 salariés exposées à l’IA
+### Conditions de travail et parcours
+- 156. Réunir une conférence sociale sur la qualité de vie au travail : seniors, entrée dans l’emploi, management
+- 157. Viser zéro accident du travail mortel en 2032
+- 158. Mettre en place une sécurité sociale professionnelle, avec revenu de transition et droit à la requalification
+- 159. Soumettre à la CSG la consommation d’IA des entreprises pour financer la protection sociale
+## La planification partagée|19
+### Investir et planifier
+- 186. Créer un Fonds France regroupant 1 200 à 1 600 milliards d’euros d’actifs de l’État et mobiliser 100 milliards de plus pour investir
+- 187. Réformer le Plan et transformer le Conseil économique, social et environnemental en Assemblée du futur
+## Rouvrons les sources de l’abondance. Compétitivité et réindustrialisation|23
+### Industrie et investissement
+- 231. Reprendre les autoroutes en régie à la fin des concessions, entre 2031 et 2036, et reverser leurs dividendes aux Français
+- 232. Créer des foncières publiques régionales pour acheter des terrains industriels, à hauteur de 10 milliards d’euros
+- 233. Orienter les investissements du Fonds France vers la réindustrialisation
+- 234. Créer 100 territoires pilotes de réindustrialisation par les compétences, avec un financement lié aux résultats
+- 236. Donner aux industriels accès au prix de production du parc électrique français pour 95 % de leur facture
+### Entreprises
+- 235. Exonérer de droits de succession les transmissions anticipées d’entreprises familiales, si les titres sont conservés
+- 237. Supprimer les impôts de production en les intégrant à l’impôt sur les sociétés
+- 238. Aider les PME par des démarches plus simples, un soutien à la trésorerie et un meilleur accès à la commande publique
+- 239. Créer une Direction générale de la protection des entreprises contre l’espionnage économique
+- 240. Lier les aides aux entreprises de plus de 1 000 salariés à des engagements sociaux, économiques et environnementaux
+- 241. Encourager les entreprises à mission et déployer une comptabilité financière, humaine et écologique
+# social
+## Rendre aux Français le pouvoir de vivre|12
+### Logement
+- 107. Produire 500 000 logements par an, dont 100 000 sociaux, après une montée en charge sur le quinquennat
+- 108. Créer un statut de logement social coopératif, où les résidents participent à la gestion et épargnent pour acheter
+- 109. Remplacer la taxe foncière par une taxe sur le foncier nu et créer un statut unique de bailleur privé
+- 110. Créer une Banque publique du logement pour les primo-accédants et les seniors
+- 111. Créer une garantie locative universelle contre les impayés, quel que soit le locataire
+## L’échelle humaine pour une société centrée sur les vulnérabilités|14
+### Accompagner les personnes fragiles
+- 130. Désigner un référent personnel permanent pour les plus de 75 ans, les personnes handicapées ou malades et les jeunes vulnérables
+- 131. Soutenir les 11 millions d’aidants : reconnaître leur statut au travail et accompagner 500 000 jeunes aidants
+- 138. Refondre la prestation de compensation du handicap et supprimer la barrière d’âge de 60 ans
+- 139. Rendre accessibles les services publics essentiels d’ici 2029 et tous les bâtiments publics d’ici 2035
+- 140. Renforcer l’école inclusive avec un enseignant référent formé et un déploiement plus souple des AESH
+### Pauvreté
+- 132. Créer des équipes territoriales de lutte contre la pauvreté, sous un pilotage commun des communes et du département
+- 133. Créer 30 000 places d’hébergement dans une stratégie « logement d’abord »
+- 134. Adopter une loi-cadre contre la pauvreté et rétablir dès 2028 les crédits de l’insertion par l’activité économique
+### Enfance protégée
+- 135. Renforcer l’aide sociale à l’enfance, avec formation et certification obligatoires des familles d’accueil
+- 136. Créer une allocation d’autonomie pour les jeunes de 18 à 25 ans sortis de l’aide sociale à l’enfance
+- 137. Reconnaître les responsabilités dans les dérives de l’adoption internationale et aider les personnes en quête d’origines
+## Une politique des âges de la vie et de la responsabilité personnelle|15
+### Petite enfance et protection des enfants
+- 141. Relancer les PMI et instaurer trois rendez-vous de parentalité, de la grossesse aux 6 mois de l’enfant
+- 142. Créer un service public territorial de la petite enfance et revaloriser les assistantes maternelles
+- 143. Généraliser le repérage des violences sur les enfants et prendre en charge 20 à 33 séances de psychotraumatisme
+- 144. Interdire qu’un adulte soit seul avec un enfant de moins de 12 ans au périscolaire et vérifier les antécédents judiciaires
+- 149. Proposer une aide à la parentalité dans chaque Maison du lien
+### Jeunesse
+- 145. Adopter un plan de santé mentale des jeunes, avec un rendez-vous annuel chez un psychologue à des âges clés
+- 146. Encourager les jeunes à rejoindre la Réserve citoyenne, avec trois journées de découverte par an et une formation aux premiers secours
+- 147. Verser aux 18-25 ans des bourses de 400 € par mois, remboursables à taux zéro selon leurs revenus
+- 148. Garantir un emploi ou une formation aux 18-25 ans sans emploi, études ni formation
+### Vieillissement et fin de vie
+- 150. Créer un parcours de prévention de la perte d’autonomie : activité physique, alimentation, mémoire et lien social
+- 151. Construire en dix ans 100 000 places d’Ehpad et de logements intermédiaires
+- 152. Ouvrir dans chaque département une unité de soins palliatifs et une maison d’accompagnement d’ici 2030
+## La démocratie du travail|16
+### Retraites
+- 161. Décider de la réforme des retraites après un an de concertation, un débat au Parlement jusqu’en avril 2028 et un éventuel référendum
+- 162. Organiser la retraite en trois étages obligatoires : minimum d’État, régime professionnel par points, capitalisation publique de 15 milliards d’euros par an
+## La République fraternelle|17
+### Engagement citoyen
+- 163. Créer une réserve citoyenne nationale formée aux premiers secours, mobilisable en cas de catastrophe ou d’attaque
+- 164. Ouvrir des Maisons du lien dans chaque bassin de vie
+- 165. Créer une carte du citoyen engagé, avec un abattement de 10 % d’impôt sur le revenu pour les retraités
+- 166. Reconnaître le temps bénévole, avec des trimestres de retraite pour les responsables associatifs
+### Associations
+- 167. Adopter une loi 2028-2032 pour le lien social, avec un objectif de 2,5 % du budget de l’État pour les associations
+- 168. Financer les associations par un chèque fiscal de 30 € par contribuable et une loterie solidaire
+- 169. Généraliser le mécénat de compétences par une campagne nationale
+- 170. Financer 150 000 emplois associatifs au niveau du Smic par des contrats de trois ans
+- 171. Associer les associations d’aide aux personnes vulnérables aux plans communaux de sauvegarde
+### Sport
+- 173. Organiser des États généraux du sport dès la fin 2027
+- 174. Adopter une loi 2028-2032 pour le droit à la pratique sportive
+- 175. Rembourser l’activité physique adaptée prescrite aux personnes malades ou en perte d’autonomie
+- 176. Créer des Maisons des sports dans chaque bassin de vie
+- 177. Protéger les revenus des jeunes sportifs en consignant une part jusqu’à leurs 18 ans
+### Vie en société
+- 172. Exonérer jusqu’à 100 000 € les successions et donations entre personnes sans lien familial
+- 178. Soutenir l’ouverture de 1 000 cafés ruraux en cinq ans dans les communes de moins de 3 500 habitants
+- 179. Interdire les enregistrements dissimulés et protéger le droit à l’image des personnes privées
+## La République sororale|18
+### Égalité entre les femmes et les hommes
+- 180. Lancer un plan « Sororité » piloté par la présidence et inscrire l’égalité réelle entre les sexes à l’article 1 de la Constitution
+- 181. Négocier la revalorisation des métiers majoritairement féminins, dans le soin, l’éducation et le lien social
+- 182. Former les professionnels du suivi gynécologique et de la grossesse à repérer les violences
+- 183. Renforcer le statut du parent isolé
+- 184. Viser 50 % de filles dans les nouvelles formations d’ingénieurs et du numérique d’ici 2035
+- 185. Imposer dès 2028 au moins 40 % de chaque sexe parmi les cadres dirigeants, dans les entreprises de 250 salariés et plus
+# futur
+## L’intelligence artificielle de bien commun|4
+### Souveraineté et sûreté
+- 39. Créer un consortium européen de modèles d’IA avancés, doté d’un milliard d’euros par pays membre
+- 40. Faire du quantique un axe majeur de souveraineté, avec un marché européen et des achats communs de semi-conducteurs
+- 41. Créer une autorité de sûreté de l’IA et un centre d’études sur le modèle du CEA
+- 42. Informer le consommateur du coût énergétique de son usage de l’IA
+- 43. Exiger avec les partenaires européens la transparence carbone des modèles d’IA étrangers
+### Usages
+- 44. Simplifier et personnaliser les démarches administratives grâce à l’IA
+- 45. Obliger les fournisseurs d’IA à offrir à chacun un volume d’utilisation gratuit
+- 46. Adopter une stratégie d’IA dans l’administration et former tous les fonctionnaires
+## La santé en partage|13
+### Accès aux soins
+- 122. Garantir un accès rapide à un professionnel de santé : maisons de santé, téléconsultation, réorganisation des urgences
+- 123. Coordonner les soins des maladies chroniques et donner un référent aux personnes en affection de longue durée
+- 126. Plafonner le reste à charge annuel selon le revenu
+### Prévention
+- 124. Augmenter de 50 % les dépenses de prévention pendant le quinquennat, avec des rendez-vous selon l’âge
+- 125. Enseigner la prévention en santé physique et psychique du primaire au secondaire
+- 127. Lancer une plateforme et une campagne nationale sur la santé des femmes
+### Hôpital
+- 128. Fixer les dépenses d’assurance maladie sur plusieurs années et gérer les financements hospitaliers au niveau régional
+- 129. Alléger l’administration de l’hôpital et permettre aux hôpitaux publics de prendre un statut privé d’intérêt collectif
+## L’éducation et la démocratie des savoirs|20
+### Moyens et métiers
+- 188. Protéger le budget de l’éducation de l’inflation et viser 20 % de dépense en plus par élève en dix ans
+- 189. Revaloriser les métiers pédagogiques d’au moins 10 %
+- 191. Créer des auxiliaires d’enseignement formés, qui pourront devenir enseignants après dix à quinze ans
+- 192. Expérimenter l’élection des chefs d’établissement du secondaire par le conseil pédagogique, sur une liste du rectorat
+- 197. Ouvrir aux boursiers des cursus de préparation au métier d’enseignant dès le bac
+### Apprentissages
+- 190. Diversifier les apprentissages : deux enseignants par classe, petits groupes et tutorat
+- 193. Interdire effectivement les téléphones et doser l’exposition à l’IA selon l’âge
+- 199. Prévoir 100 heures d’art par an, des projets scientifiques et 30 minutes d’activité physique par jour
+- 200. Gagner l’équivalent d’une année de scolarité en mathématiques et en lecture d’ici la fin du quinquennat
+- 203. Créer un « parcours humaniste » reliant savoirs et compétences sociales, de la crèche à la majorité
+### Égalité et orientation
+- 194. Imposer des objectifs de mixité sociale à l’enseignement privé financé par l’État
+- 195. Répartir les moyens de l’éducation prioritaire selon la situation sociale des élèves plutôt que par zones
+- 196. Personnaliser l’orientation et recentrer Parcoursup sur l’aide à la décision
+- 198. Créer des internats d’excellence pour les métiers artisanaux et industriels
+- 202. Réserver des filières d’excellence aux bacheliers professionnels
+- 205. Appuyer l’école inclusive sur des enseignants spécialisés et des personnels formés et stables
+### Lieux et protection des élèves
+- 201. Créer des Maisons des arts, du lien, des sciences et du sport, partagées avec les enseignants
+- 204. Nommer dans chaque établissement un coordinateur indépendant de la protection des enfants
+## La recherche et l’innovation|21
+### Université et recherche
+- 206. Porter la recherche à 3 % du PIB, avec 5 milliards d’euros de plus par an en fin de quinquennat
+- 207. Créer des chaires de trois ans pour jeunes professeurs, renouvelables une fois
+- 208. Faire des universités le pivot de la formation continue, avec une validation des acquis gratuite après dix ans
+- 209. Réduire l’emploi précaire à l’université et créer un statut permanent d’attaché d’enseignement
+### Innovation
+- 210. Créer auprès du CNRS un Centre national de la recherche appliquée
+- 211. Développer jusqu’à 2 500 contrats de doctorants en entreprise
+- 212. Assouplir le statut de jeune entreprise innovante au moment du passage à la production
+- 213. Mieux cibler le crédit d’impôt recherche
+## La République culturelle et la création|24
+### Écrans et IA
+- 242. Protéger les droits cognitifs et préparer une déclaration à signer en 2028
+- 243. Interdire les algorithmes de défilement infini pour limiter le temps d’écran des enfants
+- 244. Signaler les œuvres assistées par IA et rémunérer les auteurs qui ont nourri les modèles
+- 245. Taxer à l’échelle européenne les contenus culturels produits par IA, pour financer la création humaine
+### Artistes et lieux
+- 246. Créer un statut des artistes garantissant 1 000 € par mois
+- 247. Ouvrir une Maison des arts dans chaque bassin de vie
+- 248. Soutenir les petites salles par une taxe sur les billets des grandes salles et des festivals lucratifs
+# democratie
+## Un peu de sérieux ! La méthode présidentielle|2
+### Présidence et gouvernement
+- 12. Créer quatre conseils présidentiels permanents, dont un Conseil des territoires tous les quinze jours
+- 13. Étendre le domaine réservé du président à l’outre-mer, à la culture et à l’intelligence artificielle
+- 14. Piloter à l’Élysée cinq chantiers : pauvreté, savoirs fondamentaux, violences faites aux femmes et aux enfants, morts au travail, biodiversité
+- 15. Nommer dès la passation de pouvoir un gouvernement provisoire resserré
+- 16. S’adresser au Parlement réuni en Congrès, puis laisser quinze jours au premier groupe pour former un gouvernement
+- 17. Organiser des référendums réguliers, précédés d’un an de débat
+## Allons à l’essentiel ! Mettre la France hors de portée du changement de régime|3
+### Justice
+- 18. Recruter plus vite des magistrats pour atteindre la moyenne européenne en dix ans et créer des juges de paix bénévoles
+- 19. Réviser et simplifier le code de procédure pénale avec un comité de juristes
+- 20. Relever les plafonds et le barème de l’aide juridictionnelle
+- 21. Juger les viols en cour d’assises, avec des jurés populaires
+- 22. Placer un juge professionnel dans chaque formation prud’homale
+- 23. Créer une juridiction spécialisée pour l’eau, l’air, les sols et le vivant
+- 24. Faire élire un procureur général de la Nation pour six ans, au suffrage universel indirect
+- 25. Concentrer la politique pénale sur les violences sexuelles, le narcotrafic, la délinquance des mineurs et la corruption
+- 26. Créer un secrétariat d’État à la police judiciaire
+- 27. Créer un répertoire central des travaux d’intérêt général pour une affectation dès l’audience
+- 28. Exécuter toutes les peines, avec des incarcérations courtes, plus de semi-liberté et de bracelets électroniques
+### Médias
+- 29. Permettre à l’Arcom de suspendre des contenus de plateformes et rendre les réseaux sociaux responsables comme des éditeurs
+- 30. Fixer avec les journalistes accrédités à l’Élysée un cadre de relations pluraliste et transparent
+- 31. Créer une commission citoyenne pour réformer les aides à la presse
+- 32. Revoir les seuils de concentration des groupes de médias
+- 33. Affecter 4 % de l’impôt sur le revenu à l’audiovisuel public
+- 34. Créer une commission citoyenne permanente pour auditer l’audiovisuel public
+### Discriminations et proximité
+- 35. Réunir une commission des sages contre l’antisémitisme, le racisme et l’islamophobie
+- 36. Permettre au Défenseur des droits de sanctionner financièrement les discriminations
+- 37. Rendre le CV anonyme obligatoire dans les entreprises de plus de 50 salariés
+- 38. Renforcer les polices municipales par des contrats pluriannuels entre l’État et les collectivités
+## La République courageuse. Reprendre le contrôle de l’État|6
+### Fonction publique
+- 60. Rétablir l’ENA et ouvrir les concours de catégorie A
+- 61. Créer un corps d’ingénieurs chargés de déployer l’IA dans les administrations
+- 62. Créer une inspection générale interministérielle indépendante
+- 63. Stabiliser le nombre de fonctionnaires et réindexer le point d’indice sur l’inflation
+- 64. Permettre à la HATVP de sanctionner elle-même certains passages irréguliers entre public et privé
+- 65. Sanctionner aussi l’entreprise qui recrute illégalement un agent public
+## Mettre en sécurité et exercer l’autorité de l’État|7
+### Narcotrafic
+- 66. Créer environ 75 brigades de terrain contre le narcotrafic, avec 1 000 fonctionnaires expérimentés
+- 67. Créer une agence de renseignement contre le narcotrafic, sur le modèle de la DEA américaine
+### Violences faites aux femmes et aux enfants
+- 68. Consacrer 3 milliards d’euros par an, jusqu’en 2032, à la lutte contre les violences faites aux femmes et aux enfants
+- 69. Créer un parquet national contre ces violences et un parcours d’accompagnement des victimes
+### Prévention et proximité
+- 70. Rendre obligatoire un contrat local de sécurité, sous la responsabilité du maire et du préfet
+- 71. Ajouter 5 000 places dans les établissements pour l’insertion dans l’emploi (EPIDE)
+- 72. Créer 15 000 places en structures éducatives fermées pour les primo-délinquants
+- 73. Doubler le nombre de médiateurs sociaux dans les quartiers prioritaires
+## La démocratie de consentement. Réhabiliter l’action publique|8
+### Vote et référendum
+- 74. Créer un référendum citoyen sur pétition, hors révision de la Constitution, après au moins un an de consultation
+- 75. Abaisser le droit de vote à 16 ans
+- 76. Instaurer une obligation de vote sans sanction et compter le vote blanc : à 50 %, une nouvelle élection serait organisée
+### Communes et régions
+- 77. Donner plus d’autonomie fiscale aux collectivités, avec la nouvelle taxe sur le foncier nu
+- 78. Affecter à chaque commune un délégué de l’État et contrôler après coup plutôt qu’avant
+- 79. Créer un Conseil des communes mensuel et une assemblée générale annuelle des maires
+- 80. Confier aux régions l’aménagement du territoire et les permis d’installation d’activités
+- 81. Jumeler des communes urbaines et rurales
+## La nation-monde aux responsabilités partagées. Les outre-mer|9
+### Outre-mer
+- 82. Élaborer avec les collectivités une loi-programme de quinze ans pour les outre-mer
+- 83. Nommer à l’Élysée un secrétaire général aux outre-mer, doté d’un pouvoir d’arbitrage
+- 84. Instaurer trois préfets maritimes, à Fort-de-France, Saint-Denis et Papeete
+- 85. Permettre une évolution institutionnelle, jusqu’à l’autonomie, si les populations le souhaitent
+- 86. Relancer une négociation apaisée en Nouvelle-Calédonie, avec un État neutre
+# monde
+## La République courageuse. Reprendre le contrôle de l’État|6
+### Armées
+- 50. Maintenir l’effort militaire et préparer une loi 2031-2036 visant 3,5 % du PIB, selon la croissance et l’état des comptes
+- 51. Consolider les industries de défense et développer une filière de drones
+- 52. Développer les réserves et porter le service militaire volontaire de 1 600 à 5 000 places
+### Immigration et intégration
+- 53. Augmenter fortement les réadmissions de personnes sous obligation de quitter le territoire, par des traités bilatéraux
+- 54. Réserver la moitié des centres de rétention aux personnes jugées dangereuses pour l’ordre public
+- 55. Créer un enregistrement biométrique obligatoire des étrangers sans titre de séjour
+- 56. Définir la politique migratoire par un livre blanc issu d’un an de concertation, puis une loi pluriannuelle avec objectifs annuels
+- 57. Créer une autorité indépendante de l’information migratoire
+- 58. Créer un secrétariat général à l’intégration et à l’accueil auprès du Premier ministre
+- 59. Confier l’intégration aux départements et renforcer l’apprentissage du français
+## Retrouvons notre levier d’Archimède européen !|10
+### Europe
+- 87. Conclure un pacte de souveraineté européen et créer un conseil de sécurité avec l’Allemagne, l’Espagne, l’Italie et la Pologne
+- 88. Réformer l’OTAN pour y inscrire un pilier européen, avec un état-major européen
+- 89. Créer une agence européenne d’innovation de rupture, sur le modèle de la DARPA américaine
+- 90. Étendre et relever progressivement la taxe carbone aux frontières de l’Europe
+- 91. Défendre une préférence européenne dans la commande publique
+- 92. Proposer un statut européen de l’artiste
+## Portons la voix de la France au service d’un ordre mondial multilatéral|11
+### Paix et sécurité
+- 97. Proposer dès 2027 une conférence pour la paix en Palestine et lier l’accord entre l’Union européenne et Israël à des avancées concrètes
+- 98. Pérenniser le soutien financier et militaire à l’Ukraine et organiser son rapprochement graduel avec l’Union européenne
+- 99. Faire interdire les armes létales autonomes qui échappent au contrôle humain
+- 96. Porter un traité de l’Espace prolongeant celui de 1967
+### Droits, climat et IA
+- 93. Soumettre à l’ONU un traité de sécurité de l’IA, avec une agence internationale sur le modèle de l’AIEA
+- 94. Porter une Déclaration universelle des droits cognitifs, présentée en décembre 2028
+- 95. Créer un organisme de producteurs et de consommateurs d’énergies fossiles fixant des quotas compatibles avec 1,5 à 2 °C
+- 100. Accueillir une conférence internationale sur les violences faites aux femmes et aux enfants
+### Coopération et culture
+- 101. Porter l’aide au développement à 0,7 % du PIB
+- 102. Transformer les 98 Instituts français en laboratoires de création partagée
+- 103. Lancer un Erasmus mondial de la culture, avec 10 000 mobilités par an d’ici 2030
+- 104. Créer une Alliance francophone de l’IA et des langues et une Francophonie sportive
+</script>
+<script type="text/plain" id="comp">
+= Énergie|energie|ecologie
+M 93
+M 96
+M 95
+P 0
+P 1
+P 2
+V 2
+V 9
+V 10
+= Climat et adaptation|climat|ecologie
+M 2
+M 55
+M 105
+P 4
+P 10
+P 16
+V 0
+V 1
+V 4
+V 35
+= Agriculture|agriculture|ecologie
+M 139
+M 140
+M 452
+M 114
+P 22
+P 27
+P 52
+P 23
+V 20
+V 23
+V 24
+V 26
+= Transports|transports|ecologie
+M 76
+M 78
+M 80
+P 7
+P 8
+V 5
+V 6
+V 7
+V 63
+= Salaires et travail|travail|economie
+M 200
+M 269
+M 276
+P 29
+P 30
+P 32
+P 33
+V 52
+V 51
+V 53
+V 59
+= Impôts|impots|economie
+M 180
+M 182
+M 183
+M 185
+P 62
+P 39
+P 80
+V 45
+V 46
+V 48
+V 49
+= Dette et finances publiques|finances|economie
+M 232
+M 233
+M 236
+P 58
+P 59
+P 60
+P 63
+V 42
+V 43
+V 206
+= Entreprises et industrie|industrie|economie
+M 22
+M 52
+M 158
+P 45
+P 49
+P 53
+V 61
+V 66
+V 69
+V 72
+= Retraites|retraites|social
+M 298
+M 299
+M 301
+M 304
+P 68
+P 69
+P 74
+P 78
+V 102
+V 103
+= Pauvreté et prestations|pauvrete|social
+M 253
+M 263
+P 66
+P 210
+V 84
+V 85
+V 86
+= Familles et enfants|familles|social
+M 192
+M 397
+M 324
+P 79
+P 83
+P 86
+V 90
+V 91
+V 92
+= Femmes|femmes|social
+M 398
+M 408
+M 392
+P 180
+P 181
+V 211
+V 121
+V 126
+= Handicap et grand âge|handicap|social
+M 359
+M 366
+M 350
+P 117
+P 122
+P 126
+V 81
+V 83
+V 100
+= Santé|sante|futur
+M 305
+M 639
+M 650
+P 152
+P 151
+P 171
+V 135
+V 138
+V 137
+V 142
+= École|ecole|futur
+M 498
+M 499
+M 519
+P 127
+P 128
+P 135
+P 142
+V 143
+V 144
+V 148
+V 153
+= Université et recherche|universite|futur
+M 556
+M 547
+M 552
+P 148
+P 149
+P 150
+V 155
+V 161
+V 164
+V 168
+= Intelligence artificielle|ia|futur
+M 754
+M 762
+M 766
+P 189
+P 190
+P 194
+V 127
+V 129
+V 133
+V 60
+= Culture et médias|culture|futur
+M 574
+M 808
+M 587
+V 196
+V 197
+V 173
+V 174
+= Institutions|institutions|democratie
+M 783
+M 767
+M 769
+M 768
+P 58
+P 65
+V 181
+V 217
+V 218
+V 219
+= Sécurité|securite|democratie
+M 845
+M 669
+M 664
+P 199
+P 206
+P 208
+P 165
+V 209
+V 210
+V 213
+V 215
+= Justice|justice|democratie
+M 852
+M 853
+M 865
+P 212
+P 214
+P 215
+P 221
+V 182
+V 188
+V 192
+= Logement|logement|democratie
+M 901
+M 902
+M 900
+P 98
+P 103
+P 99
+P 110
+V 74
+V 76
+V 78
+= Outre-mer|outre-mer|democratie
+M 919
+M 68
+M 920
+P 225
+P 236
+P 239
+V 225
+V 226
+V 228
+= Immigration|immigration|monde
+M 1020
+M 1029
+M 1026
+M 932
+P 247
+P 249
+P 257
+P 256
+V 233
+V 235
+V 236
+V 239
+= Europe|europe|monde
+M 934
+M 948
+M 938
+P 269
+P 56
+P 188
+V 240
+V 243
+V 244
+= Défense et Ukraine|defense|monde
+M 960
+M 963
+M 1002
+P 264
+P 266
+P 270
+V 230
+V 241
+V 247
+= Proche-Orient|proche-orient|monde
+M 992
+M 994
+M 947
+V 246
 </script>
 <script>{
 const $=i=>document.getElementById(i),B='https://melenchon2027.fr/programme/livre/';
@@ -1344,20 +2387,29 @@ const art=[
 '<circle cx="26" cy="80" r="34" fill="#ff9d6b"/><path d="M-10 74q40 14 74-14" stroke="#ffd9b8" stroke-width="5" fill="none"/><path d="M70 58Q72 26 98 10q8 28-12 54Z" fill="#fff"/><path d="M98 10q8 28-12 54l-7-3Q96 40 98 10" fill="#c9c8ee"/><circle cx="88" cy="34" r="5" fill="#3c3a9c"/><path d="M72 60l-8 18 18-13Z" fill="#ffcf33"/><path d="M18 14h3v3h-3zM52 24h3v3h-3zM108 66h3v3h-3zM40 6h2v2h-2z" fill="#fff"/>',
 '<path d="M18 46h84v44H18z" fill="#c8d4d8"/><path d="M80 46h22v44H80z" fill="#91a3aa"/><path d="M12 38h96v10H12z" fill="#eef3f4"/><path d="M42 41h36v3H42z" fill="#17130a"/><path d="M46 8h28v35H46z" fill="#ffcf33"/><path d="M46 8h28L60 24Z" fill="#e0ab12"/><circle cx="60" cy="68" r="9" fill="#17130a"/><path d="M56 68l3 3 6-7" stroke="#fff" stroke-width="2" fill="none"/>',
 '<circle cx="60" cy="66" r="46" fill="#4fb0cc"/><path d="M28 34q18-6 24 6t-10 16-6 20-18-8-2-34M74 24q18 6 26 22-12 4-16 16t-14-4 4-34" fill="#d5e8a5"/><path d="M60 20a46 46 0 0 1 0 92 60 60 0 0 0 0-92" fill="#0b6380" opacity=".25"/><path d="M12 90q50-50 100-46" stroke="#ffcf33" stroke-width="3" fill="none" stroke-dasharray="6 5"/>'];
-const src={d:'dossier de presse',l:'LCP',s:'Public Sénat'},P=[];let p,c,s,n=0;
+const src={d:'dossier de presse',l:'LCP',s:'Public Sénat'};
+// Candidats, par ordre alphabétique du nom. T : tous les thèmes ; P : ceux du candidat ouvert ; who : son identifiant, vide sur les pages communes
+const TH={ecologie:'Écologie',economie:'Économie',social:'Social',futur:'Savoirs, santé, futur',democratie:'Démocratie',monde:'Monde'},ids=Object.keys(TH);
+const cand=[
+{id:'melenchon',pre:'Jean-Luc',c:'Mélenchon',t:'« L’Avenir en commun », édition 2027',src:'melenchon2027.fr',url:(k,u)=>B+u+'/chapitre'+k,note:'La mesure clé ouvre chaque section.',tabs:[['melenchon','Mesures'],['budget','Budget 2027'],['evolution','Depuis 2022'],['debat','Ce qui fait débat'],['defense','Plaidoyer']]},
+{id:'philippe',pre:'Édouard',c:'Philippe',t:'Première version du programme, suite annoncée pour janvier 2027',src:'edouardphilippe.fr',url:k=>'https://www.edouardphilippe.fr/programme/'+k,note:'',tabs:[['philippe','Mesures'],['philippe-budget','Budget'],['philippe-evolution','Depuis 2022'],['philippe-debat','Ce qui fait débat']]},
+{id:'villepin',pre:'Dominique de',c:'Villepin',t:'« Projet France 2027 », programme en 25 chapitres',src:'lafrancehumaniste.fr',url:k=>`https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-${k}.html`,note:'Les numéros sont ceux du programme.',tabs:[['villepin','Mesures'],['villepin-budget','Budget'],['villepin-evolution','Depuis 2022'],['villepin-debat','Ce qui fait débat']]}];
+for(const c of cand)c.n=c.pre+' '+c.c;
+const T=[];let P=[],p,c,s,q;
 for(let l of $('data').textContent.split('\n')){l=l.trim();if(!l)continue;
  const [t]=l.split(' ',1),r=l.slice(t.length+1);
- if(t=='#'){const [a,id,b,u]=r.split('|');P.push(p={a,id,b,u,i:P.length,c:[]})}
- else if(t=='##'){const [a,k]=r.split('|');p.c.push(c={a,u:B+p.u+'/chapitre'+k,s:[]})}
+ if(t=='@')q=cand.find(c=>c.id==r);
+ else if(t=='#'){const [a,id=a,b,u]=r.split('|'),i=ids.indexOf(id);T.push(p={a:TH[id],id:q==cand[0]?id:q.id+'-'+id,b:b||TH[id],u,i,k:q.id,q,c:[]})}
+ else if(t=='##'){const [a,k]=r.split('|');p.c.push(c={a,u:q.url(k,p.u),s:[]})}
  else if(t=='###')c.s.push(s={a:r,m:[]});
- else{const x=r.match(/^(.*?)(?: \[([dls])\])?$/);s.m.push({t:x[1],w:x[2],k:t=='*',id:p.id+'|'+x[1]});n++}}
+ else{const x=r.match(/^(?:(\d+)\. )?(.*?)(?: \[([dls])\])?$/);s.m.push({t:x[2],o:x[1],w:x[3],k:t=='*',id:p.id+'|'+x[2]})}}
 const no=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'").toLowerCase(),
  es=x=>x.replace(/[&<>"']/g,h=>'&#'+h.charCodeAt()+';');
-const nf=x=>x.toLocaleString('fr-FR');$('nb').textContent=nf(n);
+const nf=x=>x.toLocaleString('fr-FR');
 let F=new Set;
 try{F=new Set(JSON.parse(localStorage.getItem('selection-mesures')||'[]'))}catch{}
 // Une mesure gardée avant une réécriture est rattachée au texte actuel le plus proche du même thème
-const all=P.flatMap(p=>p.c.flatMap(c=>c.s.flatMap(s=>s.m))),known=new Set(all.map(m=>m.id)),
+const all=T.flatMap(p=>p.c.flatMap(c=>c.s.flatMap(s=>s.m))),known=new Set(all.map(m=>m.id)),
  mots=x=>new Set(no(x).match(/[a-z0-9]{4,}/g)||[]);
 F=new Set([...F].map(id=>{if(known.has(id))return id;const [p,t='']=String(id).split('|'),w=[...mots(t)];let best='',top=.5;
  for(const m of all)if(m.id.startsWith(p+'|')){const v=mots(m.t),k=w.filter(x=>v.has(x)).length/(w.length||1);if(k>top){top=k;best=m.id}}return best}).filter(Boolean));
@@ -1366,69 +2418,93 @@ const col=[['#1d6b43','#1d6b43','#7fd0a0'],['#8a4b08','#8a4b08','#f0b26b'],['#a3
  tint=i=>`--c:light-dark(${col[i][1]},${col[i][2]})`;
 // Adresse stable d'une mesure, calculée sur son texte : elle change si le texte change
 const seen=new Set;
-for(const p of P)for(const [ci,c] of p.c.entries())for(const s of c.s)for(const m of s.m){let h=2166136261;for(const x of m.id)h=Math.imul(h^x.codePointAt(),16777619)>>>0;
+all.forEach((m,i)=>m.n=i+1);
+for(const p of T)for(const [ci,c] of p.c.entries())for(const s of c.s)for(const m of s.m){let h=2166136261;for(const x of m.id)h=Math.imul(h^x.codePointAt(),16777619)>>>0;
  let k='m-'+h.toString(36);while(seen.has(k))k+='b';seen.add(k);m.h=k;m.p=p;m.ci=ci}
-let part='',chap=0,neu=false,fav=false,fil='';
+let who='',part='',chap=0,neu=false,fav=false,fil='';
 const cnt=p=>p.c.reduce((a,c)=>a+c.s.reduce((b,s)=>b+s.m.length,0),0);
-$('panel').innerHTML=P.map((p,i)=>`<button class="af" data-p="${p.id}" style="background:${col[i][0]}"><span><b>${p.a}</b><small>${cnt(p)} mesures</small></span><svg viewBox="0 0 120 90" aria-hidden="true">${art[i]}</svg></button>`).join('');
+for(const c of cand)c.nb=T.filter(p=>p.k==c.id).reduce((a,p)=>a+cnt(p),0);$('nbp').textContent=cand[1].nb;
+$('nav').innerHTML=[['accueil','Accueil'],...cand.map(c=>[c.id,c.c]),['comparer','Comparer'],['methode','Méthode']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+$('choix').innerHTML=cand.map(c=>`<a class="ca" href="#${c.id}"><b><small>${c.pre}</small>${c.c}</b><span>${c.t}<br>${nf(c.nb)} mesures résumées</span><u>Lire ce programme</u></a>`).join('');
+// Le candidat ouvert change le titre, les affiches et les onglets
+const setWho=k=>{who=k;P=T.filter(p=>p.k==k);const c=cand.find(c=>c.id==k);
+ $('intro').innerHTML=c?`<h1>Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${c.t} : ${nf(c.nb)} mesures résumées, classées en six thèmes. Texte officiel : ${c.src}.</p>`
+  :`<h1>Le programme en clair</h1><p>Présidentielle 2027 : choisissez un candidat pour explorer son programme, résumé et classé. Site indépendant des campagnes. Premier tour le 11 avril, second tour le 25 avril.</p>`;
+ $('q').placeholder=c?'Chercher : retraite, loyer, IA, eau':'Chercher dans les trois programmes';$('q').setAttribute('aria-label',c?'Chercher dans les mesures de '+c.n:'Chercher dans les mesures des trois candidats');
+ $('panel').innerHTML=P.map(p=>`<button class="af" data-p="${p.id}" style="background:${col[p.i][0]}"><span><b>${p.a}</b><small>${cnt(p)} mesures</small></span><svg viewBox="0 0 120 90" aria-hidden="true">${art[p.i]}</svg></button>`).join('');
+ $('sub').hidden=!c;$('sub').innerHTML=c?`<b>${c.n}</b>`+c.tabs.map(([h,t])=>`<a href="#${h}">${t}</a>`).join(''):''};
+// Comparaison : sujets et mesures choisis dans comparer.txt
+const par={M:cand[0],P:cand[1],V:cand[2]},SU=[];
+for(const c of cand)c.m=all.filter(m=>m.p.k==c.id);
+for(const l of $('comp').textContent.trim().split('\n')){const x=l[0],v=l.slice(2);if(x=='='){const [a,h,t]=v.split('|');SU.push({a,h,i:ids.indexOf(t),m:[]})}else SU.at(-1).m.push(par[x].m[v])}
+const suj=ids.map((t,i)=>`<section style="${tint(i)}"><h3>${TH[t]}</h3><div>${SU.filter(x=>x.i==i).map(x=>`<a href="#comparer-${x.h}">${x.a}</a>`).join('')}</div></section>`).join('');
+$('sujets').querySelector('.suj').innerHTML=suj;
+const compare=h=>{const x=SU.find(x=>x.h==h);$('cible').style=x?tint(x.i):'';
+ $('cible').innerHTML=x?`<label for="sujet">Sujet</label><select id="sujet">${ids.map((t,i)=>`<optgroup label="${TH[t]}">${SU.filter(y=>y.i==i).map(y=>`<option value="${y.h}"${y==x?' selected':''}>${y.a}</option>`).join('')}</optgroup>`).join('')}</select><div class="col">${cand.map(c=>{const m=x.m.filter(m=>m.p.k==c.id),p=T.find(p=>p.k==c.id&&p.i==x.i);
+  return`<div><h3>${c.n}</h3>${m.length?`<ul>${m.map(m=>`<li><a href="#${m.h}">${es(m.t)}</a></li>`).join('')}</ul>`:'<p>Aucune mesure relevée sur ce sujet dans les textes consultés.</p>'}<a class="tt" href="#${p.id}">Tout le thème « ${p.a} »</a></div>`}).join('')}</div>`:`<div class="suj">${suj}</div>`;
+ if(x)$('sujet').onchange=e=>{nav('comparer-'+e.target.value);$('sujet').focus()}};
 $('idea').innerHTML='<span>Recherches fréquentes</span>'+['Smic','Retraite','Impôt','Logement','Hôpital','École','Nucléaire','Police','Outre-mer','OTAN'].map(x=>`<button>${x}</button>`).join('');
-// Recherche par début de mot, sur le texte de la mesure et le titre de sa section
+// Recherche par début de mot, sur le texte de la mesure et les titres de sa section et de son chapitre
 const has=(t,w)=>w.every(x=>new RegExp('(^|[^a-z0-9])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t));
 const hi=(t,w)=>{if(!w.length)return es(t);const a=[...t],f=a.map(x=>no(x)[0]||x).join('');const on=[];
  if(f.length!=t.length)return es(t);
  for(const x of w){let i=-1;while((i=f.indexOf(x,i+1))>=0)if(!i||!/[a-z0-9]/.test(f[i-1]))for(let j=0;j<x.length;j++)on[i+j]=1}
  let o='',k=0;a.forEach((x,i)=>{if(!!on[i]!=!!k){o+=k?'</mark>':'<mark>';k=!k}o+=es(x)});return o+(k?'</mark>':'')};
 
-const li=(m,w)=>`<div class="m${m.k?' cle':''}" id="${m.h}"><p>${hi(m.t,w)}${m.w?`<span class="nv" title="Présentée comme nouvelle par : ${src[m.w]}">Nouveau</span>`:''}</p><div class="ic"><button data-l="${m.h}" title="Copier le lien" aria-label="Copier le lien : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3.500-3.500a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3.500 3.500a4 4 0 0 0 5.700 5.700L12 17"/></svg></button><button data-f="${es(m.id)}" title="Garder" aria-pressed="${F.has(m.id)}" aria-label="Garder : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5Z"/></svg></button></div></div>`;
+const li=(m,w)=>`<div class="m${m.k?' cle':''}" id="${m.h}"><p>${hi(m.t,w)}${m.w?`<span class="nv" title="Présentée comme nouvelle par : ${src[m.w]}">Nouveau</span>`:''}${m.o?` <a class="no" href="${m.p.c[m.ci].u}#proposition-${m.o}">Proposition ${m.o}</a>`:''}</p><div class="ic"><button data-l="${m.h}" title="Copier le lien" aria-label="Copier le lien : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3.500-3.500a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3.500 3.500a4 4 0 0 0 5.700 5.700L12 17"/></svg></button><button data-f="${es(m.id)}" title="Garder" aria-pressed="${F.has(m.id)}" aria-label="Garder : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5Z"/></svg></button></div></div>`;
 const words=()=>no($('q').value).split(/\s+/).filter(Boolean);
+// Résultats d'une liste de thèmes ; max limite l'extrait affiché quand plusieurs candidats sont mélangés
+const res1=(L,w,max)=>{let tot=0,h='';for(const p of L)for(const c of p.c)for(const s of c.s){
+  const ms=s.m.filter(m=>(!neu||m.w)&&(!fav||F.has(m.id))&&(!w.length||has(no(m.t+' '+s.a+' '+c.a),w))),v=ms.slice(0,Math.max(0,max-tot));tot+=ms.length;
+  if(v.length)h+=`<section class="se" style="${tint(p.i)}"><h3>${hi(s.a,w)}</h3><a href="#${v[0].h}">${p.a} : voir le chapitre « ${c.a} »</a>${v.map(m=>li(m,w)).join('')}</section>`}return{h,tot}};
 function draw(){
- const w=words(),res=!!(w.length||neu||fav),home=!part&&!res,pi=P.findIndex(p=>p.id==part),cur=res?fil:part;
- $('top').classList.toggle('home',home);$('intro').hidden=!!part||res&&!!part;$('aff').hidden=$('idea').hidden=!home;$('corps').hidden=home;$('tabs').hidden=home;
- $('tabs').innerHTML=[{id:'',a:res?'Tous les thèmes':'Accueil'},...P].map((p,i)=>`<button class="bt" data-p="${p.id}" aria-pressed="${p.id==cur}"${i?` style="${tint(i-1)}"`:''}>${p.a}</button>`).join('');
+ const w=words(),res=!!(w.length||neu||fav),home=!part&&!res,tous=!who||fav,pi=P.findIndex(p=>p.id==part),cur=res?fil:part,ho=home&&!who;
+ $('top').classList.toggle('home',home);$('intro').hidden=!!part;$('aff').hidden=$('idea').hidden=!home||!who;$('choix').hidden=$('sujets').hidden=!ho;$('corps').hidden=home;$('tabs').hidden=home;$('new').hidden=who!='melenchon';
+ const R=!res?[]:tous?cand.map(c=>({c,...res1(T.filter(p=>p.k==c.id),w,fil||fav?1e9:6)})):P.map(p=>({p,...res1([p],w,1e9)}));
+ $('tabs').innerHTML=(res&&tous?[{id:'',a:'Tous les candidats'},...R.map(r=>({id:r.c.id,a:`${r.c.c} (${r.tot})`}))]:[{id:'',a:res?'Tous les thèmes':'Les six thèmes'},...P]).map(p=>`<button class="bt" data-p="${p.id}" aria-pressed="${p.id==cur}"${p.i>=0?` style="${tint(p.i)}"`:''}>${p.a}</button>`).join('');
  const on=$('tabs').querySelector('[aria-pressed=true]');if(on&&!home)$('tabs').scrollLeft=on.offsetLeft-$('tabs').offsetLeft-60;
  $('corps').classList.toggle('th',!!part&&!res);$('toc').hidden=!part||res;$('etat').hidden=!res;$('act').hidden=!fav||!F.size;
  $('new').setAttribute('aria-pressed',neu);$('fav').setAttribute('aria-pressed',fav);$('fav').textContent=`Ma sélection (${F.size})`;
  $('corps').style=pi>=0&&!res?tint(pi):'';
  if(home){$('liste').innerHTML='';return}
- if(!res){const p=P[pi],c=p.c[chap]||p.c[chap=0];
+ if(!res){const p=P[pi],c=p.c[chap]||p.c[chap=0],nm=c.s.reduce((a,s)=>a+s.m.length,0);
   $('toc').innerHTML=`<button aria-expanded="false">${c.a}</button><div><b>${p.b}</b><ol>${p.c.map((x,i)=>`<li><a href="#${p.id}-${i+1}"${i==chap?' aria-current="page"':''}>${x.a}</a>${i==chap?`<ul>${x.s.map((s,j)=>`<li><a href="#${p.id}-${i+1}" data-s="${j}">${s.a}</a></li>`).join('')}</ul>`:''}</li>`).join('')}</ol></div>`;$('toc').classList.remove('on');
   const nb=(i,t)=>p.c[i]?`<button class="bt" data-c="${i}">${t} : ${p.c[i].a}</button>`:'<span></span>';
-  $('liste').innerHTML=`<div class="ch"><h2>${c.a}</h2><p>${c.s.reduce((a,s)=>a+s.m.length,0)} mesures. La mesure clé ouvre chaque section. <a href="${c.u}">Lire le chapitre officiel</a></p></div>`+c.s.map((s,j)=>`<section class="se"><h3 id="s${j}">${s.a}</h3>${s.m.map(m=>li(m,[])).join('')}</section>`).join('')+`<div class="pas">${nb(chap-1,'Précédent')}${nb(chap+1,'Suivant')}</div>`;return}
- let tot=0;
- $('liste').innerHTML=P.filter(p=>!fil||p.id==fil).map(p=>{const h=p.c.map((c,ci)=>c.s.map(s=>{
-   const ms=s.m.filter(m=>(!neu||m.w)&&(!fav||F.has(m.id))&&(!w.length||has(no(m.t+' '+s.a),w)));if(!ms.length)return'';tot+=ms.length;
-   return`<section class="se"><h3>${hi(s.a,w)}</h3><a href="#${ms[0].h}">Voir dans le chapitre « ${c.a} »</a>${ms.map(m=>li(m,w)).join('')}</section>`}).join('')).join('');
-  return h&&`<div style="${tint(p.i)}"><h2 class="grp">${p.b}</h2>${h}</div>`}).join('');
- $('etat').textContent=tot?`${nf(tot)} mesure${tot>1?'s':''} trouvée${tot>1?'s':''}${fil?' dans ce thème':' dans tous les thèmes'}.`:fav&&!F.size?'Votre sélection est vide. Touchez le signet à côté d’une mesure pour la garder ici.':'Aucune mesure ne correspond. Essayez un mot plus court'+(fil?' ou un autre thème.':'.')}
-const V=[...document.querySelectorAll('#nav a')].map(a=>a.hash.slice(1));
-const show=v=>{document.body.dataset.v=v;for(const a of document.querySelectorAll('#nav a')){const on=a.hash=='#'+v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)$('nav').scrollLeft=a.offsetLeft-60}};
-const byH=new Map(P.flatMap(p=>p.c.flatMap(c=>c.s.flatMap(s=>s.m))).map(m=>[m.h,m]));
+  $('liste').innerHTML=`<div class="ch"><h2>${c.a}</h2><p>${nm} mesure${nm>1?'s':''}. ${p.q.note}${P.some(x=>x!=p&&x.c.some(y=>y.u==c.u))?' Le reste de ce chapitre est classé dans un autre thème.':''} <a href="${c.u}">Lire le texte officiel</a></p></div>`+c.s.map((s,j)=>`<section class="se"><h3 id="s${j}">${s.a}</h3>${s.m.map(m=>li(m,[])).join('')}</section>`).join('')+`<div class="pas">${nb(chap-1,'Précédent')}${nb(chap+1,'Suivant')}</div>`;return}
+ const vus=R.filter(r=>!fil||(r.c||r.p).id==fil),tot=vus.reduce((a,r)=>a+r.tot,0);
+ $('liste').innerHTML=vus.map(r=>r.tot?`<div${r.p?` style="${tint(r.p.i)}"`:''}><h2 class="grp">${r.c?r.c.n:r.p.b}</h2>${r.h}${r.c&&!fil&&!fav&&r.tot>6?`<button class="bt" data-k="${r.c.id}" style="margin-top:14px">Voir les ${nf(r.tot)} mesures : ${r.c.c}</button>`:''}</div>`:r.c&&!fil&&w.length&&tot?`<div><h2 class="grp">${r.c.n}</h2><p>Aucune mesure ne contient ces mots.</p></div>`:'').join('');
+ $('etat').textContent=tot?`${nf(tot)} mesure${tot>1?'s':''} trouvée${tot>1?'s':''}${fil?(tous?' chez ce candidat':' dans ce thème'):tous?' dans les trois programmes':' dans ce programme'}.`:fav&&!F.size?'Votre sélection est vide. Touchez le signet à côté d’une mesure pour la garder ici.':'Aucune mesure ne correspond. Essayez un mot plus court'+(fil?(tous?' ou un autre candidat.':' ou un autre thème.'):'.')}
+const show=v=>{document.body.dataset.v=v;for(const e of document.querySelectorAll('.v'))e.classList.toggle('on',e.id==v);
+ for(const [n,h] of [['nav',who||(v=='mesures'?'accueil':v)],['sub',v=='mesures'?who:v]])for(const a of $(n).querySelectorAll('a')){const on=a.hash=='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)$(n).scrollLeft=a.offsetLeft-60}};
+const byH=new Map(all.map(m=>[m.h,m]));
 const clear=()=>{$('q').value='';neu=fav=false;fil=''};
-// Une adresse mène à un onglet, un thème, un chapitre (#social-2) ou une mesure (#m-...)
-const open=h=>{const m=byH.get(h),t=h.match(/^([a-z]+)(?:-(\d))?$/),p=t&&P.find(p=>p.id==t[1]);
- if(V.includes(h)&&h!='mesures'){show(h);scrollTo(0,0);return}
- clear();show('mesures');part=m?m.p.id:p?p.id:'';chap=m?m.ci:p?Math.min((t[2]||1)-1,p.c.length-1):0;draw();
+// Une adresse mène à un candidat (#villepin), un thème (#villepin-social), un chapitre (#social-2), une rubrique, un sujet comparé (#comparer-sante) ou une mesure (#m-...)
+const open=h=>{if(h=='mesures')h='melenchon';const m=byH.get(h),t=h.match(/^([a-z-]+?)(?:-(\d))?$/),p=t&&T.find(p=>p.id==t[1]),g=h.match(/^comparer(?:-(.+))?$/),v=g?'comparer':h&&$(h)?.classList.contains('v')?h:'';
+ if(v){setWho($(v).dataset.k||'');clear();part='';draw();if(g)compare(g[1]);show(v);scrollTo(0,0);return}
+ clear();part=m?m.p.id:p?p.id:'';setWho(m?m.p.k:p?p.k:cand.some(c=>c.id==h)?h:'');chap=m?m.ci:p?Math.min((t[2]||1)-1,p.c.length-1):0;draw();show('mesures');
  if(m){const e=$(h);e.classList.add('hit');e.scrollIntoView({block:'center'})}else scrollTo(0,0)};
 const nav=h=>{open(h);try{if(location.hash!='#'+h)history.pushState(null,'','#'+h)}catch{}};
 addEventListener('hashchange',()=>open(location.hash.slice(1)));
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
  if(a.dataset.s){$('toc').classList.remove('on');$('s'+a.dataset.s).scrollIntoView();return}nav(a.hash.slice(1))});
 $('panel').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.p)};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(words().length||neu||fav){const x=$('tabs').scrollLeft;fil=b.dataset.p;draw();$('tabs').scrollLeft=x}else nav(b.dataset.p||'mesures')};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(words().length||neu||fav){const x=$('tabs').scrollLeft;fil=b.dataset.p;draw();$('tabs').scrollLeft=x}else nav(b.dataset.p||who)};
 $('idea').onclick=e=>{if(e.target.tagName=='BUTTON'){$('q').value=e.target.textContent;draw();scrollTo(0,0)}};
 $('toc').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-expanded',$('toc').classList.toggle('on'))};
 $('q').oninput=()=>{fil='';draw()};
-$('new').onclick=()=>{neu=!neu;fav=false;fil='';draw()};$('fav').onclick=()=>{fav=!fav;neu=false;fil='';if(fav)$('q').value='';draw()};
+$('new').onclick=()=>{neu=!neu;fav=false;fil='';draw()};
+$('fav').onclick=()=>{fav=!fav;neu=false;fil='';if(fav)$('q').value='';draw()};
 let timer;const say=t=>{$('dit').textContent=t;$('dit').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('dit').hidden=true,3500)};
 const link=h=>location.href.split('#')[0]+'#'+h;
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let k=false;try{k=document.execCommand('copy')}catch{}a.remove();say(k?ok:'Copie refusée par le navigateur : '+t.slice(0,120))}};
 $('liste').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){fil=b.dataset.k;draw();scrollTo(0,0);return}
  if(b.dataset.c)return nav(part+'-'+(+b.dataset.c+1));
  if(b.dataset.l)return copy(link(b.dataset.l),'Lien de la mesure copié');
  const k=b.dataset.f;F.has(k)?F.delete(k):F.add(k);try{localStorage.setItem('selection-mesures',JSON.stringify([...F]))}catch{}
  if(fav)draw();else{b.setAttribute('aria-pressed',F.has(k));$('fav').textContent=`Ma sélection (${F.size})`}};
-const sel=()=>P.map(p=>({p,m:p.c.flatMap(c=>c.s.flatMap(s=>s.m.filter(m=>F.has(m.id)).map(m=>({t:m.t,u:c.u,c:c.a}))))})).filter(x=>x.m.length);
-$('copy').onclick=()=>copy(sel().map(x=>x.p.b+'\n'+x.m.map(m=>`- ${m.t} (${m.u})`).join('\n')).join('\n\n'),'Sélection copiée');
+const sel=()=>T.map(p=>({p,m:p.c.flatMap(c=>c.s.flatMap(s=>s.m.filter(m=>F.has(m.id)).map(m=>({t:m.t,u:c.u,c:c.a}))))})).filter(x=>x.m.length);
+$('copy').onclick=()=>copy(sel().map(x=>x.p.q.n+' : '+x.p.a+'\n'+x.m.map(m=>`- ${m.t} (${m.u})`).join('\n')).join('\n\n'),'Sélection copiée');
 $('print').onclick=()=>print();
 const bars=(id,a)=>$(id).innerHTML=a.map(([l,v,x])=>`<div class="br${x?' nd':''}"><div><span>${l}</span><b>${x?'environ ':''}${String(v).replace('.',',')} Md€</b></div><i style="width:${v/56.1*100}%"></i></div>`).join('');
 bars('rec',[['Réduction de niches fiscales',22],['Droits de succession',20],['Taxe Zucman sur les patrimoines de plus de 100 M€',15],['ISF climatique',10],['Fin de la flat tax',9],['Non détaillé dans la source',30.4,1]]);
@@ -1475,28 +2551,31 @@ const so=a=>'<small>'+(a.length>1?'Sources : ':'Source : ')+a.map(([n,u])=>`<a h
 const at=a=>a.map(([t,x,y,p,q])=>`<details class="at" name="attaque"><summary>${t.replace(/« /g,'«\u00a0').replace(/ ([»?!:])/g,'\u00a0$1')}</summary><div><div><strong>L’attaque</strong><p>${x}</p>${so(p)}</div><div><strong>La réponse des insoumis</strong><p>${y}</p>${so(q)}</div></div></details>`).join(''),k=def.indexOf(0);
 $('d1').innerHTML=at(def.slice(0,k));$('d2').innerHTML=at(def.slice(k+1));
 // Assistant sans IA : recherche des mesures et rubriques proches des mots de la question
-const TABS={budget:'Budget 2027',debat:'Ce qui fait débat',defense:'Plaidoyer'};
+const TABS=Object.fromEntries([...cand.flatMap(c=>c.tabs.slice(1).map(([h,t])=>[h,t+' ('+c.c+')'])),['methode','Méthode']]);
+// Candidats concernés : ceux que la question nomme, sinon celui qui est ouvert, sinon tous
+const vise=(q,k=who)=>{const a=cand.filter(c=>no(q).includes(no(c.c)));return a.length?a:k?cand.filter(c=>c.id==k):cand};
 let log=[];
-const cites=c=>c.length?'<div class="cit">'+c.map((k,i)=>{const m=all[k-1];return`<a href="#${m?m.h:k}"${m?` style="${tint(m.p.i)}"`:''}><b>${i+1}</b><span>${m?es(m.t)+`<small>${m.p.a}</small>`:'Onglet « '+TABS[k]+' »'}</span></a>`}).join('')+'</div>':'';
+const cites=c=>c.length?'<div class="cit">'+c.map((k,i)=>{const m=all[k-1];return`<a href="#${m?m.h:k}"${m?` style="${tint(m.p.i)}"`:''}><b>${i+1}</b><span>${m?es(m.t)+`<small>${m.p.q.c} : ${m.p.a}</small>`:'Onglet « '+TABS[k]+' »'}</span></a>`}).join('')+'</div>':'';
 // Recherche par mots : mots rares d'abord, avec quelques équivalents
-const VIDE=new Set("a ai au aux avec ce ces cet cette comment contre dans de des dit du elle elles en est et etre fait faire faut il ils je la le les leur lui ma mais mes moi mon ne ni nous on ou par parle pas plus pour pourquoi prevoit prevu prevue programme propose proposent proposition propositions mesure mesures melenchon lfi insoumis insoumise jean luc qu quand que quel quelle quelles quels quelqu qui quoi sa sans se ses si son sont sur ta te tes ton tu un une va veut veulent vont vos votre vous y sera seront peut concernant propos sujet question savoir dire donne cela ca chose choses combien avoir etes est-ce d l s n c j m t".split(' ')),
+const VIDE=new Set("a ai au aux avec ce ces cet cette comment contre dans de des dit du elle elles en est et etre fait faire faut il ils je la le les leur lui ma mais mes moi mon ne ni nous on ou par parle pas plus pour pourquoi prevoit prevu prevue programme propose proposent edouard philippe dominique villepin candidat candidats trois programmes difference differences entre comparer proposition propositions mesure mesures melenchon lfi insoumis insoumise jean luc qu quand que quel quelle quelles quels quelqu qui quoi sa sans se ses si son sont sur ta te tes ton tu un une va veut veulent vont vos votre vous y sera seront peut concernant propos sujet question savoir dire donne cela ca chose choses combien avoir etes est-ce d l s n c j m t".split(' ')),
  EQ=[['retraite','pension'],['salaire','smic','paie'],['loyer','logement','locataire','hlm'],['impot','fiscal','taxe','isf'],['sante','hopita','soin','medecin'],['ecole','educat','eleve','enseignant','professeur'],['etudiant','universit'],['ia','intelligence artificielle','algorithm'],['climat','ecolog','emission','carbone'],['immigr','migr','asile','exil','titre de sejour','sans-papiers'],['voiture','automobile','vehicule'],['train','ferroviaire','sncf'],['police','policier','securite'],['chomage','chomeur','emploi'],['agricult','paysan','agricole'],['femme','feminis','sexiste'],['ue','europe','europeen'],['armee','militaire','defense nationale'],['prison','carceral','detenu'],['energie','electricite','nucleaire','renouvelable'],['handicap','validis'],['animaux','animal'],['constitution','constituante','republique'],['dette','bce'],['jeune','jeunesse'],['financ','budget','recette']];
-const find=q=>{const w=[...new Set((no(q).match(/[a-z0-9]+(?:-[a-z0-9]+)*/g)||[]).filter(x=>x.length>1&&!VIDE.has(x)))];
+const find=(q,k)=>{const L=vise(q,k),w=[...new Set((no(q).match(/[a-z0-9]+(?:-[a-z0-9]+)*/g)||[]).filter(x=>x.length>1&&!VIDE.has(x)))];
  const re=x=>new RegExp('(^|[^a-z0-9])'+x+(x.length<4?'(?![a-z0-9])':''));
  const g=w.map(x=>{const b=x.length>4?x.replace(/[sx]$/,''):x,e=EQ.find(e=>e.some(y=>b.startsWith(y)||y.length>4&&y.startsWith(b)&&b.length>3));return Object.assign([[re(b),1],...(e||[]).filter(y=>!b.startsWith(y)).map(y=>[re(y),.5])],{th:!!e})}),th=g.some(f=>f.th);
- const D=P.flatMap(p=>p.c.flatMap(c=>c.s.flatMap(x=>x.m.map(m=>({m,t:no(m.t),s:no(x.a),k:m.k}))))),A=D.map(d=>g.map(f=>Math.max(0,...f.map(([r,v])=>r.test(d.t)?v:r.test(d.s)?v*.4:0)))),
+ const D=T.filter(p=>L.includes(p.q)).flatMap(p=>p.c.flatMap(c=>c.s.flatMap(x=>x.m.map(m=>({m,t:no(m.t),s:no(x.a+' '+c.a),k:m.k}))))),A=D.map(d=>g.map(f=>['t','s'].reduce((a,k)=>a+Math.max(0,...f.map(([r,v])=>r.test(d[k])?v:0))*(k=='t'?.8:1),0))),
   idf=g.map((f,i)=>Math.log(1+D.length/(1+A.filter(a=>a[i]).length))*(f.th?3:1)); // un mot de thème compte plus qu'un mot courant
  const m=D.map((d,j)=>({m:d.m,v:A[j].reduce((a,x,i)=>a+x*idf[i],0)*(d.k?1.1:1)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),top=m[0]?.v||0;
- const x=[...document.querySelectorAll('.cr,.at')].filter(e=>g.some(f=>f.th==th&&f[0][0].test(no(e.textContent)))).slice(0,4).map(e=>({k:e.className=='at'?'defense':'debat',t:e.querySelector('h3,summary').textContent}));
- if(/financ|budget|recette|cout/.test(no(q)))x.unshift({k:'budget',t:'Le budget annoncé pour 2027'});
- return{m:m.filter(x=>x.v>=top*.45).slice(0,8).map(x=>String(all.indexOf(x.m)+1)),x}};
-const near=q=>{const f=find(q);return(f.x.length?'<p>Rubriques à lire :</p><div class="cit" style="margin:8px 0 18px">'+f.x.map(x=>`<a href="#${x.k}" style="display:block"><span>${es(x.t)}<small>Onglet « ${TABS[x.k]} »${x.k=='defense'?', qui prend parti':''}</small></span></a>`).join('')+'</div>':'')
- +(f.m.length?`<p>${f.m.length>1?'Mesures les plus proches':'Mesure la plus proche'} des mots de votre question :</p>${cites(f.m)}`:'<p>Aucune mesure ne contient ces mots. Cela ne veut pas dire que le programme n’en parle pas : essayez un autre mot.</p>')};
-const intro='<p>Posez une question avec vos mots. L’assistant fonctionne sans IA : il ne rédige pas de réponse, il retrouve les mesures les plus proches.</p>';
+ const x=[...document.querySelectorAll('.cr,.at')].filter(e=>/debat|defense/.test(e.closest('.v').id)&&L.some(c=>c.id==e.closest('.v').dataset.k)&&(L.length==1||e.className!='at')&&g.some(f=>f.th==th&&f[0][0].test(no(e.textContent)))).slice(0,4).map(e=>({k:e.closest('.v').id,t:e.querySelector('h3,summary').textContent}));
+ if(/financ|budget|recette|cout/.test(no(q)))x.unshift(...L.map(c=>({k:c.tabs[1][0],t:'Le budget annoncé'})));
+ const b=m.filter(x=>x.v>=top*.45);return{L:L.map(c=>({c,m:b.filter(x=>x.m.p.q==c).slice(0,L.length>1?4:8).map(x=>String(x.m.n))})),x}};
+const near=(q,k)=>{const f=find(q,k);return(f.x.length?'<p>Rubriques à lire :</p><div class="cit" style="margin:8px 0 18px">'+f.x.map(x=>`<a href="#${x.k}" style="display:block"><span>${es(x.t)}<small>Onglet « ${TABS[x.k]} »${x.k=='defense'?', qui prend parti':''}</small></span></a>`).join('')+'</div>':'')
+ +(f.L.some(l=>l.m.length)?`<p>Mesures les plus proches des mots de votre question :</p>${f.L.map(l=>(f.L.length>1?`<p style="margin-top:16px"><strong>${l.c.n}</strong></p>`:'')+(cites(l.m)||'<p class="note">Aucune mesure proche.</p>')).join('')}`:'<p>Aucune mesure ne contient ces mots. Cela ne veut pas dire que les programmes n’en parlent pas : essayez un autre mot.</p>')};
+const qui=()=>who?`Posez une question sur le programme ouvert, celui de ${cand.find(c=>c.id==who).n}.`:'Posez une question sur un candidat, ou demandez une comparaison.';
+const intro=()=>`<p>${qui()} L’assistant fonctionne sans IA : il ne rédige pas de réponse, il retrouve les mesures les plus proches de vos mots.</p>`;
 const paint=()=>{$('raz').hidden=!log.length;
- $('fil').innerHTML=intro+(log.length?'':['Que prévoit le programme pour les retraites ?','Comment le programme est-il financé ?','Que propose-t-il sur le logement ?'].map(x=>`<button class="ex">${x}</button>`).join(''))+log.map(q=>`<div class="qu">${es(q.replace(/ ([?!:;»])/g,'\u00a0$1'))}</div><div class="rep">${near(q)}</div>`).join('')};
+ $('fil').innerHTML=intro()+(log.length?'':(who?['Que prévoit le programme pour les retraites ?','Comment le programme est-il financé ?','Que propose-t-il sur le logement ?']:['Que proposent les trois candidats sur les retraites ?','Quelles différences sur l’immigration ?','Comment chacun veut-il réduire le déficit ?']).map(x=>`<button class="ex">${x}</button>`).join(''))+log.map(e=>`<div class="qu">${es(e.q.replace(/ ([?!:;»])/g,'\u00a0$1'))}</div><div class="rep">${near(e.q,e.w)}</div>`).join('')};
 const bas=()=>{const q=[...$('fil').querySelectorAll('.qu')].pop();if(q)$('fil').scrollTop=q.offsetTop-$('fil').offsetTop-8};
-const send=q=>{q=q.trim();if(!q)return;log.push(q);$('mot').value='';paint();bas()};
+const send=q=>{q=q.trim();if(!q)return;log.push({q,w:who});$('mot').value='';paint();bas()};
 const bot=on=>{$('bot').hidden=!on;$('ask').hidden=on;$('ask').setAttribute('aria-expanded',on);if(on){paint();bas();$('mot').focus()}else $('ask').focus()};
 $('ask').onclick=()=>bot(true);$('ferme').onclick=()=>bot(false);$('bot').onkeydown=e=>{if(e.key=='Escape')bot(false)};
 $('raz').onclick=()=>{log=[];paint();$('mot').focus()};
