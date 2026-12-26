@@ -1,12 +1,16 @@
 # Le programme en clair
 
-Site indépendant pour explorer et comparer trois programmes de l'élection présidentielle de 2027, ceux de Jean-Luc Mélenchon, d'Édouard Philippe et de Dominique de Villepin : https://julienrude-glitch.github.io/le-programme-en-clair/
+Site indépendant pour explorer et comparer les programmes de sept candidats à l'élection présidentielle de 2027 : https://julienrude-glitch.github.io/le-programme-en-clair/
 
-Site édité par Julien Rude. Il n'est ni produit ni validé par les candidats, leurs partis ou leurs campagnes. Les mesures sont résumées à partir des textes officiels, qui seuls font foi :
+Site édité par Julien Rude. Il n'est ni produit ni validé par les candidats, leurs partis ou leurs campagnes. Les mesures sont résumées à partir des textes officiels, qui seuls font foi (état au 26 décembre 2026) :
 
-- [Jean-Luc Mélenchon](https://melenchon2027.fr/programme/livre/) ;
+- [Gabriel Attal](https://attalpresident.fr/programme), en cours de publication ;
+- [Marine Le Pen](https://marinelepen.com/), plans thématiques, pas encore de programme complet ;
+- [David Lisnard](https://www.unenouvelleenergie.fr/notre-programme/), programme de son parti, celui de la campagne est attendu en janvier 2027 ;
+- [Jean-Luc Mélenchon](https://melenchon2027.fr/programme/livre/), complet ;
 - [Édouard Philippe](https://www.edouardphilippe.fr/programme), première version, suite annoncée pour janvier 2027 ;
-- [Dominique de Villepin](https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html).
+- [Bruno Retailleau](https://www.avecretailleau.fr/projet), en cours de publication ;
+- [Dominique de Villepin](https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html), complet.
 
 Les candidats sont présentés par ordre alphabétique, avec les mêmes thèmes. Les onglets « Plaidoyer », un par candidat, sont les seuls à défendre un point de vue.
 
