@@ -10,7 +10,7 @@
 <link rel="icon" href="icone.svg?v=3" type="image/svg+xml">
 <style>
 @font-face{font-family:Archivo;font-weight:400 800;font-stretch:75% 125%;font-display:swap;src:url(archivo.woff2) format("woff2")}
-#pied{padding-block:22px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}#pied p{max-width:none}
+#pied{padding-block:22px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}#pied p{max-width:none}body:not([data-v=methode]) #pied{display:none}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101216);--ink:light-dark(#101114,#f3f4f6);--soft:light-dark(#5b5f68,#a9aeb8);--line:light-dark(#e3e5e9,#2d3139);--sun:light-dark(#e6ebff,#2c3558);--hot:light-dark(#b3261e,#ff9d8f);--field:light-dark(#fff,#181b21);--gold:light-dark(#101114,#f3f4f6);--plum:light-dark(#6b1c52,#f0a6d6);--c:var(--ink)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
@@ -21,7 +21,7 @@ h1{font-size:clamp(28px,4.2vw,48px);font-stretch:88%}h2{font-size:clamp(26px,3.2
 p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
 #nav{position:sticky;top:0;z-index:3;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:max(6px,calc((100vw - 1200px)/2 - 14px),calc(4vw - 14px))}
-#nav a{flex:none;padding:13px 14px 10px;text-decoration:none;border-bottom:3px solid transparent}#nav a:hover{text-decoration:underline}#nav a[aria-current]{border-color:var(--ink);font-weight:650}#nav a:focus-visible{outline-offset:-4px}
+#nav a{flex:none;padding:13px 14px 10px;text-decoration:none;border-bottom:3px solid transparent}#nav a:hover{text-decoration:underline}#nav a[aria-current]{border-color:var(--ink);font-weight:650}#nav a:focus-visible{outline-offset:-4px}#nav a[href="#comparer"],#nav a[href="#methode"]{font-weight:700}
 .v,#mes{display:none}[data-v=mesures] #mes,.v.on{display:block}.v{scroll-margin-top:400px}
 #sub{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding:12px max(12px,calc((100vw - 1200px)/2 - 4px),calc(4vw - 4px)) 0}#sub a{flex:none;min-height:44px;padding:10px 12px;text-decoration:none;border-radius:12px;line-height:24px}#sub a:hover{text-decoration:underline}#sub a[aria-current]{background:var(--sun);font-weight:650}#sub b{flex:none;padding:10px 12px 10px 4px;line-height:24px}
 #sub:not([hidden])~* #top.home{padding-top:20px}
@@ -29,7 +29,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 .ca{display:flex;flex-direction:column;border:1px solid var(--soft);border-radius:18px;padding:20px 22px 18px;text-decoration:none;transition:background .15s,color .15s}.ca b{font-weight:750;font-size:clamp(30px,3.2vw,43px);line-height:1;font-stretch:80%;letter-spacing:-.01em}.ca b small{display:block;font-size:19px;font-weight:500;font-stretch:100%;letter-spacing:0;margin-bottom:4px;line-height:1.2}.ca span{display:block;margin-top:14px;line-height:1.4}.ca>small{margin-top:auto;padding-top:10px;color:var(--soft);font-size:15px;line-height:1.35}.ca:hover>small{color:inherit}.co{background:var(--sun);border-color:transparent}.ca:hover{background:var(--ink);color:var(--bg)}
 .pt{color:var(--soft);font-size:15px;margin-top:12px}
 .suj h3{font-size:16px;color:var(--c);margin:18px 0 8px}.suj div{display:flex;flex-wrap:wrap;gap:8px}.suj a{min-height:44px;padding:9px 14px;border:1px solid var(--c);color:var(--c);border-radius:12px;text-decoration:none}.suj a:hover{background:var(--c);color:var(--bg)}
-#sujets{padding-top:34px}#sujets h2{font-size:clamp(24px,2.6vw,32px)}#sujets .suj,#cible .suj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 36px}
+#sujets{padding-top:34px}#sujets h2,#tq{font-size:clamp(24px,2.6vw,32px)}#tq{margin-top:40px}#tq:not([hidden])+.row{margin-top:14px!important}#sujets .suj,#cible .suj{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 36px}
 #cible{margin-top:20px}#cible label{display:block;margin-bottom:6px;color:var(--soft)}#cible select{font:inherit;font-weight:650;color:inherit;background:var(--field);border:1px solid var(--soft);border-radius:12px;height:48px;padding:0 12px;width:100%;max-width:420px}
 .col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:26px 36px;margin-top:26px}.col>details{border-top:3px solid var(--c);padding-top:12px}.col h3{font-size:22px}.col summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;cursor:pointer;list-style:none;margin-bottom:6px}.col summary::-webkit-details-marker{display:none}.col summary span{color:var(--soft);font-size:15px;white-space:nowrap;margin-left:auto}.col summary::after{content:"+";font-size:24px;line-height:1;color:var(--c);width:18px;text-align:center;align-self:center}.col [open]>summary::after{content:"–"}
 #qui{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#qui p{flex-basis:100%;max-width:none;text-align:left;color:var(--soft)}.col ul{list-style:none;margin:0;padding:0}.col li a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.42}.col li a:hover{text-decoration:underline}.col .tt{display:inline-block;padding:12px 0;color:var(--c)}
@@ -105,12 +105,12 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 .two,.at>div{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){#sub b{display:none}#choix{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#choix{gap:8px;margin-top:18px}.ca{padding:12px 12px 10px;border-radius:14px}.ca b{font-size:27px}.ca b small{font-size:15px;margin-bottom:2px}.ca span{margin-top:8px;font-size:15px;line-height:1.3}.ca>small{font-size:14px;padding-top:4px;line-height:1.3}}
-@media(min-width:821px){.home #intro{text-align:center;padding-top:20px}.home h1{font-size:clamp(46px,5.6vw,72px);font-stretch:100%;letter-spacing:-.03em}#choix{margin-top:36px}.home #intro p{margin:14px auto 0;font-size:18px;max-width:58ch;text-wrap:balance}.home .row{max-width:820px;margin:28px auto 0}.home .row>*{height:50px!important}#idea{justify-content:center}}
+@media(min-width:821px){.home #intro{text-align:center;padding-top:20px}.home h1{font-size:clamp(46px,5.6vw,72px);font-stretch:100%;letter-spacing:-.03em}#choix{margin-top:36px}.home #intro p{margin:14px auto 0;font-size:18px;max-width:58ch;text-wrap:balance}.home .row{margin-top:28px}.home .row>*{height:50px!important}#idea{justify-content:center}}
 @media(max-width:600px){.m p{text-align:left;hyphens:manual;-webkit-hyphens:manual}#top.home{padding-top:18px}#top.home p{font-size:15px;line-height:1.4}.row{margin-top:14px;gap:8px}.row input{flex-basis:100%}.row .bt{flex:1}
 .panel{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;gap:8px}.af{aspect-ratio:auto;height:138px;border-radius:12px;padding:8px 8px 0}.af b{font-size:16px}.af small{font-size:13px;margin-top:2px}.af svg{width:calc(100% + 16px);margin:0 -8px}
 .cmp{grid-template-columns:minmax(0,1fr)}.cmp.h{display:none}.cmp [data-l]::before{content:attr(data-l) " : ";font-weight:400;color:var(--soft)}.ic button{width:36px;padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{#ask,#bot{display:none!important}body{padding:0}#intro{display:block!important}:root{color-scheme:light}#nav,#sub,#choix,#sujets,.row,#tabs,#act,.ic,#toc,.pas,#dit,.panel,#idea{display:none!important}#top.home{background:none}#corps.th{display:block}.m,.se>h3{break-inside:avoid}.band{padding:0 0 12px}}
+@media print{#ask,#bot{display:none!important}body{padding:0}#intro{display:block!important}:root{color-scheme:light}#nav,#sub,#choix,#sujets,#tq,.row,#tabs,#act,.ic,#toc,.pas,#dit,.panel,#idea{display:none!important}#top.home{background:none}#corps.th{display:block}.m,.se>h3{break-inside:avoid}.band{padding:0 0 12px}}
 </style></head><body data-v="mesures">
 <nav id="nav" aria-label="Candidats et pages communes"></nav>
 <nav id="sub" aria-label="Rubriques du candidat" hidden></nav>
@@ -118,6 +118,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <header class="band home" id="top">
 <div id="intro"></div>
 <div id="choix"></div>
+<h2 id="tq">Chercher dans les sept programmes</h2>
 <div class="row"><input id="q" type="search" placeholder="Chercher : retraite, loyer, IA, eau" aria-label="Chercher dans toutes les mesures" autocomplete="off">
 <button class="bt" id="new" aria-pressed="false">Nouveautés</button><button class="bt" id="fav" aria-pressed="false">Ma sélection (0)</button></div>
 <div id="tabs" role="group" aria-label="Thèmes" hidden></div>
@@ -273,7 +274,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <p>Ce site n’utilise ni cookie ni mesure d’audience. Les questions et la sélection de mesures restent dans votre navigateur. Le site est hébergé par GitHub, qui peut enregistrer l’adresse IP des visiteurs.</p>
 <p>Dates du scrutin&nbsp;: <a href="https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1">communiqué de l’Élysée du 23 décembre 2026</a>. Dans plusieurs territoires d’outre-mer, le vote a lieu la veille.</p>
 </section>
-<footer class="band" id="pied"><p>Le programme en clair est un site indépendant, édité par Julien Rude. Il n’est ni produit ni validé par les candidats, leurs partis ou leurs campagnes. Textes officiels : <a href="https://attalpresident.fr/programme">attalpresident.fr</a>, <a href="https://marinelepen.com/">marinelepen.com</a>, <a href="https://www.unenouvelleenergie.fr/notre-programme/">unenouvelleenergie.fr</a>, <a href="https://melenchon2027.fr/programme/livre/">melenchon2027.fr</a>, <a href="https://www.edouardphilippe.fr/programme">edouardphilippe.fr</a>, <a href="https://www.avecretailleau.fr/projet">avecretailleau.fr</a>, <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html">lafrancehumaniste.fr</a>. <a href="#methode">Méthode et sources</a></p></footer>
+<footer class="band" id="pied"><p>Le programme en clair est un site indépendant, édité par Julien Rude. Il n’est ni produit ni validé par les candidats, leurs partis ou leurs campagnes. Textes officiels : <a href="https://attalpresident.fr/programme">attalpresident.fr</a>, <a href="https://marinelepen.com/">marinelepen.com</a>, <a href="https://www.unenouvelleenergie.fr/notre-programme/">unenouvelleenergie.fr</a>, <a href="https://melenchon2027.fr/programme/livre/">melenchon2027.fr</a>, <a href="https://www.edouardphilippe.fr/programme">edouardphilippe.fr</a>, <a href="https://www.avecretailleau.fr/projet">avecretailleau.fr</a>, <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html">lafrancehumaniste.fr</a>.</p></footer>
 <button id="ask" aria-expanded="false" aria-controls="bot">Poser une question</button>
 <section id="bot" role="dialog" aria-labelledby="bott" hidden><header><h2 id="bott">Assistant (sans IA)</h2><button id="raz" hidden>Effacer</button><button id="ferme">Fermer</button></header>
 <div id="fil" tabindex="0" aria-label="Conversation"></div>
@@ -3870,7 +3871,7 @@ $('choix').innerHTML=cand.map(c=>`<a class="ca" href="#${c.id}"><b><small>${c.pr
 const setWho=k=>{who=k;P=T.filter(p=>p.k==k);const c=cand.find(c=>c.id==k);
  $('intro').innerHTML=c?`<h1>Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${c.t}. ${nf(c.nb)} mesures résumées, classées en six thèmes. Site officiel : ${c.src}.</p>`
   :`<h1>Le programme en clair</h1><p>Présidentielle 2027 : choisissez un candidat pour explorer son programme, résumé et classé. Site indépendant des campagnes. Premier tour le 11 avril, second tour le 25 avril.</p>`;
- $('q').placeholder=c?'Chercher : retraite, loyer, IA, eau':'Chercher dans les sept programmes';$('q').setAttribute('aria-label',c?'Chercher dans les mesures de '+c.n:'Chercher dans les mesures des sept candidats');
+ $('q').placeholder='Chercher : retraite, loyer, IA, eau';$('q').setAttribute('aria-label',c?'Chercher dans les mesures de '+c.n:'Chercher dans les mesures des sept candidats');
  $('panel').innerHTML=P.map(p=>`<button class="af" data-p="${p.id}" style="background:${col[p.i][0]}"><span><b>${p.a}</b><small>${cnt(p)} mesures</small></span><svg viewBox="0 0 120 90" aria-hidden="true">${art[p.i]}</svg></button>`).join('');
  $('sub').hidden=!c;$('sub').innerHTML=c?`<b>${c.n}</b>`+c.tabs.map(([h,t])=>`<a href="#${h}">${t}</a>`).join(''):''};
 // Comparaison : sujets et mesures choisis dans comparer.txt
@@ -3924,7 +3925,7 @@ const res1=(L,w,max)=>{let tot=0,h='';for(const p of L)for(const c of p.c)for(co
   if(v.length)h+=`<section class="se" style="${tint(p.i)}"><h3>${hi(s.a,w)}</h3><a href="#${v[0].h}">${p.a} : voir le chapitre « ${c.a} »</a>${v.map(m=>li(m,w)).join('')}</section>`}return{h,tot}};
 function draw(){
  const w=words(),res=!!(w.length||neu||fav),home=!part&&!res,tous=!who||fav,pi=P.findIndex(p=>p.id==part),cur=res?fil:part,ho=home&&!who;
- $('top').classList.toggle('home',home);$('intro').hidden=!!part;$('aff').hidden=$('idea').hidden=!home||!who;$('choix').hidden=$('sujets').hidden=!ho;$('corps').hidden=home;$('tabs').hidden=home;$('new').hidden=who!='melenchon';
+ $('top').classList.toggle('home',home);$('intro').hidden=!!part;$('aff').hidden=$('idea').hidden=!home||!who;$('choix').hidden=$('sujets').hidden=$('tq').hidden=!ho;$('corps').hidden=home;$('tabs').hidden=home;$('new').hidden=who!='melenchon';
  const R=!res?[]:tous?cand.map(c=>({c,...res1(T.filter(p=>p.k==c.id),w,fil||fav?1e9:3)})):P.map(p=>({p,...res1([p],w,1e9)}));
  $('tabs').innerHTML=(res&&tous?[{id:'',a:'Tous les candidats'},...R.map(r=>({id:r.c.id,a:`${r.c.c} (${r.tot})`}))]:[{id:'',a:res?'Tous les thèmes':'Les six thèmes'},...P]).map(p=>`<button class="bt" data-p="${p.id}" aria-pressed="${p.id==cur}"${p.i>=0?` style="${tint(p.i)}"`:''}>${p.a}</button>`).join('');
  const on=$('tabs').querySelector('[aria-pressed=true]');if(on&&!home)$('tabs').scrollLeft=on.offsetLeft-$('tabs').offsetLeft-60;
