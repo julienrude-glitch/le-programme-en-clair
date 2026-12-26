@@ -77,7 +77,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 .at>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 44px;padding:4px 0 26px}.at strong{display:block;margin-bottom:6px;color:var(--soft)}.at div div:last-child strong{color:var(--c)}.at small{display:block;font-size:14px;margin-top:10px}
 .v p,.ch p,#intro p{max-width:none}#methode h2{margin-bottom:16px}#methode h3{font-size:21px;margin:28px 0 8px}#methode p+p{margin-top:12px}
 .v p,.m p,.ch p,.at>div>div,#fil p,#fil li,.just{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}.at strong,.at small,.col p,.cr p+p,#fil .note,#fil .qu,#etat{text-align:left;hyphens:manual;-webkit-hyphens:manual}
-#ask{position:fixed;right:16px;bottom:16px;z-index:4;height:54px;padding:0 20px 0 7px;border:2px solid var(--bg);border-radius:27px;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);font-weight:650}body{padding-bottom:84px}
+#ask{transition:transform .15s;position:fixed;right:16px;bottom:16px;z-index:4;height:54px;padding:0 20px 0 7px;border:2px solid var(--bg);border-radius:27px;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);font-weight:650}body{padding-bottom:84px}@media(max-width:600px){#ask.haut{padding:0;width:54px;justify-content:center;font-size:0;gap:0}}
 /* Réponses en bref et état des programmes : une seule couleur, sans rapport avec les partis */
 #comparer{--k:light-dark(#3c3a9c,#b9b7ff)}
 .et{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px}.et li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 10px;align-content:start}.et svg,.ic7{width:26px;height:33px;fill:none;stroke:var(--k,currentColor);stroke-width:2;display:block}.et b,.et span,.et small{grid-column:1/-1;line-height:1.3}.et b{margin-top:8px;font-size:17px}.et small{color:var(--soft);font-size:14px;margin-top:4px}
@@ -3865,12 +3865,14 @@ for(const p of T)for(const [ci,c] of p.c.entries())for(const s of c.s)for(const 
 let who='',part='',chap=0,neu=false,fav=false,fil='';
 const cnt=p=>p.c.reduce((a,c)=>a+c.s.reduce((b,s)=>b+s.m.length,0),0);
 for(const c of cand)c.nb=T.filter(p=>p.k==c.id).reduce((a,p)=>a+cnt(p),0);for(const c of cand){const e=$('nb-'+c.id);if(e)e.textContent=nf(c.nb)}
+// Espaces insécables : ponctuation, milliers, dates
+const nb=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»?!:;%€])/g,'\u00a0$1').replace(/(\d) (?=\d{3}(?!\d)|M[d€])/g,'$1\u00a0').replace(/(\d(?:er)?) (?=(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|janv\.|févr\.|déc\.)(?![a-zé]))/g,'$1\u00a0');
 $('nav').innerHTML=[['accueil','Accueil'],['comparer','Comparer'],...cand.map(c=>[c.id,c.c]),['methode','Méthode']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
-$('choix').innerHTML=cand.map(c=>`<a class="ca" href="#${c.id}"><b><small>${c.pre}</small>${c.c}</b><span>${nf(c.nb)} mesures résumées</span><small>${c.e}</small></a>`).join('')+'<a class="ca co" href="#comparer"><b><small>Deux ou trois</small>Comparer</b><span>Réponses en bref et mesures, côte à côte</span></a>';
+$('choix').innerHTML=cand.map(c=>`<a class="ca" href="#${c.id}"><b><small>${c.pre}</small>${c.c}</b><span>${nf(c.nb)} mesures résumées</span><small>${nb(c.e)}</small></a>`).join('')+'<a class="ca co" href="#comparer"><b><small>Deux ou trois</small>Comparer</b><span>Réponses en bref et mesures, côte à côte</span></a>';
 // Le candidat ouvert change le titre, les affiches et les onglets
 const setWho=k=>{who=k;P=T.filter(p=>p.k==k);const c=cand.find(c=>c.id==k);
- $('intro').innerHTML=c?`<h1>Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${c.t}. ${nf(c.nb)} mesures résumées, classées en six thèmes. Site officiel : ${c.src}.</p>`
-  :`<h1>Le programme en clair</h1><p>Présidentielle 2027 : choisissez un candidat pour explorer son programme, résumé et classé. Site indépendant des campagnes. Premier tour le 11 avril, second tour le 25 avril.</p>`;
+ $('intro').innerHTML=c?`<h1>Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${nb(c.t)}. ${nf(c.nb)} mesures résumées, classées en six thèmes. Site officiel : ${c.src}.</p>`
+  :`<h1>Le programme en clair</h1><p>Présidentielle 2027 : choisissez un candidat pour explorer son programme, résumé et classé. Site indépendant des campagnes. Premier tour le 11 avril, second tour le 25 avril.</p>`;
  $('q').placeholder='Chercher : retraite, loyer, IA, eau';$('q').setAttribute('aria-label',c?'Chercher dans les mesures de '+c.n:'Chercher dans les mesures des sept candidats');
  $('panel').innerHTML=P.map(p=>`<button class="af" data-p="${p.id}" style="background:${col[p.i][0]}"><span><b>${p.a}</b><small>${cnt(p)} mesures</small></span><svg viewBox="0 0 120 90" aria-hidden="true">${art[p.i]}</svg></button>`).join('');
  $('sub').hidden=!c;$('sub').innerHTML=c?`<b>${c.n}</b>`+c.tabs.map(([h,t])=>`<a href="#${h}">${t}</a>`).join(''):''};
@@ -3884,7 +3886,7 @@ const QU=[];for(const l of $('pos').textContent.trim().split('\n')){const x=l[0]
 // État de chaque programme : 1 = complet, 0 = une suite est attendue
 const ETAT={attal:[0,'Publication en cours','24 décembre 2026','Complété au fil de la campagne'],'le-pen':[0,'Plans thématiques','26 décembre 2026','Programme complet pas encore paru'],lisnard:[0,'Programme du parti','26 décembre 2026','Programme de campagne attendu en janvier 2027'],melenchon:[1,'Programme complet','26 décembre 2026','Chiffrage complet attendu début 2027'],philippe:[0,'Première version','26 décembre 2026','Suite annoncée pour janvier 2027'],retailleau:[0,'Publication en cours','26 décembre 2026','Six pages encore sans mesures, dont Santé, Sécurité et Justice'],villepin:[1,'Programme complet','26 décembre 2026','Pas de suite annoncée à notre connaissance']};
 const page=k=>`<svg viewBox="0 0 26 33" aria-hidden="true"><path d="M2 2h15l7 7v22H2Z"/><path d="M7 13h12"/><path d="M7 19h12M7 25h12"${ETAT[k][0]?'':' stroke-dasharray="2.5 2.5"'}/></svg>`;
-const etats=V=>`<h3 class="g">Où en est chaque programme</h3><ul class="et">${V.map(c=>{const e=ETAT[c.id];return`<li>${page(c.id)}<b>${c.c}</b><span>${e[1]}</span><small>Relevé du ${e[2]}. ${e[3]}.</small></li>`}).join('')}</ul><p class="pt">Lignes pointillées : une suite du texte est attendue. Ce n’est pas un pourcentage, et un programme complet n’est pas meilleur pour autant : il est publié plus tôt ou plus en détail.</p>`;
+const etats=V=>`<h3 class="g">Où en est chaque programme</h3><ul class="et">${V.map(c=>{const e=ETAT[c.id];return`<li>${page(c.id)}<b>${c.c}</b><span>${e[1]}</span><small>Relevé du ${nb(e[2])}. ${e[3]}.</small></li>`}).join('')}</ul><p class="pt">Lignes pointillées : une suite du texte est attendue. Ce n’est pas un pourcentage, et un programme complet n’est pas meilleur pour autant : il est publié plus tôt ou plus en détail.</p>`;
 const NP='<span class="np">Non précisé</span>';
 const rep=(x,c)=>{const r=x.r[c.id];if(!r)return NP;const t=es(nb(r.t));return r.u?`<a class="rp" href="${r.u}">${t}</a><span class="au">${es(r.l)} du site officiel</span>`:`<a class="rp" href="#${r.m[0].h}">${t}</a>${r.m.length>1?`<span class="au">Aussi : ${r.m.slice(1).map((m,i)=>`<a href="#${m.h}" title="${es(m.t)}" aria-label="${es(m.t)}">mesure ${i+2}</a>`).join(' ')}</span>`:''}`};
 const avis='<p class="pt">«\u00a0Non précisé\u00a0» veut dire que nous n’avons pas trouvé de réponse dans les textes lus. Cela ne veut dire ni «\u00a0contre\u00a0» ni «\u00a0sans avis\u00a0». Chaque réponse est un résumé et mène à la mesure d’origine.</p>';
@@ -3916,7 +3918,6 @@ const hi=(t,w)=>{if(!w.length)return es(t);const a=[...t],f=a.map(x=>no(x)[0]||x
  for(const x of w){let i=-1;while((i=f.indexOf(x,i+1))>=0)if(!i||!/[a-z0-9]/.test(f[i-1]))for(let j=0;j<x.length;j++)on[i+j]=1}
  let o='',k=0;a.forEach((x,i)=>{if(!!on[i]!=!!k){o+=k?'</mark>':'<mark>';k=!k}o+=es(x)});return o+(k?'</mark>':'')};
 
-const nb=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»?!:;%€])/g,'\u00a0$1').replace(/(\d) (?=\d{3}(?!\d)|M[d€])/g,'$1\u00a0');
 const li=(m,w)=>`<div class="m${m.k?' cle':''}" id="${m.h}"><p>${nb(hi(m.t,w))}${m.w?`<span class="nv" title="Présentée comme nouvelle par : ${src[m.w]}">Nouveau</span>`:''}${m.o?` <a class="no" href="${m.p.c[m.ci].u}#proposition-${m.o}">Proposition ${m.o}</a>`:''}</p><div class="ic"><button data-l="${m.h}" title="Copier le lien" aria-label="Copier le lien : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3.500-3.500a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3.500 3.500a4 4 0 0 0 5.700 5.700L12 17"/></svg></button><button data-f="${es(m.id)}" title="Garder" aria-pressed="${F.has(m.id)}" aria-label="Garder : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5Z"/></svg></button></div></div>`;
 const words=()=>no($('q').value).split(/\s+/).filter(Boolean);
 // Résultats d'une liste de thèmes ; max limite l'extrait affiché quand plusieurs candidats sont mélangés
@@ -4211,7 +4212,11 @@ const paint=()=>{$('raz').hidden=!log.length;
  $('fil').innerHTML=intro()+(log.length?'':(who?['Que prévoit le programme pour les retraites ?','Comment le programme est-il financé ?','Que propose-t-il sur le logement ?']:['Que proposent les candidats sur les retraites ?','Quelles différences sur l’immigration ?','Comment chacun veut-il réduire le déficit ?']).map(x=>`<button class="ex">${x}</button>`).join(''))+log.map(e=>`<div class="qu">${es(e.q.replace(/ ([?!:;»])/g,'\u00a0$1'))}</div><div class="rep">${near(e.q,e.w)}</div>`).join('')};
 const bas=()=>{const q=[...$('fil').querySelectorAll('.qu')].pop();if(q)$('fil').scrollTop=q.offsetTop-$('fil').offsetTop-8};
 const send=q=>{q=q.trim();if(!q)return;log.push({q,w:who});$('mot').value='';paint();bas()};
-const bot=on=>{$('bot').hidden=!on;$('ask').hidden=on;$('ask').setAttribute('aria-expanded',on);if(on){paint();bas();$('mot').focus()}else $('ask').focus()};
+const bot=on=>{$('bot').hidden=!on;$('ask').hidden=on;place();$('ask').setAttribute('aria-expanded',on);if(on){paint();bas();$('mot').focus()}else $('ask').focus()};
+// Le bouton flottant remonte au-dessus de la recherche au lieu de la recouvrir
+const place=()=>{const a=$('ask'),b=document.querySelector('.row').getBoundingClientRect(),H=innerHeight,base=H-16-54,sur=b.height&&b.bottom>base-4&&b.top<H&&b.right>innerWidth-16-a.offsetWidth,y=sur?Math.min(0,b.top-8-54-base):0;
+ a.classList.toggle('haut',y<0);a.style.transform=y<0?`translateY(${y}px)`:''};
+addEventListener('scroll',place,{passive:true});addEventListener('resize',place);new ResizeObserver(place).observe(document.body);document.fonts?.ready.then(place);place();
 $('ask').onclick=()=>bot(true);$('ferme').onclick=()=>bot(false);$('bot').onkeydown=e=>{if(e.key=='Escape')bot(false)};
 $('raz').onclick=()=>{log=[];paint();$('mot').focus()};
 $('envoi').onsubmit=e=>{e.preventDefault();send($('mot').value)};
