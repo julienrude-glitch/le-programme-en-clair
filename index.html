@@ -78,6 +78,17 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 #methode h2{margin-bottom:16px}#methode h3{font-size:21px;margin:28px 0 8px}#methode p+p{margin-top:12px}
 .v p,.m p,.ch p,.at>div>div,#fil p,#fil li,.just{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}.at strong,.at small,.col p,.cr p+p,#fil .note,#fil .qu,#etat{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 #ask{position:fixed;right:16px;bottom:16px;z-index:4;height:54px;padding:0 20px 0 7px;border:2px solid var(--bg);border-radius:27px;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);font-weight:650}body{padding-bottom:84px}
+/* Réponses en bref et état des programmes : une seule couleur, sans rapport avec les partis */
+#comparer{--k:light-dark(#3c3a9c,#b9b7ff)}
+.et{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px}.et li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 10px;align-content:start}.et svg,.ic7{width:26px;height:33px;fill:none;stroke:var(--k,currentColor);stroke-width:2;display:block}.et b,.et span,.et small{grid-column:1/-1;line-height:1.3}.et b{margin-top:8px;font-size:17px}.et small{color:var(--soft);font-size:14px;margin-top:4px}
+#comparer h3.g{font-size:22px;margin-top:34px}#comparer .pt{max-width:72ch}
+.ent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;margin-top:28px;padding:18px 20px;border-radius:18px;background:var(--sun);text-decoration:none}.ent b{font-size:22px;line-height:1.2}.ent span{grid-column:1}.ent::after{content:"Ouvrir";grid-column:2;grid-row:1/3;text-decoration:underline;text-underline-offset:3px}.ent:hover{background:var(--ink);color:var(--bg)}
+.ret{display:inline-block;padding:10px 0;margin-top:8px}
+.tq{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:22px;font-size:15px;line-height:1.35}.tq th,.tq td{text-align:left;vertical-align:top;padding:13px 10px 13px 0;border-bottom:1px solid var(--line);overflow-wrap:break-word}.tq thead th{position:sticky;top:48px;background:var(--bg);z-index:1;border-bottom:2px solid var(--k);font-size:16px}.tq tbody th{font-weight:650;padding-right:18px;scroll-margin-top:110px}.tq th small{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:5px}.tq .gt th{border:0;padding:30px 0 2px;font-size:19px;font-weight:750;color:var(--k)}.tq .hit>*{background:var(--sun)}
+.rp{color:var(--k);text-decoration:underline 1px color-mix(in srgb,currentColor 35%,transparent)}.rp:hover{text-decoration-color:currentColor}.np{color:var(--soft)}.au{font-size:14px;color:var(--soft);display:block;margin-top:4px}.au a{display:inline-block;padding:2px 3px}
+.uq{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--k)}.uq li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.38}.uq b{font-weight:650}.uq .au a{padding:8px 6px}#une h3{font-size:24px;margin-top:22px}#une h3+p{margin-top:8px;color:var(--soft);text-align:left}
+@media(max-width:1099px){.et{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:600px){.et{grid-template-columns:minmax(0,1fr);gap:0}.et li{padding:11px 0;border-bottom:1px solid var(--line);grid-template-columns:26px minmax(0,1fr);gap:0 14px}.et svg{grid-row:1/4}.et b,.et span,.et small{grid-column:2;margin-top:0}.ent{padding:16px}}
 /* Avatar de l’assistant : le phare */
 :root{--av:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231b2350'/%3E%3Cpath d='M50 30L0 12v36ZM50 30l50-18v36Z' fill='%23b9c6ff'/%3E%3Cpath d='M42 40h16l7 46H35Z' fill='%23fff'/%3E%3Cpath d='M40.500 50h19l1.800 12H38.700Z' fill='%23a3264f'/%3E%3Cpath d='M37 74h26l1.600 12H35.400Z' fill='%23a3264f'/%3E%3Cpath d='M41 24h18v16H41z' fill='%23ffcf33'/%3E%3Cpath d='M38 24l12-10 12 10ZM37 38h26v5H37z' fill='%2317130a'/%3E%3Cpath d='M0 86q12-6 25 0t25 0 25 0 25 0v14H0Z' fill='%230b6380'/%3E%3C/svg%3E")}#ask::before,#bott::before,.rep::before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:var(--av) center/cover}
 #bott{display:flex;align-items:center;gap:10px}#bott::before{width:34px;height:34px}.rep{position:relative;padding-left:40px}.rep::before{position:absolute;left:0;top:-2px;width:30px;height:30px}
@@ -117,7 +128,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <main class="band" id="corps" hidden><nav id="toc" aria-label="Sommaire du thème"></nav><div><p id="etat" aria-live="polite"></p>
 <div id="act" hidden><button class="bt" id="copy">Copier la sélection</button><button class="bt" id="print">Version imprimable</button></div><div id="liste"></div></div></main>
 </div>
-<section class="band v" id="comparer"><h2>Comparer les programmes</h2><p style="margin-top:12px">Quelques mesures par candidat sur chaque sujet, dans l’ordre alphabétique des noms. Ce choix est fait par le site&nbsp;: touchez une mesure pour la voir dans son chapitre, avec les autres.</p><div id="qui" role="group" aria-label="Candidats à comparer"></div><div id="cible"></div></section>
+<section class="band v" id="comparer"><h2>Comparer les programmes</h2><p style="margin-top:12px">Des réponses courtes à des questions précises, ou quelques mesures sur chaque sujet. Les candidats sont dans l’ordre alphabétique des noms. Le site a choisi les questions et les mesures&nbsp;: touchez une réponse ou une mesure pour la voir dans son chapitre.</p><div id="qui" role="group" aria-label="Candidats à comparer"></div><div id="cible"></div></section>
 <section class="band v" id="attal-budget" data-k="attal"><h2>Le budget annoncé</h2>
 <p style="margin-top:12px">Les engagements viennent du livret «&nbsp;Prenons un temps d’avance&nbsp;» du 2 décembre 2026 et du site de campagne. Nous n’y avons pas relevé de tableau complet des recettes et des dépenses.</p>
 <div class="two"><div><div class="big">Moins de 3&nbsp;%</div><p>Déficit public visé avant 2032, puis zéro déficit en 2037.</p></div><div><div class="big">150&nbsp;Md€</div><p>Économies visées sur le mandat, dont deux tiers sur les dépenses sociales.</p></div>
@@ -242,6 +253,9 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <p>Les candidats sont toujours présentés dans l’ordre alphabétique de leur nom. Les six thèmes sont les mêmes pour tous. Les rubriques aussi&nbsp;; quand la matière manque, la rubrique le dit. Le site retient sept candidats qui ont publié des textes assez détaillés pour ce travail. Il pourra en accueillir d’autres.</p>
 <p>Ces textes n’en sont pas au même stade&nbsp;: programme complet, publication en cours, plans thématiques ou programme d’un parti. L’accueil et la page de chaque candidat indiquent ce stade et sa date. Une absence peut donc venir d’une page qui n’est pas encore publiée.</p>
 <p>Chaque candidat a aussi un onglet «&nbsp;Plaidoyer&nbsp;». Il résume des attaques fréquentes, puis les réponses de son camp, avec les sources des deux côtés. Ces onglets sont les seuls à défendre un point de vue, et ils portent tous le même avertissement. Quand nous n’avons pas trouvé de réponse, le texte le dit. Le nombre d’attaques, de 8 à 11 selon les candidats, dépend des sources trouvées et ne mesure rien. L’état des affaires judiciaires est celui du 26 décembre 2026. Dans les sources consultées, nous n’avons trouvé aucune procédure visant Gabriel Attal, David Lisnard ou Bruno Retailleau.</p>
+<h3>Les réponses en bref</h3>
+<p>La page Comparer pose les mêmes questions aux sept textes, quatre par thème. Le choix des questions est fait par le site, et il oriente forcément la comparaison. Nous avons retenu des questions précises auxquelles au moins trois des sept textes répondent. Chaque réponse est un résumé et mène à la mesure d’origine&nbsp;; aucune n’est déduite du reste du programme ni des déclarations du candidat.</p>
+<p>«&nbsp;Non précisé&nbsp;» veut dire que nous n’avons pas trouvé de réponse dans les textes lus. Cela ne veut dire ni «&nbsp;contre&nbsp;» ni «&nbsp;sans avis&nbsp;», et un passage a pu nous échapper. Les programmes encore incomplets ont naturellement plus de cases vides. Pour David Lisnard, les réponses viennent du programme de son parti&nbsp;: ses annonces de campagne peuvent en différer.</p>
 <h3>Le nombre de mesures ne se compare pas</h3>
 <p>Il dépend de la façon dont chaque texte est découpé. Un programme qui compte plus de lignes n’est pas forcément plus complet.</p>
 <p><b>Gabriel Attal&nbsp;: <span id="nb-attal"></span> mesures</b>, relevées dans les 21 pages thématiques de <a href="https://attalpresident.fr/programme">son site</a>, que la campagne complète au fil des semaines. Un <a href="https://doc.parti.re/2026/Un%20temps%20d'avance.pdf">livret</a> de 74 engagements est paru le 2 décembre 2026. Il a servi pour le budget.</p>
@@ -3359,6 +3373,7 @@ M 408
 M 392
 P 180
 P 181
+R 52
 V 211
 V 121
 V 126
@@ -3647,6 +3662,158 @@ M 994
 M 947
 V 246
 </script>
+<script type="text/plain" id="pos">
+? Combien de nouveaux réacteurs nucléaires ?|reacteurs|ecologie
+A Six EPR2, en plus du programme déjà lancé|11
+N Des réacteurs français en Europe, sans nombre pour la France|144
+L De nouveaux EPR et de petits réacteurs, sans nombre|1
+M Aucun : arrêt de l’EPR2 et fermeture progressive des centrales|96
+P Quatorze au total|0
+R Six, puis huit de plus si les coûts et les délais sont tenus|1
+V Six, après évaluation de tous les coûts|2
+? Quelle place pour l’éolien et le solaire ?|eolien|ecologie
+A Investir aussi dans les renouvelables, sans détail|=Page « Énergie »|energie
+L Fin des règles particulières qui les favorisent|2
+M 100 % d’énergies renouvelables en 2060 au plus tard|94,685
+P Développées à côté du nucléaire, là où elles sont efficaces|1
+R Fin des aides à l’éolien et aux nouvelles installations solaires|5
+V Décidée selon le coût de chaque technologie|10
+? Que devient le « zéro artificialisation nette » ?|zan|ecologie|Cet objectif impose de compenser les sols naturels que l’on bétonne.
+N Abrogé|68
+M Maintenu comme objectif|144
+R Abrogé|70
+V Appliqué par un marché de droits entre communes|22
+? Quelles règles pour les pesticides ?|pesticides|ecologie
+L Un encadrement sur une base scientifique|14
+M Baisse progressive, glyphosate et néonicotinoïdes interdits tout de suite|452
+R Autorisations européennes reprises sans nouvelle évaluation, acétamipride compris|13,11
+V Usage réduit de moitié d’ici 2030|20
+? Quel objectif de déficit public ?|deficit|economie
+A Moins de 3 % du PIB avant 2032, zéro en 2037|66,67
+N Équilibre hors intérêts de la dette en 18 mois, sans taux de déficit|18,17
+L Une règle limitant les déficits, sans chiffre ni date|29,30
+M Règle européenne des 3 % suspendue|942
+P Moins de 2,5 % du PIB en fin de quinquennat|59
+R 2,2 % du PIB en 2032|47
+V 2,9 % du PIB en 2031|43
+? Combien de fonctionnaires ?|fonctionnaires|economie
+A 100 000 postes de moins, dans l’État et les collectivités|75
+L 450 000 agents passés des bureaux au terrain, sans objectif de baisse|34
+M Titularisation des précaires et recrutements, sans total|267,644,865
+P 250 000 postes de moins|63
+R 400 000 départs non remplacés|48
+V Un nombre stable|206
+? Quel impôt sur la fortune ?|fortune|economie|Aujourd’hui, seul le patrimoine immobilier est taxé, par l’IFI.
+N IFI remplacé par un impôt sur la fortune financière|29
+M ISF rétabli, avec un volet climatique|182
+P IFI supprimé pour les logements loués longtemps|107
+V Rétabli, proche du barème de 2016, hors biens professionnels|46
+? Quelle durée du travail ?|duree-travail|economie
+A Plafond légal d’heures supplémentaires supprimé|34
+M 35 heures, et 32 heures pour les métiers pénibles ou de nuit|269,270
+P Fixée par accord d’entreprise, sans obligation des 35 heures|29
+R Cotisations supprimées au-delà de 1 623 heures par an|23
+V Confiée aux syndicats et au patronat|53
+? À quel âge partir à la retraite ?|age-retraite|social
+A Âge légal supprimé, seule la durée de cotisation compte|44
+N Selon l’âge du premier emploi stable, avec 160 trimestres au moins|47,48,50
+L 65 ans dans un premier temps|57
+M 60 ans, avec 40 annuités|298
+P 65 ans, atteints en moins de dix ans|68
+R Dès 63 ans, taux plein garanti à 65 ans|51
+V Pas d’âge fixé, décision après un an de concertation|102
+? Quelle place pour la retraite par capitalisation ?|capitalisation|social|Chacun épargne pour sa propre pension, en plus ou à la place des cotisations qui paient les retraités d’aujourd’hui.
+A Une part de cette épargne orientée vers l’innovation|45,31
+N Obligatoire pour tous, gérée par la Caisse des dépôts|57
+L Obligatoire, à la place d’une part des autres régimes|59
+M Avantages fiscaux supprimés|301
+P Collective et étendue à tous les salariés, en complément|74
+R Un compte de capital pour chaque salarié|56
+V Publique, 15 milliards d’euros par an|103
+? Que devient le quota de logements sociaux ?|quota-hlm|social|La loi SRU impose 20 à 25 % de logements sociaux à de nombreuses communes.
+N Abrogé|68
+L Abrogé, remplacé par des contrats avec les collectivités|64,65
+M Relevé à 30 %, avec des sanctions plus dures|904
+R Supprimé|79
+? Que devient le RSA ?|rsa|social
+N Une allocation sociale unique, montant non précisé|22
+L Une aide aux employeurs après deux ans de RSA|51
+M Une garantie de 1 337 € par mois pour une personne seule|253
+P 30 % d’allocataires en moins, par le suivi, l’insertion et la lutte contre les abus|66
+R 300 € par mois, plus 250 € contre 15 heures d’activité|25
+? Quel salaire pour les enseignants ?|enseignants|futur
+A 200 à 500 € nets de plus par mois|109
+L 20 % de plus en cinq ans, en échange d’une nouvelle organisation du travail|82
+M Rattrapage du gel des salaires depuis 2010, sans montant|519
+P 20 % de plus en moyenne pendant le quinquennat|127
+R 135 € nets de plus par mois au début, environ 300 € en milieu de carrière|96
+V Au moins 10 % de plus pour les métiers pédagogiques|144
+? Que devient Parcoursup ?|parcoursup|futur
+L Supprimé pour les études de santé|97
+M Supprimé, avec un accès sans sélection|556
+P Chaque université choisit son mode de sélection|148
+R Refondu, avec des places fixées selon les besoins du pays|94,100
+V Recentré sur l’aide à la décision|155
+? Que devient la carte scolaire ?|carte-scolaire|futur|Elle rattache chaque élève à une école publique selon son adresse.
+L Supprimée|69
+M Redessinée contre la ségrégation sociale|509
+R Supprimée|89
+? Les médecins pourront-ils s’installer où ils veulent ?|medecins|futur
+L Des actes mieux remboursés là où ils manquent|88
+M Installation régulée|649
+P Installation régulée dans les zones bien dotées, si la concertation échoue|151,152
+? Quelle place pour le référendum ?|referendum|democratie
+A Une journée de référendums chaque année|185
+N Usage rétabli, dont un vote sur l’immigration dès l’élection|103,134
+L Possible quand une règle européenne bloque une décision|159
+M À l’initiative des citoyens, même pour révoquer un élu|767
+P Un vote prévu, sur la règle d’or budgétaire|58
+R Ouvert à toutes les lois, seuil abaissé à 2,5 millions de signatures|125,127
+V Des votes réguliers, et d’autres sur pétition|181,217
+? Faut-il des peines planchers ?|peines-planchers|democratie|Une peine minimale que le juge doit en principe respecter.
+N Oui, rétablies|92
+L Oui, pour les récidivistes|112
+P Oui, pour les violences graves et les agressions d’agents dépositaires de l’autorité publique|212
+? Quelles règles pour les mineurs délinquants ?|mineurs|democratie|L’excuse de minorité réduit la peine encourue par un mineur.
+A Excuse de minorité non automatique, comparution immédiate|149,148
+N Majorité pénale à 16 ans|98,99
+L Majorité pénale à 16 ans, excuse de minorité inversée dès 13 ans|114,115
+M Retour aux principes de l’ordonnance de 1945|326
+P Excuse de minorité levée pour les infractions liées aux drogues|217
+V Une priorité de la politique pénale, sans règle nouvelle précisée|189
+? Que deviennent les départements et les régions ?|departements|democratie
+A Un échelon territorial supprimé, sans dire lequel|76
+N Conseils départementaux et régionaux fusionnés|112
+L Remplacés par 40 à 50 provinces, après référendum|134
+M Départements gardés, éco-régions à la place des régions|775,880
+V Des régions chargées de l’aménagement du territoire|223
+? Que devient le droit du sol ?|droit-du-sol|monde|Il permet à un enfant né en France de parents étrangers de devenir français, sous conditions.
+N Supprimé|135
+L Fin de l’acquisition automatique|143
+M Garanti pour tous les enfants nés en France|433
+P Maintenu, sans acquisition automatique, et suspendu à Mayotte|251,227
+R Supprimé|137
+V Cité comme un fondement de la nation, sans mesure précise|=Chapitre 6|6
+? Quelles règles pour le regroupement familial ?|regroupement-familial|monde|Il permet à un étranger installé en France de faire venir sa famille.
+A Une durée de résidence plus longue|195
+L Des ressources et des tests d’intégration exigés|142
+P Suspendu pendant le quinquennat|249
+R Deux ans de présence et des ressources plus élevées|140
+V Des objectifs annuels, après un an de concertation|236
+? Quel budget pour la défense ?|budget-defense|monde
+A 3 % du PIB en 2032, puis 3,5 % en 2035|203
+N Le budget déjà voté|152
+L Des moyens remis à niveau, sans chiffre|162
+M Refus de l’objectif de 5 % du PIB|963
+P Une loi de programmation pour plus de moyens, sans montant|263
+V Une loi 2031-2036 visant 3,5 % du PIB, selon la croissance|230
+? Quelle position sur les accords de libre-échange ?|libre-echange|monde|Les clauses miroirs imposent aux produits importés les mêmes règles qu’aux nôtres.
+A Refus de l’accord Mercosur, clauses miroirs partout|59,58
+N Agriculture sortie des accords, clauses miroirs|151
+L Clauses miroirs pour les produits agricoles|12
+M Accords suspendus|939,484
+R Importations plus contrôlées, réciprocité exigée|39
+</script>
 <script>{
 const $=i=>document.getElementById(i),B='https://melenchon2027.fr/programme/livre/';
 const art=[
@@ -3698,7 +3865,7 @@ let who='',part='',chap=0,neu=false,fav=false,fil='';
 const cnt=p=>p.c.reduce((a,c)=>a+c.s.reduce((b,s)=>b+s.m.length,0),0);
 for(const c of cand)c.nb=T.filter(p=>p.k==c.id).reduce((a,p)=>a+cnt(p),0);for(const c of cand){const e=$('nb-'+c.id);if(e)e.textContent=nf(c.nb)}
 $('nav').innerHTML=[['accueil','Accueil'],['comparer','Comparer'],...cand.map(c=>[c.id,c.c]),['methode','Méthode']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
-$('choix').innerHTML=cand.map(c=>`<a class="ca" href="#${c.id}"><b><small>${c.pre}</small>${c.c}</b><span>${nf(c.nb)} mesures résumées</span><small>${c.e}</small></a>`).join('')+'<a class="ca co" href="#comparer"><b><small>Deux ou trois</small>Comparer</b><span>Les programmes côte à côte, sujet par sujet</span></a>';
+$('choix').innerHTML=cand.map(c=>`<a class="ca" href="#${c.id}"><b><small>${c.pre}</small>${c.c}</b><span>${nf(c.nb)} mesures résumées</span><small>${c.e}</small></a>`).join('')+'<a class="ca co" href="#comparer"><b><small>Deux ou trois</small>Comparer</b><span>Réponses en bref et mesures, côte à côte</span></a>';
 // Le candidat ouvert change le titre, les affiches et les onglets
 const setWho=k=>{who=k;P=T.filter(p=>p.k==k);const c=cand.find(c=>c.id==k);
  $('intro').innerHTML=c?`<h1>Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${c.t}. ${nf(c.nb)} mesures résumées, classées en six thèmes. Site officiel : ${c.src}.</p>`
@@ -3710,17 +3877,36 @@ const setWho=k=>{who=k;P=T.filter(p=>p.k==k);const c=cand.find(c=>c.id==k);
 const par=Object.fromEntries([...'ANLMPRV'].map((x,i)=>[x,cand[i]])),SU=[];
 for(const c of cand)c.m=all.filter(m=>m.p.k==c.id);
 for(const l of $('comp').textContent.trim().split('\n')){const x=l[0],v=l.slice(2);if(x=='='){const [a,h,t]=v.split('|');SU.push({a,h,i:ids.indexOf(t),m:[]})}else SU.at(-1).m.push(par[x].m[v])}
+// Réponses en bref : questions, réponses et mesures d'origine de positions.txt ; une réponse absente = « non précisé »
+const QU=[];for(const l of $('pos').textContent.trim().split('\n')){const x=l[0],v=l.slice(2).split('|');if(x=='?')QU.push({a:v[0],h:v[1],i:ids.indexOf(v[2]),d:v[3]||'',r:{}});
+ else{const c=par[x];QU.at(-1).r[c.id]=v[1][0]=='='?{t:v[0],m:[],l:v[1].slice(1),u:c.url(v[2])}:{t:v[0],m:v[1].split(',').map(n=>c.m[n])}}}
+// État de chaque programme : 1 = complet, 0 = une suite est attendue
+const ETAT={attal:[0,'Publication en cours','24 décembre 2026','Complété au fil de la campagne'],'le-pen':[0,'Plans thématiques','26 décembre 2026','Programme complet pas encore paru'],lisnard:[0,'Programme du parti','26 décembre 2026','Programme de campagne attendu en janvier 2027'],melenchon:[1,'Programme complet','26 décembre 2026','Chiffrage complet attendu début 2027'],philippe:[0,'Première version','26 décembre 2026','Suite annoncée pour janvier 2027'],retailleau:[0,'Publication en cours','26 décembre 2026','Six pages encore sans mesures, dont Santé, Sécurité et Justice'],villepin:[1,'Programme complet','26 décembre 2026','Pas de suite annoncée à notre connaissance']};
+const page=k=>`<svg viewBox="0 0 26 33" aria-hidden="true"><path d="M2 2h15l7 7v22H2Z"/><path d="M7 13h12"/><path d="M7 19h12M7 25h12"${ETAT[k][0]?'':' stroke-dasharray="2.5 2.5"'}/></svg>`;
+const etats=V=>`<h3 class="g">Où en est chaque programme</h3><ul class="et">${V.map(c=>{const e=ETAT[c.id];return`<li>${page(c.id)}<b>${c.c}</b><span>${e[1]}</span><small>Relevé du ${e[2]}. ${e[3]}.</small></li>`}).join('')}</ul><p class="pt">Lignes pointillées : une suite du texte est attendue. Ce n’est pas un pourcentage, et un programme complet n’est pas meilleur pour autant : il est publié plus tôt ou plus en détail.</p>`;
+const NP='<span class="np">Non précisé</span>';
+const rep=(x,c)=>{const r=x.r[c.id];if(!r)return NP;const t=es(nb(r.t));return r.u?`<a class="rp" href="${r.u}">${t}</a><span class="au">${es(r.l)} du site officiel</span>`:`<a class="rp" href="#${r.m[0].h}">${t}</a>${r.m.length>1?`<span class="au">Aussi : ${r.m.slice(1).map((m,i)=>`<a href="#${m.h}" title="${es(m.t)}" aria-label="${es(m.t)}">mesure ${i+2}</a>`).join(' ')}</span>`:''}`};
+const avis='<p class="pt">«\u00a0Non précisé\u00a0» veut dire que nous n’avons pas trouvé de réponse dans les textes lus. Cela ne veut dire ni «\u00a0contre\u00a0» ni «\u00a0sans avis\u00a0». Chaque réponse est un résumé et mène à la mesure d’origine.</p>';
+const large=matchMedia('(min-width:1000px)');
+// Tableau complet sur grand écran, une question à la fois sinon
+const brefs=(h,V)=>{const u=QU.find(x=>'q-'+x.h==h),ret='<a class="ret" href="#comparer">Retour aux comparaisons</a>';
+ if(large.matches)return ret+avis+`<table class="tq"><colgroup><col style="width:${V.length>4?17:28}%">${V.map(()=>'<col>').join('')}</colgroup><thead><tr><th scope="col">Question</th>${V.map(c=>`<th scope="col">${c.c}<small>${ETAT[c.id][1]}</small></th>`).join('')}</tr></thead><tbody>${ids.map((t,i)=>`<tr class="gt"><th colspan="${V.length+1}" scope="colgroup">${TH[t]}</th></tr>`+QU.filter(x=>x.i==i).map(x=>`<tr${x==u?' class="hit"':''}><th scope="row" id="q-${x.h}">${es(nb(x.a))}${x.d?`<small>${es(nb(x.d))}</small>`:''}</th>${V.map(c=>`<td>${rep(x,c)}</td>`).join('')}</tr>`).join('')).join('')}</tbody></table>`;
+ const x=u||QU[0],n=QU.indexOf(x),b=(k,t)=>QU[k]?`<button class="bt" data-q="${QU[k].h}">${t}</button>`:'<span></span>';
+ return ret+`<label for="question">Question ${n+1} sur ${QU.length}</label><select id="question">${ids.map((t,i)=>`<optgroup label="${TH[t]}">${QU.filter(y=>y.i==i).map(y=>`<option value="${y.h}"${y==x?' selected':''}>${y.a}</option>`).join('')}</optgroup>`).join('')}</select><div id="une"><h3 tabindex="-1">${es(nb(x.a))}</h3>${x.d?`<p>${es(nb(x.d))}</p>`:''}<ul class="uq">${V.map(c=>`<li><b>${c.c}</b><div>${rep(x,c)}</div></li>`).join('')}</ul><div class="pas">${b(n-1,'Question précédente')}${b(n+1,'Question suivante')}</div></div>`+avis};
 const suj=ids.map((t,i)=>`<section style="${tint(i)}"><h3>${TH[t]}</h3><div>${SU.filter(x=>x.i==i).map(x=>`<a href="#comparer-${x.h}">${x.a}</a>`).join('')}</div></section>`).join('');
 $('sujets').querySelector('.suj').innerHTML=suj;
 // Candidats choisis pour la comparaison ; aucun choix = tous, repliés sur téléphone
 const duo=new Set;
-const compare=h=>{const x=SU.find(x=>x.h==h),V=cand.filter(c=>!duo.size||duo.has(c.id)),pli=!duo.size&&matchMedia('(max-width:600px)').matches;
+const compare=h=>{const qs=h=='questions'||/^q-/.test(h||''),x=SU.find(x=>x.h==h),V=cand.filter(c=>!duo.size||duo.has(c.id)),pli=!duo.size&&matchMedia('(max-width:600px)').matches;
  $('qui').innerHTML=`<p>${duo.size?'Candidats affichés :':'Choisissez deux ou trois candidats, ou gardez-les tous :'}</p><button class="bt" data-d="" aria-pressed="${!duo.size}">Tous</button>`+cand.map(c=>`<button class="bt" data-d="${c.id}" aria-pressed="${duo.has(c.id)}">${c.c}</button>`).join('');
  $('qui').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;d?duo.has(d)?duo.delete(d):duo.add(d):duo.clear();compare(h);$('qui').querySelector(`[data-d="${d}"]`).focus({preventScroll:true})};
 $('cible').style=x?tint(x.i):'';
- $('cible').innerHTML=x?`<label for="sujet">Sujet</label><select id="sujet">${ids.map((t,i)=>`<optgroup label="${TH[t]}">${SU.filter(y=>y.i==i).map(y=>`<option value="${y.h}"${y==x?' selected':''}>${y.a}</option>`).join('')}</optgroup>`).join('')}</select><div class="col">${V.map(c=>{const m=x.m.filter(m=>m.p.k==c.id),p=T.find(p=>p.k==c.id&&p.i==x.i);
-  return`<details${pli?'':' open'}><summary><h3>${c.n}</h3><span>${m.length||'Aucune'} mesure${m.length>1?'s':''}</span></summary>${m.length?`<ul>${m.map(m=>`<li><a href="#${m.h}">${es(m.t)}</a></li>`).join('')}</ul>`:'<p>Aucune mesure relevée sur ce sujet dans les textes consultés.</p>'}<a class="tt" href="#${p.id}">Tout le thème « ${p.a} »</a></details>`}).join('')}</div>`:`<div class="suj">${suj}</div>`;
+ $('cible').innerHTML=qs?brefs(h,V):x?`<label for="sujet">Sujet</label><select id="sujet">${ids.map((t,i)=>`<optgroup label="${TH[t]}">${SU.filter(y=>y.i==i).map(y=>`<option value="${y.h}"${y==x?' selected':''}>${y.a}</option>`).join('')}</optgroup>`).join('')}</select><div class="col">${V.map(c=>{const m=x.m.filter(m=>m.p.k==c.id),p=T.find(p=>p.k==c.id&&p.i==x.i);
+  return`<details${pli?'':' open'}><summary><h3>${c.n}</h3><span>${m.length||'Aucune'} mesure${m.length>1?'s':''}</span></summary>${m.length?`<ul>${m.map(m=>`<li><a href="#${m.h}">${es(m.t)}</a></li>`).join('')}</ul>`:'<p>Aucune mesure relevée sur ce sujet dans les textes consultés.</p>'}<a class="tt" href="#${p.id}">Tout le thème « ${p.a} »</a></details>`}).join('')}</div>`:`<a class="ent" href="#comparer-questions"><b>${QU.length} questions, une réponse courte par candidat</b><span>Retraite, impôts, école, immigration : ce que chaque texte précise, et ce qu’il ne précise pas</span></a>${etats(V)}<h3 class="g">Les mesures, sujet par sujet</h3><div class="suj">${suj}</div>`;
+ const g=$('question');if(g)g.onchange=()=>{nav('comparer-q-'+g.value);$('question').focus()};
+ if(qs)$('cible').onclick=e=>{const b=e.target.closest('[data-q]');if(b){nav('comparer-q-'+b.dataset.q);const t=$('une');t.querySelector('h3').focus({preventScroll:true});scrollTo(0,$('cible').getBoundingClientRect().top+scrollY-60)}};else $('cible').onclick=null;
  if(x)$('sujet').onchange=e=>{nav('comparer-'+e.target.value);$('sujet').focus()}};
+large.onchange=()=>{const g=location.hash.match(/^#comparer-(q.+)$/);if(g)compare(g[1])};
 $('idea').innerHTML='<span>Recherches fréquentes</span>'+['Smic','Retraite','Impôt','Logement','Hôpital','École','Nucléaire','Police','Outre-mer','OTAN'].map(x=>`<button>${x}</button>`).join('');
 // Recherche par début de mot, sur le texte de la mesure et les titres de sa section et de son chapitre
 const has=(t,w)=>w.every(x=>new RegExp('(^|[^a-z0-9])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t));
@@ -3759,7 +3945,7 @@ const byH=new Map(all.map(m=>[m.h,m]));
 const clear=()=>{$('q').value='';neu=fav=false;fil=''};
 // Une adresse mène à un candidat (#villepin), un thème (#villepin-social), un chapitre (#social-2), une rubrique, un sujet comparé (#comparer-sante) ou une mesure (#m-...)
 const open=h=>{if(h=='mesures')h='melenchon';const m=byH.get(h),t=h.match(/^([a-z-]+?)(?:-(\d))?$/),p=t&&T.find(p=>p.id==t[1]),g=h.match(/^comparer(?:-(.+))?$/),v=g?'comparer':h&&$(h)?.classList.contains('v')?h:'';
- if(v){setWho($(v).dataset.k||'');clear();part='';draw();if(g)compare(g[1]);show(v);scrollTo(0,0);return}
+ if(v){setWho($(v).dataset.k||'');clear();part='';draw();if(g)compare(g[1]);show(v);scrollTo(0,0);if(g&&large.matches&&/^q-/.test(g[1]))$(g[1])?.scrollIntoView();return}
  clear();part=m?m.p.id:p?p.id:'';setWho(m?m.p.k:p?p.k:cand.some(c=>c.id==h)?h:'');chap=m?m.ci:p?Math.min((t[2]||1)-1,p.c.length-1):0;draw();show('mesures');
  if(m){const e=$(h);e.classList.add('hit');e.scrollIntoView({block:'center'})}else scrollTo(0,0)};
 const nav=h=>{open(h);try{if(location.hash!='#'+h)history.pushState(null,'','#'+h)}catch{}};
