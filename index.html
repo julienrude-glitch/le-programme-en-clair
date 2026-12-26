@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le programme en clair : Jean-Luc Mélenchon 2027</title>
+<meta name="description" content="Un site indépendant pour explorer le programme de Jean-Luc Mélenchon : 1 066 mesures résumées, le budget annoncé, les critiques et les réponses.">
+<link rel="canonical" href="https://julienrude-glitch.github.io/le-programme-en-clair/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Le programme en clair">
+<meta property="og:title" content="Le programme en clair : Jean-Luc Mélenchon 2027"><meta property="og:description" content="Un site indépendant pour explorer le programme de Jean-Luc Mélenchon : 1 066 mesures résumées, le budget annoncé, les critiques et les réponses."><meta property="og:url" content="https://julienrude-glitch.github.io/le-programme-en-clair/">
+<meta property="og:image" content="https://julienrude-glitch.github.io/le-programme-en-clair/apercu.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Le programme en clair, avec six affiches : écologie, économie, social, savoirs, démocratie, monde">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#17130a">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Archivo;font-weight:400 800;font-stretch:75% 125%;font-display:swap;src:url(archivo.woff2) format("woff2")}
+#pied{padding-block:22px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}#pied p{max-width:none}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16130c);--ink:light-dark(#17130a,#f7f0dc);--soft:light-dark(#5d5747,#bdb49b);--line:light-dark(#dcd6c6,#3d3727);--sun:light-dark(#ffcf33,#4a3800);--metal:light-dark(#6d7375,#2b2e2f);--hot:light-dark(#b3261e,#ff9d8f);--field:light-dark(#fff,#231e13);--gold:light-dark(#b87d00,#ffcf33);--plum:light-dark(#6b1c52,#f0a6d6);--c:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.4vw,48px) max(16px,calc((100vw - 1200px)/2),4vw)}
+h1,h2,h3,h4{line-height:1.12;margin:0;text-wrap:balance;font-weight:750}
+h1{font-size:clamp(28px,4.2vw,48px);font-stretch:88%}h2{font-size:clamp(26px,3.2vw,38px);font-stretch:88%}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
+#nav{position:sticky;top:0;z-index:3;background:#17130a;color:#f7f0dc;display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:max(6px,calc((100vw - 1200px)/2 - 14px),calc(4vw - 14px))}
+#nav a{flex:none;padding:13px 14px 10px;text-decoration:none;border-bottom:3px solid transparent}#nav a:hover{text-decoration:underline}#nav a[aria-current]{border-color:#ffcf33;color:#ffcf33;font-weight:650}#nav a:focus-visible{outline-color:#ffcf33;outline-offset:-4px}
+.v,#mes{display:none}[data-v=mesures] #mes,[data-v=budget] #budget,[data-v=evolution] #evolution,[data-v=debat] #debat,[data-v=defense] #defense,[data-v=methode] #methode{display:block}
+#top{padding-bottom:0}#top.home{background:var(--sun)}#top p{margin-top:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}#top:not(.home) .row{margin-top:0}
+.row input{flex:1 1 240px;height:46px;padding:0 14px;border:2px solid var(--ink);background:var(--field);border-radius:0}
+.bt{height:44px;padding:0 14px;border:1px solid var(--soft);background:none;border-radius:0;white-space:nowrap;flex:none}
+.home .bt{border-color:var(--ink)}.bt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#tabs{overflow-x:auto;display:flex;gap:8px;padding:12px 3px 4px;margin-inline:-3px;scrollbar-width:thin}
+#tabs .bt[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--bg)}
+.panel{background:var(--metal);padding:clamp(6px,1.1vw,13px);margin-top:20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.1vw,13px)}
+.legs{display:flex;justify-content:space-between;padding-inline:9%}.legs i{width:14px;height:30px;background:var(--metal)}
+.af{border:0;padding:12px 12px 0;aspect-ratio:3/4.1;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .15s}
+.af b{display:block;font-size:clamp(16px,1.75vw,22px);line-height:1.08;font-stretch:80%}.af small{display:block;font-size:14px;margin-top:4px;line-height:1.25}
+.af svg{display:block;width:calc(100% + 24px);margin:0 -12px}.af:hover{transform:translateY(-4px)}
+#idea{display:flex;flex-wrap:wrap;gap:0 16px;padding-block:14px 30px;align-items:center}#idea button{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}#idea span{color:var(--soft)}
+#corps{padding-top:22px}#etat{color:var(--soft)}
+#corps.th{display:grid;grid-template-columns:290px minmax(0,1fr);gap:0 48px;align-items:start}
+#toc{position:sticky;top:66px;max-height:calc(100vh - 80px);overflow-y:auto;scrollbar-width:thin}
+#toc>button{display:none}#toc ol,#toc ul{list-style:none;margin:0;padding:0}#toc b{display:block;padding:0 0 10px;font-size:18px;line-height:1.2;color:var(--c)}
+#toc a{display:block;text-decoration:none;padding:9px 12px;line-height:1.3;border-top:1px solid var(--line)}#toc a:hover{text-decoration:underline}
+#toc a[aria-current]{background:var(--c);color:var(--bg);font-weight:650}#toc ul a{font-size:15px;padding:7px 12px 7px 24px;border:0;color:var(--soft)}
+.ch h2{color:var(--c)}.ch p{margin-top:8px}
+.se{margin-top:26px;border-top:2px solid var(--c)}.se>h3{font-size:19px;color:var(--c);padding:12px 0 4px;scroll-margin-top:120px}
+.se>a{font-size:15px;color:var(--soft)}
+.m{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:start;border-top:1px solid var(--line);scroll-margin-top:130px}
+.m::before{content:"";width:7px;height:7px;background:var(--c);margin-top:18px}.m p{padding-block:9px;line-height:1.42}
+.cle{border-top:0}.cle::before{width:11px;height:11px;margin-top:17px}.cle p{font-weight:650;font-size:18px}
+.m.hit{background:var(--sun);box-shadow:0 0 0 8px var(--sun)}
+.ic{display:flex}.ic button{width:40px;height:44px;border:0;background:none;padding:12px 10px}.ic svg{display:block;width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:1.8}.ic button:hover svg{stroke:var(--ink)}.ic [aria-pressed=true] svg{fill:var(--hot);stroke:var(--hot)}
+.nv{display:inline-block;background:var(--sun);color:var(--ink);font-size:13px;font-weight:600;padding:0 7px;margin-left:6px;white-space:nowrap}mark{background:var(--sun);color:inherit}
+.grp{color:var(--c);margin-top:34px;font-size:26px}
+.pas{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}.pas .bt{height:auto;min-height:44px;padding-block:9px;white-space:normal;flex:0 1 auto;text-align:left;border-color:var(--c);color:var(--c)}
+#act{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+#dit{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;z-index:5;max-width:calc(100vw - 32px);width:max-content}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:28px}
+.big{font-size:clamp(36px,5vw,56px);font-weight:750;font-stretch:85%;line-height:1}
+.br{margin-top:14px}.br div:first-child{display:flex;justify-content:space-between;gap:12px}.br b{white-space:nowrap}.br i{display:block;height:14px;background:var(--gold);margin-top:4px}.br.nd i{background:repeating-linear-gradient(135deg,var(--soft) 0 3px,transparent 3px 8px);outline:1px solid var(--soft)}
+.cmp{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:6px 28px;padding:14px 0;border-bottom:1px solid var(--line)}.cmp span{color:var(--soft)}.cmp b{font-weight:650}.cmp.h{border-color:var(--gold);border-width:2px;font-size:15px}
+.cr{border-top:3px solid var(--gold);padding-top:14px}.cr h3{font-size:20px;margin-bottom:8px}.cr p+p{margin-top:8px;font-size:15px}
+#defense{--c:var(--plum)}#defense h2,#defense h3{color:var(--c)}#defense>h3{font-size:22px;margin:34px 0 10px}
+.parti{border:2px solid var(--c);margin-top:18px;padding:0 18px 16px;max-width:800px}.parti b{display:inline-block;background:var(--c);color:var(--bg);padding:4px 12px;margin:0 0 12px -18px}
+.at{border-top:1px solid var(--line)}.at:last-child{border-bottom:1px solid var(--line)}.at summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;font-size:18px;font-weight:650;line-height:1.3}
+.at summary::-webkit-details-marker{display:none}.at summary::after{content:"+";font-size:26px;line-height:1;color:var(--c);flex:none;width:24px;text-align:center}.at[open] summary::after{content:"–"}.at summary:hover{color:var(--c)}
+.at>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px 44px;padding:4px 0 26px}.at strong{display:block;margin-bottom:6px;color:var(--soft)}.at div div:last-child strong{color:var(--c)}.at small{display:block;font-size:14px;margin-top:10px}
+#methode h2{margin-bottom:16px}#methode p+p{margin-top:12px}
+#ask{position:fixed;right:max(16px,calc((100vw - 1200px)/2));bottom:16px;z-index:4;height:50px;padding:0 20px;border:2px solid var(--bg);background:var(--ink);color:var(--bg);font-weight:650}body{padding-bottom:84px}
+#bot{position:fixed;right:16px;bottom:16px;z-index:4;width:420px;height:min(680px,calc(100dvh - 80px));background:var(--bg);border:2px solid var(--ink);display:flex;flex-direction:column}
+#bot header{display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px;border-bottom:1px solid var(--line)}#bot h2{font-size:19px;flex:1}#bot header button{height:44px;border:0;background:none;padding:0 12px;text-decoration:underline;text-underline-offset:3px}
+#fil{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px;overflow-wrap:anywhere}#fil p+p,#fil ul{margin-top:8px}#fil ul{margin-bottom:0;padding-left:20px}
+#fil .note{color:var(--soft);font-size:15px}#fil .qu{background:var(--ink);color:var(--bg);padding:9px 13px;margin:20px 0 12px 36px;width:fit-content;margin-left:auto;max-width:88%;white-space:pre-wrap}
+#fil .ex{display:block;width:100%;text-align:left;border:1px solid var(--soft);background:none;padding:10px 12px;margin-top:8px;min-height:44px}
+#fil sup a{font-size:12px;font-weight:650;padding:2px 3px}#fil .parti{--c:var(--plum);border-color:var(--c);margin:12px 0;padding:0 12px 10px}#fil .parti>b{margin:0 0 8px -12px;padding:2px 10px}
+.cit{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}.cit a{display:grid;grid-template-columns:24px minmax(0,1fr);padding:7px 0;font-size:15px;line-height:1.35;text-decoration:none}.cit a b{color:var(--c)}.cit a:hover span{text-decoration:underline}.cit small{display:block;color:var(--soft);font-size:13px}
+#bot form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#bot textarea{flex:1;font:inherit;color:inherit;background:var(--field);border:2px solid var(--ink);border-radius:0;height:48px;padding:9px 10px;resize:none}
+@media(max-width:820px){#bot{inset:0;width:auto;height:100dvh;border:0}#corps.th{display:block}#toc{top:48px;z-index:2;background:var(--bg);margin:-22px -16px 18px;padding:0 16px;border-bottom:1px solid var(--line);max-height:calc(100vh - 60px)}
+#toc>button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;min-height:48px;border:0;background:none;padding:8px 0;text-align:left;font-weight:650;line-height:1.25;color:var(--c)}#toc>button::after{content:"Sommaire";font-weight:400;text-decoration:underline;flex:none}#toc>div{display:none;padding-bottom:14px}#toc.on>div{display:block}#toc.on>button::after{content:"Fermer"}
+.two,.at>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#top.home{padding-top:18px}#top.home p{font-size:15px;line-height:1.4}.row{margin-top:14px;gap:8px}.row input{flex-basis:100%}.row .bt{flex:1}
+.panel{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}.af{aspect-ratio:auto;height:132px;padding:8px 8px 0}.af b{font-size:16px}.af small{font-size:13px;margin-top:2px}.af svg{width:calc(100% + 16px);margin:0 -8px}
+.cmp{grid-template-columns:minmax(0,1fr)}.cmp.h{display:none}.cmp [data-l]::before{content:attr(data-l) " : ";font-weight:400;color:var(--soft)}.ic button{width:36px;padding-inline:8px}.legs i{height:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{#ask,#bot{display:none!important}body{padding:0}#intro{display:block!important}:root{color-scheme:light}#nav,.row,#tabs,#act,.ic,#toc,.pas,#dit,.panel,.legs,#idea{display:none!important}#top.home{background:none}#corps.th{display:block}.m,.se>h3{break-inside:avoid}.band{padding:0 0 12px}}
+</style></head><body data-v="mesures">
+<nav id="nav" aria-label="Rubriques"><a href="#mesures">Les mesures</a><a href="#budget">Budget 2027</a><a href="#evolution">Depuis 2022</a><a href="#debat">Ce qui fait débat</a><a href="#defense">Plaidoyer</a><a href="#methode">Méthode</a></nav>
+<div id="mes">
+<header class="band home" id="top">
+<div id="intro"><h1>Le programme en clair</h1>
+<p>Les <span id="nb"></span> mesures du programme de <span style="white-space:nowrap">Jean-Luc</span> Mélenchon pour 2027, résumées et classées. Site indépendant, ni édité ni validé par la campagne. Premier tour le 11 avril 2027, second tour le 25 avril.</p></div>
+<div class="row"><input id="q" type="search" placeholder="Chercher : retraite, loyer, IA, eau" aria-label="Chercher dans toutes les mesures" autocomplete="off">
+<button class="bt" id="new" aria-pressed="false">Nouveautés</button><button class="bt" id="fav" aria-pressed="false">Ma sélection (0)</button></div>
+<div id="tabs" role="group" aria-label="Thèmes" hidden></div>
+<div id="aff"><div class="panel" id="panel"></div><div class="legs" aria-hidden="true"><i></i><i></i></div></div>
+</header>
+<div class="band" id="idea" role="group" aria-label="Recherches fréquentes"></div>
+<main class="band" id="corps" hidden><nav id="toc" aria-label="Sommaire du thème"></nav><div><p id="etat" aria-live="polite"></p>
+<div id="act" hidden><button class="bt" id="copy">Copier la sélection</button><button class="bt" id="print">Version imprimable</button></div><div id="liste"></div></div></main>
+</div>
+<section class="band v" id="budget"><h2>Le budget annoncé pour 2027</h2>
+<p style="margin-top:12px">Chiffres présentés par Jean-Luc Mélenchon et Éric Coquerel le 14 octobre 2026, dans un projet de budget rectificatif. Ils couvrent une seule année. Le chiffrage complet du programme est annoncé pour début 2027.</p>
+<div class="two"><div><div class="big">106,4 Md€</div><p>de recettes supplémentaires</p><div id="rec"></div></div><div><div class="big">81,7 Md€</div><p>de dépenses nouvelles</p><div id="dep"></div></div></div>
+<p style="margin-top:28px">Solde affiché : 24,7 Md€ affectés à la réduction du déficit. Le détail provient de <a href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027">Public Sénat</a>, qui rapporte les chiffres de La France insoumise.</p></section>
+<section class="band v" id="evolution"><h2>Ce qui a bougé depuis 2022</h2><div id="cmp" style="margin-top:22px"></div>
+<p style="margin-top:18px">Sources : <a href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841">LCP</a>, <a href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme">Public Sénat</a> et le <a href="https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE_0611_PROGRAMME_ST.pdf">dossier de presse</a> de la campagne.</p></section>
+<section class="band v" id="debat"><h2>Ce qui fait débat</h2><div class="two">
+<div class="cr"><h3>Le financement</h3><p>Guillaume Duval juge le programme non financé. Il en estime le coût à plus de 10 points de PIB par an, pour des recettes d’environ 5 points au plus. La campagne défend des estimations de recettes «&nbsp;raisonnables&nbsp;».</p><p><a href="https://www.lagrandeconversation.com/politique/programme-de-jean-luc-melenchon-une-kyrielle-de-promesses-non-financees/">La Grande Conversation, revue de Terra Nova, 7 décembre 2026</a></p></div>
+<div class="cr"><h3>La voie vers la 6e République</h3><p>Le programme veut lancer la Constituante par un référendum fondé sur l’article 11. Des constitutionnalistes jugent cette voie contraire à l’article 89, qui organise la révision de la Constitution.</p><p><a href="https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/">L’Essentiel de l’Éco, 8 novembre 2026</a></p></div>
+<div class="cr"><h3>L’Europe et la dette</h3><p>Modifier les traités et le statut de la BCE suppose l’accord unanime des 27 États. Des économistes voient dans le gel de la dette détenue par la BCE une opération à peu près neutre pour les comptes ; des critiques craignent l’inflation.</p><p><a href="https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/">L’Essentiel de l’Éco, 8 novembre 2026</a></p></div>
+<div class="cr"><h3>La « Nouvelle France »</h3><p>Ce thème structure le récit de la campagne. Marine Le Pen parle de « projet de démantèlement de la France ». Édouard Philippe et Fabien Roussel emploient le terme « communautariste ».</p><p><a href="https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/">L’Essentiel de l’Éco, 8 novembre 2026</a></p></div>
+</div></section>
+<section class="band v" id="defense"><h2>La défense du programme face aux attaques</h2>
+<div class="parti"><b>Plaidoyer</b><p>Cette partie prend parti, contrairement aux autres onglets. Elle résume, sans les citer mot à mot, des attaques fréquentes, puis la réponse des insoumis, tirée de leurs déclarations ou du programme. Reprendre une réponse ne veut pas dire qu’elle est vérifiée : les sources permettent de juger.</p></div>
+<h3>Contre le programme</h3><div id="d1"></div><h3>Contre La France insoumise et son candidat</h3><div id="d2"></div></section>
+<section class="band v" id="methode"><h2>Méthode et sources</h2>
+<p>Ce site est indépendant : il n’est ni édité ni validé par Jean-Luc Mélenchon, sa campagne ou La France insoumise. Les mesures sont résumées à partir des 23 chapitres du <a href="https://melenchon2027.fr/programme/livre/">livre en ligne</a>, consulté le 26 décembre 2026. Certains intitulés sont raccourcis. Seul le texte officiel fait foi. L’onglet « Plaidoyer » est le seul à défendre un point de vue.</p>
+<p>La campagne annonce 1&nbsp;069 mesures. Nous en avons relevé 1&nbsp;066 sur le site officiel, en comptant la mesure clé de chaque section et les sous-points ; l’écart de 3 n’est pas expliqué. L’étiquette « Nouveau » n’apparaît que si le dossier de presse, LCP ou Public Sénat présente la mesure comme nouvelle. La campagne annonce 238 mesures nouvelles, soit l’écart avec les 831 de l’édition 2025 : la plupart ne sont donc pas étiquetées ici.</p>
+<p>L’assistant fonctionne sans intelligence artificielle. Il compare les mots de la question à ceux des mesures et des rubriques, puis affiche les plus proches. Il ne rédige pas de réponse et peut passer à côté d’une mesure formulée autrement.</p>
+<p>Éditeur du site : Julien Rude.</p>
+<p>Ce site n’utilise ni cookie ni mesure d’audience. Les questions et la sélection de mesures restent dans votre navigateur. Le site est hébergé par GitHub, qui peut enregistrer l’adresse IP des visiteurs.</p>
+<p>Dates du scrutin : <a href="https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1">communiqué de l’Élysée du 23 décembre 2026</a>. Dans plusieurs territoires d’outre-mer, le vote a lieu la veille.</p>
+</section>
+<footer class="band" id="pied"><p>Le programme en clair est un site indépendant, édité par Julien Rude. Il n’est ni produit ni validé par Jean-Luc Mélenchon, sa campagne ou La France insoumise. Texte officiel : <a href="https://melenchon2027.fr/programme/livre/">melenchon2027.fr</a>. <a href="#methode">Méthode et sources</a></p></footer>
+<button id="ask" aria-expanded="false" aria-controls="bot">Poser une question</button>
+<section id="bot" role="dialog" aria-labelledby="bott" hidden><header><h2 id="bott">Assistant (sans IA)</h2><button id="raz" hidden>Effacer</button><button id="ferme">Fermer</button></header>
+<div id="fil" tabindex="0" aria-label="Conversation"></div>
+<form id="envoi"><textarea id="mot" rows="1" maxlength="600" placeholder="Votre question" aria-label="Votre question"></textarea><button class="bt" id="ok" style="height:48px">Envoyer</button></form></section>
+<div id="dit" role="status" hidden></div>
+<script type="text/plain" id="data">
+# Écologie|ecologie|Pour une bifurcation écologique et sociale|pour-une-bifurcation-ecologique-et-sociale
+## Planification écologique|1
+### La bifurcation écologique pour une société de l’harmonie
+* Inscrire dans la Constitution la « règle verte » : ne pas prélever sur la nature plus qu’elle ne peut reconstituer
+- Instaurer un moratoire sur les grands projets jugés inutiles ou écocidaires et les réévaluer selon la règle verte
+- Réduire les émissions de gaz à effet de serre de 65 % d’ici 2033, avec un bilan annuel incluant les émissions importées
+- Adopter des lois-cadres pour une planification écologique reliant les échelons national et local
+- Donner à l’État et à ses opérateurs (Cerema, ONF, OFB, Météo-France) les moyens de cette planification
+- Créer un conseil à la planification écologique
+- Rendre obligatoire une comptabilité carbone certifiée pour les entreprises, en commençant par l’énergie, le transport, le bâtiment et l’industrie lourde
+- Créer une infraction de dissimulation et de tromperie sur les émissions carbone des entreprises
+- Inscrire dans les comptes publics un diagnostic régulier de l’état des écosystèmes
+- Développer avec l’Insee un suivi en temps réel de l’économie et de l’environnement, à partir d’images satellites et de mesures de terrain
+- Instaurer une logistique verte : sortir des flux tendus, privilégier le train et le fluvial, mutualiser le dernier kilomètre
+### Les Outre-mer, avant-postes de la planification écologique
+* Faire des Outre-mer des territoires pilotes de la planification écologique
+- Instaurer un bouclier douanier en faveur des productions locales à faible empreinte écologique
+- Accorder une préférence commerciale aux produits ultramarins vendus dans l’Hexagone et nouer des partenariats avec les voisins régionaux
+- Tendre vers l’autosuffisance alimentaire par l’agriculture paysanne et les filières locales
+- Renforcer les moyens d’étude et de protection de la biodiversité ultramarine
+- Promouvoir des plans d’autonomie énergétique
+- Renforcer la prévention et la gestion des risques naturels majeurs
+- Développer des formations locales aux métiers écologiques : énergies renouvelables, matériaux biosourcés, forêt et pêche durables
+- Généraliser l’analyse des sols des jardins créoles, notamment en Martinique et en Guadeloupe
+- Développer les transports collectifs, sur le modèle du projet de tram-train à La Réunion
+- Lutter contre la pêche illégale dans les eaux territoriales françaises
+## Produire nous-mêmes pour répondre aux besoins|2
+### Réindustrialiser et relocaliser pour assurer notre indépendance
+* Relocaliser les productions essentielles à la vie du pays
+- Créer une agence des relocalisations rattachée au conseil à la planification écologique
+- Lancer un plan de reconstruction industrielle, par exemple dans les semi-conducteurs et les médicaments
+- Réformer et financer les comités stratégiques de filière pour en faire des lieux de planification
+- Soumettre chaque année la stratégie industrielle de l’État à un débat et à un vote du Parlement
+- Conclure des pactes de commande publique avec des filières, en échange de critères écologiques et sociaux
+- Protéger les droits, la formation et la rémunération des salariés en reconversion par un contrat de bifurcation écologique
+- Donner aux salariés un droit de reprise préférentiel à vocation écologique en cas de cession ou de fermeture
+### Investir pour lancer la bifurcation de notre économie
+* Lancer un grand plan d’investissements écologiquement et socialement utiles
+- Conditionner les aides publiques aux entreprises à des objectifs écologiques et sociaux, avec remboursement en cas de non-respect
+- Reprendre les sites en difficulté ou vendus à l’étranger dans la chimie, l’automobile et le numérique
+- Produire en France de l’acier décarboné, notamment en nationalisant ArcelorMittal France
+- Constituer une réserve stratégique nationale d’acier et de minerai
+- Planifier la production de voitures électriques légères et abordables
+- Développer une filière française de bombardiers d’eau et de drones contre les feux de forêt [d]
+- Proposer aux agriculteurs des contrats de transition agroécologique sur plusieurs années
+- Relocaliser 80 principes actifs de médicaments stratégiques en 5 ans
+- Adopter un plan de sortie des dépendances numériques dans les administrations, les collectivités et les entreprises publiques
+- Atteindre le niveau de robotisation allemand, soit 400 robots pour 10 000 salariés
+- Développer des filières robotiques pour la santé, la mer et l’espace
+- Relancer l’observation de la Terre depuis l’espace, sous l’égide du CNES
+- Créer une filière textile française fondée sur le lin et développer le réemploi des vêtements
+### Refuser la concurrence généralisée
+* Adopter des mesures antidumping d’urgence pour la sidérurgie, l’automobile et la pharmacie
+- Réviser le code des marchés publics en faveur des entreprises sociales, écologiques et locales
+- Évaluer les accords de libre-échange existants et imposer des normes sociales et environnementales aux importations
+- Instaurer des droits de douane fondés sur les émissions de carbone, la pollution et la consommation d’eau
+- Supprimer les exonérations de taxe sur le kérosène, qui avantagent le commerce en ligne étranger
+- Instaurer une taxe kilométrique aux frontières
+- Exiger un dépôt de garantie auprès de la Banque de France pour tout investissement étranger dans le pays
+- Supprimer les avantages fiscaux sur l’épargne française investie à l’étranger
+- Fixer des critères de localisation pour la commande publique et les aides aux entreprises
+- Rendre effectives les peines de réquisition d’intérêt général en cas de délocalisation ou de fermeture
+- Renégocier le cadre de l’Organisation mondiale du commerce
+## Les grands chantiers de la bifurcation écologique|3
+### Planifier l’adaptation au changement climatique
+* Engager un plan global de rénovation des infrastructures pour les adapter au changement climatique
+- Dépolluer la Méditerranée et les fonds marins des autres façades maritimes
+- Rénover l’intégralité des réseaux d’eau et d’assainissement pour limiter les fuites
+- Rénover les voies ferrées et rouvrir des lignes et des gares fermées depuis trente ans
+- Investir dans l’efficacité et la sobriété énergétiques et dans les énergies marines renouvelables
+- Accélérer la modernisation et l’enfouissement du réseau à haute tension
+- Diagnostiquer puis consolider les ponts, viaducs, digues et barrages
+- Reconstituer les capacités de production du bois, avec des unités de sciage près des forêts
+- Développer l’écoconstruction en matériaux biosourcés, avec des quotas dans la commande publique
+- Augmenter les effectifs et les moyens de la sécurité civile [d]
+- Planifier des solutions de rafraîchissement dans les hôpitaux, les EHPAD, les écoles et les espaces publics [d]
+- Imposer la gratuité de lieux refuges lors des alertes canicule
+- Planifier une stratégie nationale de sobriété dans l’usage des métaux
+### Le droit à l’eau dans les Outre-mer
+* Garantir l’accès à l’eau courante potable à tous les habitants des Outre-mer
+- Rétablir une eau de bonne qualité et en volume suffisant là où le service public est défaillant
+- Remplacer les canalisations, notamment en Guadeloupe, avec un financement de l’État
+- Passer en régie la gestion de l’eau et sanctionner les délégataires défaillants
+- Distribuer des bouteilles d’eau à prix plafonné en cas de pénurie, par un plan ORSEC
+- Annuler la dette des usagers liée aux problèmes de facturation
+- Ne pas répercuter sur les usagers les dettes existantes ni les futurs investissements
+- Mettre en œuvre un plan d’urgence pour la crise de l’eau à Mayotte
+### Développer les transports publics écologiques, repenser la mobilité individuelle
+* Créer un pôle public des transports et de la mobilité
+- Relier tout le pays par des transports publics interconnectés : trains, bus, tramways et vélos
+- Renationaliser la SNCF et refuser la mise en concurrence des lignes
+- Arrêter la suppression des lignes du quotidien, en rouvrir et maintenir les guichets
+- Baisser le prix des billets de train en mettant fin à la tarification algorithmique
+- Revenir sur la liquidation de Fret SNCF
+- Développer massivement le fret ferroviaire et raccorder les plateformes logistiques au rail
+- Développer des transports à la demande dans les zones peu denses
+- Supprimer les lignes aériennes intérieures quand le train met moins de quatre heures
+- Rétablir le plan Vélo
+- Limiter la taille et le poids des SUV autorisés à la vente
+- Diffuser des voitures électriques légères et abordables par la commande publique et le leasing social
+- Décréter un moratoire sur les zones à faibles émissions (ZFE) dans leur conception actuelle
+- Garantir la mobilité rurale par des garages solidaires et une aide à la réparation liée au contrôle technique
+- Adopter un plan de ferroutage et de report vers le cabotage, le fluvial et les dirigeables
+- Interdire les vols de nuit entre 23 h et 6 h dans les aéroports français [l]
+- Renationaliser les autoroutes et les aéroports stratégiques et annuler les hausses de péage passées
+### Organiser le 100 % d’énergies renouvelables
+* Planifier le passage à 100 % d’énergies renouvelables, avec sobriété et efficacité énergétiques
+- Atteindre 100 % de renouvelables au plus tard en 2060, avec une sortie des fossiles avant 2050
+- Arrêter les subventions aux énergies fossiles, y compris à l’étranger
+- Fermer progressivement les centrales nucléaires, sans les prolonger au-delà de 60 ans, et arrêter l’EPR2
+- Mettre fin au projet d’enfouissement des déchets nucléaires et poursuivre la recherche sur leur traitement
+- Créer une convention collective unique pour le nucléaire, limiter la sous-traitance et garantir la reconversion des salariés
+- Planifier le déploiement du stockage d’énergie
+- Rétablir des tarifs réglementés calculés sur les coûts de production, avec des premières quantités gratuites
+- Annuler la libéralisation de l’électricité et du gaz, renationaliser Engie et stopper la privatisation des barrages
+- Revenir sur les hausses abusives du prix du gaz
+- Adapter les sources d’énergie aux conditions locales et refuser la méthanisation à outrance
+- Abroger la loi de fusion de l’ASN et de l’IRSN, chargés de la sûreté nucléaire
+### Réussir la rénovation énergétique
+* Refaire l’isolation d’au moins 700 000 logements par an
+- Créer un service public pour planifier, financer et organiser la rénovation énergétique
+- Privilégier les rénovations complètes et interdire réellement la location des passoires thermiques
+- Créer un droit opposable à la protection contre les fortes chaleurs, avec équipement des logements par les bailleurs
+- Remplacer progressivement les chauffages au fioul et au gaz par des pompes à chaleur
+- Conditionner les labels écologiques à des résultats énergétiques vérifiés
+- Développer les formations à la rénovation et créer un guichet unique public pour les propriétaires
+- Développer l’écoconstruction avec des matériaux biosourcés et géosourcés
+- Imposer l’extinction nocturne et l’éclairage LED dans les bâtiments tertiaires
+### Rompre avec la maltraitance animale
+* Interdire les fermes-usines
+- Réduire de 50 % la consommation moyenne de protéines animales
+- Limiter la durée du transport des animaux vivants, puis supprimer progressivement leur exportation
+- Créer un haut-commissariat dédié à la condition animale
+- Interdire l’élevage en batterie, le broyage des oisillons et l’ablation de la queue
+- Interdire le commerce de la fourrure et l’élevage d’animaux à cette fin
+- Fixer de nouvelles normes d’élevage : accès à l’air libre, pâturage, densité et surface minimale
+- Remplacer l’utilisation d’animaux à des fins scientifiques par des méthodes non animales
+- Interdire la chasse à courre, le déterrage, la corrida et la pêche au vif
+- Remplacer les zoos par des sanctuaires
+- Instaurer un moratoire sur les élevages de saumons et interdire préventivement ceux de céphalopodes
+### Consommer autrement, organiser une France « zéro déchet »
+* Structurer un service public du réemploi, avec des formations dédiées
+- Implanter un réseau de recycleries, de mines urbaines et d’ateliers de réparation
+- Abolir l’obsolescence programmée et allonger les garanties légales
+- Interdire réellement les plastiques à usage unique, avec un contrôle de l’ADEME
+- Restaurer la consigne sur les bouteilles et bocaux en verre
+- Rendre obligatoires le réemploi, puis le compostage, puis le recyclage
+- Imposer l’écoconception des produits et former ingénieurs et designers aux techniques sobres
+- Généraliser un indice de durabilité et encadrer le prix des pièces détachées
+- Faire reculer la publicité dans l’espace public et interdire les prospectus et les panneaux numériques
+- Interdire la publicité pour les produits les plus polluants
+- Diminuer le temps de publicité à la télévision
+- Interdire les étiquettes prétendant qu’un produit n’a aucun impact climatique
+- Instaurer un moratoire sur les nouveaux incinérateurs et lutter contre leurs rejets de PFAS
+- Réorganiser la responsabilité élargie du producteur pour réduire les déchets
+### Souveraineté alimentaire et révolution agricole
+* Instaurer une agriculture relocalisée, diversifiée et écologique, et créer 500 000 emplois agricoles
+- Instaurer des prix planchers pour les agriculteurs et une caisse reprenant les dettes de ceux qui passent au bio
+- Réformer la protection sociale agricole pour garantir une retraite digne
+- Refondre la PAC pour soutenir la production écologique, l’emploi agricole et les protéines végétales
+- Conduire une réforme agraire facilitant la préemption des terres pour des exploitations à taille humaine
+- Protéger les terres agricoles, forestières et naturelles et atteindre le « zéro artificialisation nette »
+- Instaurer un protectionnisme écologique, avec clause de sauvegarde et prix minimum d’entrée pour les importations
+- Plafonner les prix alimentaires et encadrer les marges de l’agroalimentaire et de la distribution
+- Développer les circuits courts
+- Garantir les moyens de l’INAO, qui délivre les AOP et les IGP
+# Économie|economie|Une économie au service des besoins|une-economie-au-service-des-besoins
+## L’ère d’un nouveau collectivisme|1
+### Mettre fin au pillage économique de la Nation
+* Revenir sur les privatisations : aéroports, autoroutes, Française des jeux
+- Rendre effectif le droit de réquisition par l’État des entreprises d’intérêt général
+- Décréter un moratoire sur les partenariats public-privé, auditer ceux en cours et abroger les lois qui les permettent
+- Poursuivre les atteintes au patrimoine industriel relevant des intérêts fondamentaux de la Nation
+- Constituer des pôles publics du médicament, des transports, de la banque-assurance, de l’énergie, de l’armement, des mines et du satellite
+### Collectiviser les biens communs fondamentaux
+* Empêcher la propriété privée de prévaloir sur la protection de l’eau, de l’air, de l’alimentation, du vivant, de la forêt, de la santé et de l’énergie
+- Créer un Défenseur des biens communs, chargé d’un rapport annuel public
+- Inscrire dans la Constitution la liste des biens communs et services essentiels à gérer collectivement
+- Rétablir un plein accès aux sentiers balisés
+### Reconnaître la citoyenneté dans l’entreprise
+* Créer un droit de préemption pour que les salariés puissent reprendre leur entreprise en coopérative
+- Donner aux comités d’entreprise un droit de veto suspensif sur les licenciements collectifs et les cessions
+- Renforcer les pouvoirs des salariés en cas de redressement ou de liquidation et instaurer un vote de défiance envers les dirigeants
+- Porter la représentation des salariés à au moins un tiers dans les instances de décision des grandes entreprises
+- Protéger les représentants du personnel et délégués syndicaux contre les licenciements abusifs
+- Créer des comités sociaux et économiques de site, par exemple pour un centre commercial
+- Permettre une représentation syndicale extérieure dans les très petites entreprises
+- Réformer les tribunaux de commerce pour mieux y représenter les salariés
+### Bâtir une économie de coopération
+* Généraliser l’économie sociale et solidaire et protéger le secteur associatif
+- Garantir à l’économie sociale et solidaire l’accès au financement et aux marchés publics
+- Donner la priorité aux structures non lucratives pour la petite enfance, l’aide aux personnes âgées et la restauration collective
+- Favoriser les coopératives (Scop et SCIC) et les services communs à gouvernance partagée
+- Généraliser les conventions pluriannuelles pour les associations et sortir de la logique d’appels à projets
+- Garantir les libertés associatives
+- Reconnaître et valoriser le bénévolat
+- Développer les coopératives d’activités et d’emploi contre l’autoentrepreneuriat subi
+## Partager les richesses|2
+### Créer un état d’urgence sociale
+* Bloquer et encadrer les prix des produits de première nécessité (alimentation, énergie, carburant) et interdire la « réduflation »
+- Renforcer le bouclier qualité-prix dans les Outre-mer
+- Augmenter immédiatement le Smic à 1 700 € net par mois, ainsi que les minima sociaux
+- Revaloriser de 10 % le point d’indice des fonctionnaires, avec compensation pour les collectivités
+- Revaloriser les APL de 10 %
+- Constituer des stocks de matières premières alimentaires pour lisser les prix en temps de crise
+### Faire la révolution fiscale
+* Rendre l’impôt sur le revenu plus progressif, avec 14 tranches contre 5 aujourd’hui
+- Refonder l’impôt sur les sociétés avec un barème progressif, modulé selon l’usage des bénéfices
+- Rétablir l’ISF avec un volet climatique
+- Instaurer un impôt minimal de 2 % sur le patrimoine des centimillionnaires (« taxe Zucman ») et une exit tax renforcée
+- Supprimer la flat tax et imposer les revenus du capital comme ceux du travail
+- Augmenter les droits de succession sur les plus hauts patrimoines et plafonner l’héritage à 12 millions d’euros
+- Exonérer de droits de succession les héritages inférieurs à 150 000 €
+- Instaurer une « TVA grand luxe » sur les yachts, les jets privés et les palaces
+- Passer en revue les niches fiscales et transformer les réductions d’impôt en crédits d’impôt
+- Instaurer un impôt universel sur les entreprises, selon leur activité en France, et sur les particuliers
+- Taxer les superprofits en cas de hausse soudaine des bénéfices en période de crise
+- Mettre fin au quotient conjugal
+- Créer un crédit d’impôt par enfant pour toutes les familles
+- Renforcer massivement les moyens du contrôle fiscal
+- Mettre fin à la convention judiciaire d’intérêt public pour la fraude fiscale
+- Durcir les poursuites et les sanctions contre la fraude fiscale
+- Mettre fin aux arbitrages de dividendes destinés à contourner l’impôt
+- Rendre public le montant des aides versées aux plus grandes entreprises et enquêter sur leur efficacité
+- Dresser le bilan de trente ans de faveurs fiscales et de cessions industrielles, comme Alstom ou Alcatel
+- Remplacer la CVAE par un impôt progressif selon le chiffre d’affaires et l’empreinte écologique
+### Augmenter les salaires
+* Porter le Smic à 1 700 € net et indexer les salaires sur l’inflation, dans le privé comme dans le public
+- Revaloriser la rémunération des apprentis et des alternants
+- Organiser une conférence sociale nationale sur les salaires et les conditions de travail
+- Revaloriser les métiers du soin et du lien, à prédominance féminine
+- Instaurer une durée minimale de travail de 3 heures par jour dans les secteurs recourant massivement au temps partiel
+- Limiter l’écart de 1 à 20 entre le plus bas et le plus haut salaire d’une entreprise
+- Créer une commission de contrôle salarié sur l’égalité salariale, avec sanctions financières et pénales
+- Majorer les horaires décalés (6 h-8 h, 18 h-22 h) et le week-end
+- Revaloriser le traitement des fonctionnaires
+- Interdire les parachutes dorés et les retraites chapeaux
+- Supprimer les stock-options et les actions gratuites des dirigeants
+## Un pacte productif pour répondre aux besoins|3
+### Mettre au pas la finance
+* Instaurer une taxe réelle sur les transactions financières
+- Séparer strictement banques d’affaires et banques de détail
+- Contrôler les mouvements de capitaux
+- Interdire les produits dérivés toxiques, limiter l’effet de levier et taxer les rachats d’actions
+- Protéger l’économie contre les fonds prédateurs
+- Soumettre la « finance de l’ombre » à une régulation aussi stricte que celle des banques [d]
+- Exiger une autorisation préalable de l’État pour les grands rachats d’entreprise par endettement (LBO) [d]
+- Plafonner les remontées d’argent vers les holdings et les frais internes aux groupes
+- Rendre obligatoire la notification des investissements étrangers dans les secteurs stratégiques, y compris a posteriori
+### Pour des banques au service de l’intérêt général
+* Créer un pôle public de la banque et de l’assurance et transformer la BPI
+- Socialiser certaines banques de détail pour financer les TPE
+- Réaliser un audit du coût économique, social et écologique des banques
+- Créer des banques de désinvestissement pour regrouper les actifs écologiquement nocifs
+- Pénaliser la détention d’actifs aggravant le changement climatique et renchérir le crédit aux entreprises polluantes
+- Appliquer strictement la réglementation des crypto-actifs
+- Garantir un euro numérique 100 % public qui ne remplace pas l’argent liquide
+- Garantir la gratuité des services bancaires essentiels pour tous les comptes courants
+### Définanciariser l’économie réelle
+* Établir de nouveaux indicateurs de progrès humain (santé, éducation)
+- Interdire de distribuer des dividendes supérieurs aux bénéfices de l’année
+- Mettre fin à la cotation continue en Bourse et moduler les droits de vote selon la durée d’engagement des actionnaires
+- Interdire les licenciements économiques aux entreprises qui versent des dividendes ou reçoivent des aides de l’État
+### Définanciariser la dette publique
+* Modifier les traités et le statut de la BCE pour qu’elle puisse acheter directement de la dette publique [l]
+- Demander que la BCE annule la dette des États qu’elle détient, ou la transforme en dette perpétuelle à taux nul
+- Interdire à la BCE de revendre sur les marchés la dette des États [l]
+- Reprendre les rachats de dette publique par la BCE, comme en 2015 et 2020
+- Réinstaurer un circuit du Trésor pour sortir la dette publique des marchés financiers
+- Mettre fin à l’émission d’obligations indexées sur l’inflation
+- Réformer la Cades, qui, selon le programme, prive la Sécurité sociale de 19 milliards d’euros par an
+### Un nouveau pacte productif pour les petites entreprises
+* Renforcer les sanctions contre les retards de paiement des grands groupes envers les TPE-PME [d]
+- Créer une caisse de péréquation interentreprises, financée par un barème progressif
+- Renforcer le poids des TPE-PME et de l’économie sociale dans la représentation patronale
+- Développer le statut d’employeur-salarié pour protéger les petits entrepreneurs
+- Faire bénéficier les PME et l’économie sociale des aides et de la commande publiques selon leur poids
+- Créer des aides ciblées à l’installation d’entreprises, d’artisans et de commerçants
+- Interdire de refacturer la taxe foncière aux locataires de baux commerciaux et encadrer leurs loyers [d]
+- Rétablir des prix de l’énergie plafonnés pour les entreprises
+- Donner aux TPE-PME accès à un escompte à taux zéro via le pôle public bancaire
+- Plafonner les frais bancaires, notamment sur les paiements par carte
+- Instaurer un affacturage garanti par l’État
+- Proposer un outil public et gratuit de facturation électronique [d]
+- Réserver une part des marchés publics à la production locale
+- Limiter la sous-traitance à un seul niveau et engager la responsabilité des donneurs d’ordre
+# Social|social|Mettre en sécurité sociale|mettre-en-securite-sociale
+## À chacun selon ses besoins|1
+### Éradiquer la pauvreté
+* Créer une garantie d’autonomie portant le revenu de chacun au seuil de pauvreté, soit 1 337 € par mois pour une personne seule
+- Augmenter les places d’accueil pour atteindre « zéro sans-abri », selon la logique du logement d’abord
+- Encadrer les prix des produits alimentaires de base et interdire la « réduflation »
+- Rendre gratuite une première tranche d’électricité, de chaleur, d’eau et de gaz
+- Restructurer les dettes des ménages surendettés et garantir l’accès aux services bancaires de base
+- Plafonner strictement les frais d’incidents bancaires
+- Individualiser les droits et automatiser le versement des prestations sociales
+- Simplifier les démarches et rouvrir des accueils physiques contre le non-recours
+- Interdire la notation des allocataires de prestations sociales
+- Rendre gratuites les protections périodiques
+### Établir la garantie d’emploi
+* Proposer à tout chômeur de longue durée volontaire un emploi payé au moins au Smic revalorisé, dans un secteur d’urgence
+### Un emploi stable pour chacun
+* Limiter les contrats précaires à 10 % des effectifs dans les PME et 5 % dans les grandes entreprises
+- Abroger les ordonnances « Pénicaud » et la loi « El Khomri » et rétablir le principe de faveur
+- Transposer la présomption de salariat pour les travailleurs des plateformes
+- Titulariser les précaires des trois fonctions publiques
+- Supprimer le caractère lucratif des entreprises d’intérim
+### Réduire le temps de travail
+* Rétablir les 35 heures effectives, avec des heures supplémentaires majorées de 25 % puis 50 %, et passer à 32 heures dans les métiers pénibles ou de nuit
+- Accorder une sixième semaine de congés payés à tous les salariés
+- Organiser une conférence nationale sur le partage du temps de travail et le progrès technologique
+- Remettre en cause les autorisations de travail le dimanche
+- Mettre fin à l’annualisation contrainte et aux horaires fractionnés
+- Garantir le 1er mai férié, chômé et payé
+- Instaurer un délégué au travail réel, qui réunit les salariés chaque mois
+### Rétablir une assurance chômage protectrice
+* Annuler les réformes de l’assurance chômage menées sous Emmanuel Macron
+- Abroger la loi « France Travail » et l’obligation de 15 heures d’activité hebdomadaire
+- Ouvrir la médecine du travail aux chômeurs, avec une visite obligatoire après six mois de chômage
+- Indemniser dès le premier jour après la fin du contrat
+- Supprimer l’obligation d’accepter une « offre raisonnable d’emploi »
+- Mettre fin à la radiation dès la première absence à un rendez-vous
+- Rétablir un régime spécifique pour les intermittents et les intérimaires
+- Abroger la présomption de démission pour abandon de poste et les sanctions après un refus de CDI
+- Empêcher l’État de prélever dans les caisses de l’Unédic
+### En finir avec la souffrance et la mort au travail
+* Fixer un objectif de zéro mort au travail
+- Reconnaître le burn-out comme maladie professionnelle
+- Doubler les effectifs de l’inspection du travail et lui permettre d’interrompre un chantier pour raison climatique
+- Fixer des seuils de température minimaux et maximaux dans les locaux de travail [l]
+- Intégrer la médecine du travail au service public de santé et rétablir les visites médicales obligatoires
+- Rétablir les CHSCT, avec des avis contraignants
+- Reconnaître comme maladies professionnelles celles liées aux produits cancérogènes, dont les pesticides
+- Écarter des marchés publics les employeurs condamnés à plusieurs reprises pour des accidents du travail
+- Établir un décompte national exhaustif des accidents et décès du travail
+- Pénaliser les donneurs d’ordre selon le niveau d’accidents et de maladies professionnelles
+- Rendre effectif le droit à la déconnexion et encadrer le télétravail
+- Cesser la répression des médecins qui prescrivent des arrêts de travail
+- Imposer un contrôle humain des décisions algorithmiques au travail, avec un droit de veto des travailleurs
+### Garantir une retraite digne
+* Abroger la retraite à 64 ans, puis rétablir le départ à 60 ans à taux plein pour 40 annuités
+- Porter les pensions d’une carrière complète au moins au Smic revalorisé et le minimum vieillesse au seuil de pauvreté
+- Valider des trimestres pour les périodes de RSA
+- Supprimer les avantages fiscaux de la retraite par capitalisation
+- Revenir sur la non-compensation des exonérations de cotisations
+- Interdire au Fonds de réserve pour les retraites d’investir dans des secteurs polluants
+- Supprimer la décote
+### Construire la Sécurité sociale intégrale
+* Rembourser à 100 % les soins prescrits en intégrant les complémentaires à la Sécurité sociale (« 100 % Sécu »)
+- Fusionner les cotisations et la CSG dans une cotisation sociale universelle, en partie progressive
+- Faire élire les administrateurs de la Sécurité sociale par les assurés
+- Supprimer les franchises, les participations forfaitaires et les frais annexes
+- Mettre fin aux dépassements d’honoraires dans le secteur conventionné
+- Indemniser les arrêts maladie à 100 %, sans jour de carence, avec auto-déclaration pour les arrêts courts
+- Intégrer l’aide médicale d’État au régime général
+- Expérimenter une Sécurité sociale de l’alimentation
+- Créer une Sécurité sociale funéraire
+### Une Sécurité sociale professionnelle
+* Maintenir les droits personnels (formation, congés, ancienneté) d’un contrat de travail à l’autre
+- Maintenir le revenu en cas de reconversion ou de formation
+- Garantir 36 heures de formation par an à chaque salarié, dans le domaine de son choix
+- Prendre en compte les stages et l’apprentissage pour l’ancienneté, les congés, la formation et la retraite
+## Une République de l’égalité réelle et des droits nouveaux|2
+### Une nouvelle étape des libertés individuelles
+* Inscrire dans la Constitution la non-marchandisation du corps et le droit de disposer de soi
+- Constitutionnaliser le droit de mourir dans la dignité et l’accès aux soins palliatifs
+- Inscrire l’IVG et la contraception dans la Charte européenne des droits fondamentaux
+- Rendre le changement de sexe à l’état civil libre et gratuit devant un officier d’état civil, avec l’accord d’un parent pour les mineurs
+- Établir la filiation par reconnaissance et refuser la gestation pour autrui
+- Donner plus de moyens au Défenseur des droits
+### Protéger les enfants
+* Lancer un plan contre les violences sexuelles faites aux enfants, fondé sur les recommandations de la Ciivise [d]
+- Constitutionnaliser la Convention internationale des droits de l’enfant et créer un Code de l’enfance
+- Rétablir les principes de l’ordonnance de 1945 pour la justice des mineurs
+- Faire pratiquer la démocratie aux enfants dans leurs établissements
+- Combattre l’exclusion des enfants de l’espace public (« no kids »)
+- Recentraliser la protection de l’enfance et augmenter ses moyens
+- Mettre fin aux placements d’enfants dans des hôtels, des campings et des Airbnb
+- Créer un contrôleur général indépendant des lieux de placement
+- Accompagner jusqu’à 25 ans les jeunes sortant de l’aide sociale à l’enfance
+- Prolonger la prescription du délit de non-dénonciation des violences sexuelles sur mineurs
+- Lancer un plan de rattrapage pour les droits des enfants d’Outre-mer
+- Déployer des campagnes de prévention des violences et négligences graves
+- Garantir le droit à la santé des enfants, notamment mentale
+- Garantir les droits des enfants étrangers et abolir l’enfermement des mineurs en rétention administrative
+- Inscrire dans l’emploi du temps des élèves des séances d’information sur l’enfance maltraitée [d]
+- Étendre l’attestation d’honorabilité à toutes les personnes travaillant dans les établissements scolaires
+### Construire l’autonomie des jeunes
+* Créer un office pour l’autonomie des jeunes
+- Garantir aux jeunes détachés du foyer fiscal parental un revenu au-dessus du seuil de pauvreté
+- Instaurer le repas à 1 € au Crous pour tous les étudiants
+- Relancer la construction de logements sociaux pour étudiants et jeunes travailleurs
+- Créer un « emploi spécifique jeune » de cinq ans dans le secteur non marchand et public
+- Revaloriser les indemnités de stage et limiter les CDD déguisés
+- Rembourser les séances de psychothérapie pour les moins de 26 ans [l]
+- Offrir à chaque jeune un bilan de santé, une évaluation des savoirs de base et une formation gratuite au permis
+### Faire face collectivement à la perte d’autonomie
+* Construire un service public de la dépendance pour les personnes âgées, à domicile ou non
+- Développer un réseau public de maisons de retraite aux tarifs harmonisés
+- Créer 10 000 places par an en EHPAD publics pendant cinq ans
+- Garantir un ratio minimal de personnel auprès des résidents
+- Développer des structures plus humaines, comme les villages Alzheimer
+- Collectiviser les EHPAD privés à but lucratif
+- Revaloriser les métiers et les salaires du grand âge
+- Faire prendre en charge le maintien à domicile par la Sécurité sociale
+- Créer un réseau d’équipes soignantes à domicile
+- Créer des logements publics intergénérationnels à loyer réduit
+- Créer un statut d’aidant familial avec rémunération et formation
+### Lever les obstacles à l’autonomie des personnes en situation de handicap
+* Revaloriser l’allocation aux adultes handicapés à hauteur du Smic
+- Affirmer l’objectif de désinstitutionnalisation de la prise en charge du handicap
+- Imposer 100 % de logements accessibles dans les constructions neuves et aider à adapter les autres
+- Augmenter les moyens des maisons départementales des personnes handicapées
+- Garantir une pleine insertion professionnelle, avec un financement pérenne
+- Accorder le statut de salarié aux travailleurs des ESAT
+- Faire de l’école pour tous une réalité
+- Créer un corps de fonctionnaires pour les AESH et mettre fin à la mutualisation
+- Développer des supports pédagogiques adaptés, dont la langue des signes et le braille
+- Sensibiliser contre les discriminations au sein de l’Éducation nationale
+- Décloisonner l’Éducation nationale et le secteur médico-social
+- Rendre accessibles les locaux et les transports scolaires
+- Renforcer l’accompagnement des étudiants handicapés
+- Adapter les services publics et les documents administratifs, et étendre ces obligations au privé
+- Viser « zéro obstacle », avec un plan de mise en accessibilité des transports et la fermeture des bâtiments non conformes
+- Faire prendre en charge par la Sécurité sociale tous les dispositifs médicaux nécessaires au quotidien
+### Lutter contre les violences LGBTIphobes
+* Adopter un plan d’éradication des violences contre les personnes LGBTI
+- Faire appliquer l’interdiction des thérapies de conversion
+- Former le personnel médical à l’accueil des personnes trans et intersexes
+- Rembourser à 100 % les soins de transition
+- Interdire les interventions médicales non consenties sur les enfants intersexes
+### Reconnaître toutes les familles
+* Lutter contre la précarité des mères isolées et garantir le droit de partir
+- Créer un statut « famille monoparentale » ouvrant des réductions dans les transports et services publics [d]
+- Créer une nouvelle forme d’adoption sociale ouvrant à un « partenariat social »
+- Accroître les moyens de la PMA et la rendre accessible aux personnes trans
+- Réformer le don de gamètes pour une gestion nationale
+- Ouvrir aux salariés un congé de proche aidant et un congé parental étendus aux amis [d]
+- Ouvrir un congé de 7 jours pour le décès d’un proche, membre de la famille ou ami [l]
+- Donner un statut légal au baptême civil [s]
+- Reconnaître un statut de beau-parent, sous conditions [d]
+### Mettre fin à l’épidémie de solitude
+* Redéployer des espaces de gratuité dans les communes et mettre fin à la privatisation des espaces communs
+- Développer la prescription sociale pour orienter les personnes isolées
+- Créer des formations de lutte contre l’isolement social
+## Entrer pleinement dans l’ère de l’émancipation des femmes|3
+### Atteindre l’égalité salariale
+* Lutter contre le temps partiel contraint, qui touche surtout des femmes
+- Revaloriser les métiers majoritairement féminins et rétablir les critères de pénibilité supprimés en 2017
+- Renforcer les sanctions contre les entreprises qui ne respectent pas l’égalité salariale
+- Créer dans chaque entreprise une commission de contrôle salarié sur l’égalité entre femmes et hommes
+- Imposer la parité dans les institutions politiques et économiques, les administrations, les syndicats et les associations
+- Créer un congé d’accueil de l’enfant identique et obligatoire de 20 semaines pour chaque parent
+### Éradiquer les violences sexistes et sexuelles
+* Adopter une loi contre ces violences et y allouer 3 milliards d’euros, comme le demandent les associations
+- Garantir un budget transparent et prenant en compte le genre
+- Agir contre le harcèlement et les agressions dans l’espace public, par la prévention et l’urbanisme
+- Reconnaître et sanctionner les violences obstétricales et gynécologiques
+- Lutter contre l’impunité des agresseurs et le jugement de viols comme simples délits
+- Adapter le monde du travail aux violences conjugales et sexuelles et renforcer les obligations des employeurs
+- Lutter contre les discours masculinistes en ligne et à l’école
+- Créer un fonds pour les enfants des victimes de féminicides
+- Soutenir les permanences associatives et les dispositifs itinérants d’aide aux victimes
+- Rembourser les tests de soumission chimique sur tout le territoire
+### Garantir le droit des femmes à disposer de leur corps
+* Garantir l’accès effectif à l’IVG et supprimer la double clause de conscience des médecins
+- Lutter contre les mouvements qui entravent le droit à l’avortement
+- Abolir la prostitution, avec un accompagnement sans condition
+- Améliorer l’accès des femmes aux soins
+- Rembourser le traitement hormonal de la ménopause
+- Renforcer le planning familial et pérenniser le financement des associations féministes et LGBTI
+### Faire le service public de la petite enfance
+* Créer un véritable service public de la petite enfance
+- Ouvrir progressivement 500 000 places d’accueil
+- Rendre les crèches publiques gratuites
+- Mailler le territoire de centres de protection maternelle et infantile et de lieux ressources pour les parents
+- Geler les ouvertures de places en crèches privées lucratives et leur interdire les aides publiques
+- Garantir à chaque enfant une place adaptée, avec des effectifs réduits et un espace extérieur végétalisé
+- Répondre à la pénurie de professionnelles par des hausses de salaires et de meilleures carrières
+- Renforcer la formation au développement de l’enfant et à la prévention des violences
+- Fixer un ratio moyen d’un adulte pour 5 enfants
+## Faire triompher l’égalité contre le racisme et les discriminations|4
+### Éradiquer les agressions racistes
+* Lancer un plan d’un milliard d’euros contre l’islamophobie, l’antisémitisme et toutes les formes de racisme [s]
+- Créer un commissariat à l’égalité doté d’un observatoire des discriminations
+- Renforcer si besoin la protection policière des lieux de culte
+- Généraliser les campagnes de testing, avec sanctions
+- Expérimenter les dossiers anonymes pour l’emploi, le logement et les études supérieures
+- Créer un organisme indépendant contre les complotismes et les haines antisémites et islamophobes en ligne
+- Imposer des règles contre les biais discriminatoires des intelligences artificielles et des technologies médicales
+- Reconnaître officiellement le traumatisme psychique lié au racisme et sa réparation
+- Renforcer la formation et les contrôles contre les discriminations à l’emploi
+- Renforcer les sanctions contre les entreprises qui discriminent, jusqu’au refus de marchés publics
+### Nationalité et citoyenneté
+* Garantir le droit du sol intégral pour tous les enfants nés en France et faciliter l’accès à la nationalité
+- Abroger les mesures de la loi « contre le séparatisme » et le contrat d’engagement républicain
+- Instituer le droit de vote des étrangers aux élections locales
+### Décoloniser les mentalités
+* Faire du 4 février un jour férié national en mémoire des victimes de l’esclavage
+- Développer la recherche et l’enseignement sur l’esclavage, la colonisation et l’immigration
+- Ouvrir les archives des guerres de décolonisation et étudier les demandes de restitution de biens culturels
+- Reconnaître le massacre du 17 octobre 1961 comme un crime d’État, avec une journée de commémoration
+- Instaurer le 2 août comme journée de commémoration du génocide des Roms, Manouches, Sinti, Gitans, Yéniches et Voyageurs
+- Créer une commission d’enquête sur le massacre de Thiaroye du 1er décembre 1944
+### Former les fonctionnaires au contact du public
+* Mettre en place un récépissé de contrôle d’identité contre le contrôle au faciès
+- Former les agents de la police, de la justice et de la santé à la lutte contre le racisme
+- Rendre obligatoire pour les policiers un brevet de lutte contre les discriminations [l]
+- Établir un plan de prévention des dérives racistes dans la police et la gendarmerie
+- Instaurer des pôles spécialisés dans les services publics et les cours d’appel
+- Abroger les amendes forfaitaires délictuelles
+- Créer un référent discriminations dans chaque hôpital et développer l’interprétariat médical
+# Savoirs, santé, futur|futur|Le goût du futur : aux nouvelles frontières de l’humanité|le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite
+## Les nouveaux droits de l’espèce : protéger les biens communs|1
+### Pollutions : désempoisonner le monde
+* Créer un fonds, alimenté par les consommations polluantes, pour aider les victimes et les lanceurs d’alerte
+- Donner à l’État et aux collectivités les moyens de surveiller, contrôler et sanctionner les pollutions
+- Revenir sur l’affaiblissement des normes environnementales et de la participation du public
+- Réduire progressivement engrais et pesticides et interdire immédiatement le glyphosate et les néonicotinoïdes
+- Dépolluer en priorité la Guadeloupe et la Martinique, touchées par le chlordécone
+- Indemniser les victimes des essais nucléaires français, notamment en Polynésie
+- Créer une autorité indépendante de sûreté des risques industriels et recruter des inspecteurs
+- Créer un centre national de régénération des charbons actifs pour détruire les PFAS présents dans l’eau
+- Lutter contre le cadmium dans les engrais et l’alimentation et suivre les personnes exposées
+- Reconnaître une crise sanitaire et écologique de l’eau potable en Guadeloupe et en Martinique
+- Instaurer une zone tampon sans pesticides autour des habitations, crèches, écoles et hôpitaux
+### L’eau, enjeu central pour l’humanité
+* Consacrer une « règle bleue » : ne pas prélever ni polluer l’eau au-delà de ce que la nature peut reconstituer
+- Inscrire dans la Constitution que l’eau est un bien commun et le droit à une eau salubre
+- Créer un haut-commissariat à l’eau doté d’une instance scientifique indépendante
+- Multiplier par au moins trois les effectifs de la police de l’eau et des inspecteurs de l’environnement
+- Organiser la gestion publique de l’eau par des régies locales ouvertes aux habitants
+- Rendre gratuits les mètres cubes d’eau vitaux et supprimer l’abonnement
+- Mettre fin aux coupures d’eau illégales et installer des fontaines, douches et sanitaires publics gratuits
+- Analyser systématiquement PFAS, pesticides, microplastiques et résidus médicamenteux, avec des seuils plus stricts
+- Instaurer un moratoire immédiat sur les méga-bassines
+- Planifier la sortie des PFAS en arrêtant leur fabrication, leur importation et leur vente
+### Défendre la forêt
+* Interdire les coupes rases, sauf impasse sanitaire avérée
+- Interdire les panneaux photovoltaïques et les éoliennes qui exigent des coupes rases
+- Intégrer les objectifs de climat et de biodiversité dans les politiques forestières
+- Augmenter les moyens de l’ONF et stopper sa privatisation
+- Renforcer les moyens de lutte contre les feux de forêt
+- Interdire le travail détaché en forêt, reconnaître la pénibilité des métiers et augmenter les salaires
+- Augmenter la part des forêts publiques par le droit de préemption
+- Conditionner les aides publiques à une gestion forestière adaptée au climat
+- Limiter la taille des engins forestiers et interdire le dessouchage
+- Privilégier la régénération naturelle et la diversité des essences
+- Rétablir un maillage de scieries et d’entreprises de transformation du bois
+- Adapter la formation professionnelle à la connaissance des écosystèmes et aux essences locales
+- Stopper les projets industriels de production d’énergie bois et privilégier le bois d’œuvre
+- Placer au moins 25 % de la surface forestière française en libre évolution
+- Rompre avec les accords qui accroissent la déforestation, comme le Mercosur, et avec les crédits carbone compensatoires
+- Relocaliser la transformation du bois en encadrant ses achats et ventes à l’étranger
+- Bannir de la commande publique et privée les produits issus de la déforestation
+- Renforcer la coopération contre le trafic de bois, l’orpaillage et les mines illégales
+### Réparer l’écosystème et la biodiversité
+* Interdire les dépôts de brevets sur des organismes vivants
+- Refuser les OGM et les nouvelles techniques génomiques
+- Soutenir un moratoire sur l’exploitation minière des fonds marins et un traité sur les plastiques
+- Lancer un plan national de restauration des écosystèmes
+## Élever le niveau d’éducation et de savoirs|2
+### Éradiquer l’illettrisme et développer l’alphabétisation
+* Éradiquer d’ici 2032 l’illettrisme chez les jeunes sortis du système scolaire et chez les adultes
+- Développer les cours de français pour les non-francophones
+- Créer un service public de lutte contre l’illettrisme et l’illectronisme
+- Proposer une formation gratuite aux personnes en situation d’illettrisme
+- Mener chaque année des campagnes de sensibilisation et former les agents publics à la détection
+- Séparer les dispositifs pour personnes illettrées et pour personnes allophones
+### Reconstruire une école de l’égalité et de l’émancipation
+* Rendre l’éducation publique réellement gratuite : cantine, transport, périscolaire, manuels et fournitures
+- Réduire les effectifs par classe en visant mieux que la moyenne européenne de 19 élèves
+- Reconstituer les viviers de remplaçants face aux 15 millions d’heures de cours non assurées par an
+- Étendre la scolarité obligatoire à 18 ans
+- Refondre la carte de l’éducation prioritaire selon les besoins réels
+- Créer un service public national du périscolaire, gratuit
+- Abroger le « choc des savoirs »
+- Mettre fin au « pacte enseignant »
+- Rétablir le baccalauréat national et abroger les réformes du lycée, de la voie professionnelle et du collège
+- Mettre fin à l’expérimentation de l’uniforme à l’école
+- Sortir du « tout numérique » et créer un droit à la déconnexion pour les élèves et les personnels
+- Instaurer une nouvelle carte scolaire contre la ségrégation sociale
+- Garantir un égal accès aux options et aux langues, de l’élémentaire au lycée
+- Construire des établissements à taille humaine, avec une école publique à moins de 15 minutes du domicile
+- Renforcer l’éducation à l’égalité dans les programmes, contre le sexisme et les discriminations
+- Intégrer l’écologie dans les programmes, de la maternelle au lycée
+- Rendre gratuite l’aide aux devoirs pour toutes les familles
+- Introduire un droit à la seconde chance en matière d’orientation
+- Renforcer le contrôle public des établissements privés sous contrat
+- Interdire certaines subventions à l’enseignement privé et abroger la loi « Carle »
+- Appliquer un malus financier aux établissements privés qui contribuent à la ségrégation scolaire
+### Disposer d’une communauté éducative complète et solide
+* Rattraper le gel du point d’indice depuis 2010 et revaloriser les grilles salariales
+- Renforcer la vie scolaire et les personnels sociaux et de santé, notamment contre le harcèlement
+- Former tous les personnels à la détection des violences et du harcèlement
+- Supprimer les stages obligatoires en troisième et en seconde
+- Assurer trois séances annuelles d’éducation à la vie affective et sexuelle au collège et au lycée
+- Interdire l’intervention des fondations d’entreprises à l’école et rompre la convention avec le Medef
+- Adopter un plan pluriannuel de recrutement pour l’ensemble des concours, avec un pré-recrutement
+- Créer des écoles universitaires des métiers de l’éducation
+- Structurer une filière complète des métiers de l’éducation, du CAP à bac + 5
+- Mettre fin au management par indicateurs et restaurer la liberté pédagogique
+- Créer un service public d’accompagnement du handicap et mettre fin à la mutualisation des AESH
+- Titulariser l’ensemble des contractuels de l’Éducation nationale
+- Rénover les bâtiments scolaires : adaptation au climat, désamiantage et végétalisation
+- Faire participer les élèves à la vie de l’établissement et étendre le droit de réunion des lycéens
+- Créer un statut de parent d’élève délégué
+### Qualifier tout le monde
+* Augmenter le nombre de classes et de lycées professionnels et agricoles publics
+- Créer des centres polytechniques professionnels pour la formation initiale et continue
+- Démarchandiser la formation continue
+- Rétablir l’encadrement public de la création des centres de formation d’apprentis
+- Interdire les diplômes privés professionnels
+- Rétablir le baccalauréat professionnel en quatre ans
+- Transformer les BTS et BUT en licences de technologie et licences professionnelles
+- Structurer les filières répondant aux besoins écologiques et agricoles
+- Redonner des moyens aux lycées agricoles publics
+- Rendre gratuites, sous condition de ressources, les places d’internat pour les mineurs éloignés
+- Réinstaurer un service public national de l’orientation
+- Réserver la taxe d’apprentissage aux établissements publics
+- Renforcer la formation continue publique des adultes, notamment par les Greta
+### Être une grande nation scientifique
+* Rehausser le niveau d’investissement public dans la recherche
+- Financer des plans de recherche sur des secteurs d’avenir
+- Recruter les chercheurs et enseignants-chercheurs sous statut à l’issue du doctorat
+- Développer des universités ouvertes, avec des services reliant chercheurs et population
+- Supprimer l’Agence nationale de la recherche et renforcer les grands organismes publics
+- Supprimer le crédit d’impôt recherche au profit de dotations récurrentes
+- Mettre fin aux partenariats universitaires avec des entreprises impliquées dans des crimes de guerre, des génocides ou des écocides
+- Créer un service public de la publication scientifique, avec accès gratuit aux articles
+- Favoriser l’accès libre aux revues scientifiques francophones
+### Refonder et ouvrir l’enseignement supérieur
+* Démanteler Parcoursup et garantir aux bacheliers un accès sans sélection à la formation de leur choix
+- Instaurer la gratuité de la licence au doctorat, quelle que soit la nationalité
+- Rétablir l’égalité d’accès aux aides au logement pour tous les étudiants, y compris étrangers
+- Supprimer la contribution de vie étudiante et de campus (CVEC) et financer les Crous selon les besoins
+- Titulariser les personnels précaires et adopter un plan pluriannuel de recrutement
+- Augmenter le budget des universités, avec des financements pérennes
+- Supprimer le Hcéres et confier le suivi de la recherche à des pairs élus
+- Abroger la loi LRU et la loi « Fioraso »
+- Rétablir le monopole de l’État sur les diplômes et contrôler les formations privées
+- Interdire le caractère lucratif des écoles privées du supérieur
+- Lancer un grand plan pour l’immobilier universitaire
+- Augmenter le nombre de psychologues dans les universités et assurer des soins gratuits aux étudiants
+### Créer une conscription écologique pour le secours collectif
+* Instaurer une conscription citoyenne écologique de neuf mois
+- Orienter ces neuf mois vers l’adaptation au changement climatique, avec une formation militaire initiale et un droit à l’objection de conscience
+- Affecter les volontaires qualifiés, par exemple en cyberdéfense, aux services de défense, sans envoi à l’étranger
+- Proposer pendant ce service un bilan de santé, une évaluation des savoirs de base et une formation gratuite au permis
+- Abroger le service militaire volontaire
+- Créer une garde nationale et régionale sous commandement civil
+## Humaniser par la culture et le sport|3
+### Pour un service public des arts et de la culture
+* Porter à 1 % du PIB par an la dépense publique pour l’art, la culture et la création
+- Adopter une loi contre les monopoles privés sur la création et la diffusion artistiques
+- Relancer de grands travaux culturels pour mieux répartir les lieux sur le territoire
+- Rétablir des financements durables pour les structures culturelles et les associations
+- Rendre gratuits les musées et les bibliothèques et encadrer les tarifs abusifs des cinémas
+- Faire de l’audiovisuel public le premier financeur du cinéma et créer une médiathèque publique en ligne gratuite
+- Soutenir la pluralité des maisons d’édition et renforcer le Centre national du livre
+- Créer un centre national du jeu vidéo et renforcer la formation publique
+- Garantir aux joueurs un accès durable aux jeux achetés
+- Supprimer les avantages fiscaux du mécénat culturel
+- Combattre les discriminations et les violences dans la culture
+- Créer un « domaine public commun » financé par une redevance sur l’usage commercial d’œuvres anciennes
+- Améliorer le régime des intermittents et l’étendre à d’autres métiers discontinus
+- Garantir aux artistes-auteurs une continuité de revenus, financée par les cotisations des diffuseurs
+- Encadrer l’IA générative et rémunérer les créateurs dont les œuvres sont utilisées
+### Le sport libéré de l’argent
+* Rendre gratuites les pratiques sportives, en priorité pour les plus pauvres
+- Augmenter la taxe sur les retransmissions sportives et taxer les transferts pour financer le sport amateur
+- Interdire la multipropriété dans le sport professionnel
+- Rendre aux licenciés la souveraineté sur leur fédération et valoriser le bénévolat
+- Développer le sport féminin et instaurer la parité dans les retransmissions des grands événements
+- Rendre les équipements sportifs accessibles et généraliser les pratiques adaptées
+- Renforcer les conseillers techniques et sportifs sur tout le territoire
+- Lancer un plan d’urgence pour construire et rénover des équipements sportifs, notamment des piscines
+- Mettre fin à la criminalisation des supporters et à la reconnaissance faciale dans les stades
+- Interdire la publicité pour les paris sportifs
+- Lancer un plan contre les violences sexistes, racistes et LGBTIphobes dans le sport et refuser les tests de féminité
+### Éduquer par le sport et la culture
+* Créer une association sportive et culturelle gratuite dans chaque école primaire
+- Lancer un plan national d’éducation artistique et populaire et réorienter le pass Culture vers des projets scolaires collectifs
+- Garantir quatre heures d’éducation physique par semaine
+- Rendre obligatoire l’apprentissage de la natation à l’école
+- Assurer un financement pérenne de la filière universitaire du sport (STAPS)
+- Donner des moyens aux écoles d’art et rétablir les établissements fermés
+- Accorder aux étudiants des écoles d’art les mêmes droits qu’aux autres étudiants
+## Faire de la santé un enjeu global|4
+### Faire face aux maladies écologiques
+* Intégrer la santé environnementale dans toutes les politiques publiques, avec une évaluation obligatoire des projets et des lois [d]
+- Adopter un plan d’éradication des maladies chroniques liées aux pollutions [d]
+- Viser le « zéro exposition » aux perturbateurs endocriniens par un plan national
+- Appliquer un principe de précaution sanitaire, avec une liste d’interdiction de substances [d]
+- Doubler le budget de la recherche sur l’environnement, la santé et le travail
+- Renforcer l’Institut national du cancer et déployer le registre national des cancers
+- Former les soignants au dépistage et à la prévention des maladies écologiques
+- Dépister les allergies lors des visites de médecine scolaire et du travail
+- Indemniser intégralement les victimes du chlordécone
+### Se préparer à l’ère des pandémies
+* Reconnaître les épidémies et pandémies au titre des catastrophes naturelles
+- Élaborer un plan d’adaptation aux pandémies et aux maladies transmises par les animaux
+- Réquisitionner en cas de pandémie les entreprises produisant masques, tests et purificateurs
+- Interdire le dépôt de brevets sur les médicaments et équipements d’urgence sanitaire
+- Éradiquer le VIH en France par un plan national et augmenter la contribution au Fonds mondial
+- Construire un pôle public du médicament
+- Relocaliser la production de médicaments et produire des vaccins de manière souveraine
+- Constituer une réserve stratégique de médicaments essentiels
+- Reconstruire les capacités de fabrication des pharmacies hospitalières publiques
+- Nationaliser certaines filiales critiques, par exemple pour produire le principe actif du Doliprane
+- Contrôler les prix des produits de santé et rendre publics leurs coûts réels
+- Produire et diffuser les vaccins et traitements placés sous licence d’office
+- Financer la recherche publique sur les antibiotiques et l’antibiorésistance
+- Développer une production publique de biomédicaments contre le cancer
+### En finir avec la malbouffe
+* Créer un ministère de la Production alimentaire
+- Interdire d’urgence les additifs dangereux et n’autoriser que ceux admis en agriculture biologique
+- Fixer des taux maximaux de sel, de sucre et d’acides gras saturés dans les aliments transformés
+- Rendre le Nutri-Score obligatoire
+- Interdire la publicité alimentaire destinée aux enfants et adolescents
+- Créer une heure hebdomadaire d’éducation à la nutrition, de la maternelle au collège
+- Garantir l’accès à cinq fruits et légumes de saison à prix bloqués
+- Porter la restauration collective à 100 % bio et locale, avec une option végétarienne quotidienne
+- Renforcer l’éducation à la nutrition dans les programmes scolaires
+### Reconstruire l’hôpital et la santé publics
+* Reconstruire le service public hospitalier et agir contre les déserts médicaux
+- Remplacer l’objectif national de dépenses d’assurance maladie (Ondam) par un objectif fondé sur les besoins
+- Sortir de la tarification à l’activité (T2A)
+- Imposer la transparence sur les décès et complications liés au manque de moyens
+- Rouvrir progressivement urgences, maternités et EHPAD publics, à moins de 30 minutes de chaque Français
+- Lancer un plan pluriannuel de recrutement de soignants
+- Revaloriser les métiers et les salaires du soin, et certains actes des infirmiers libéraux
+- Mobiliser tous les leviers contre les déserts médicaux
+- Créer des centres de santé publics et des maisons de santé sur tout le territoire
+- Recruter des médecins publics pour les territoires sous-dotés
+- Réguler l’installation des médecins et généraliser les guichets uniques pour les soignants
+- Rétablir l’obligation pour tous les médecins de participer à la permanence des soins
+- Augmenter les places en faculté de médecine et créer des écoles normales de la santé et du social
+- Généraliser les contrats d’études dans les formations médicales et paramédicales
+- Lutter contre les déserts de pharmacies par un réseau de pharmacies communautaires
+- Permettre aux médecins diplômés hors de l’Union européenne d’exercer durablement
+- Interdire la détention de structures médicales par des fonds de capital-investissement
+- Adopter une stratégie pluriannuelle contre les discriminations dans les soins
+### Santé mentale
+* Renforcer le maillage territorial et les moyens des centres médico-psychologiques
+- Rouvrir des lits de psychiatrie publique
+- Rembourser à 100 % les psychologues, au-delà de 12 séances par an
+- Augmenter les places de médecine en psychiatrie et former des infirmières spécialisées
+- Aller vers l’abolition de la contention et de l’isolement
+- Renforcer la prise en charge des psychothérapies par l’Assurance maladie
+- Lancer un plan national sur les troubles des conduites alimentaires
+### Addictions et drogues : une stratégie sanitaire
+* Légaliser le cannabis et l’encadrer par un monopole d’État
+- Affecter les taxes sur le cannabis à la prévention et à la désintoxication
+- Préférer la réduction des risques à la répression des consommateurs
+- Généraliser les salles de consommation à moindre risque
+- Confier la lutte contre les drogues au ministère de la Santé plutôt qu’à l’Intérieur
+- Accroître les moyens de la police et des douanes contre le crime organisé
+- Renforcer les coopérations judiciaires avec les pays producteurs et exportateurs de drogues
+- Viser une jeunesse « zéro tabac » par la prévention et l’accès aux substituts
+## Entrer en mer sans saccage|5
+### Protéger les mers et océans
+* Œuvrer à un droit international de la biodiversité marine, notamment dans les grands fonds
+- Proposer d’accueillir la deuxième COP « Océans » en France en 2028
+- Lancer un programme international de dépollution des mers, en commençant par la Méditerranée et les Outre-mer
+- Étendre et mieux protéger les aires marines protégées
+- Mettre fin aux accords de pêche inégaux
+- Lutter contre la pêche illégale et empêcher le retour de la pêche électrique
+- Interdire les 12 milles côtiers aux navires-usines
+- Répartir les quotas et subventions de pêche selon des critères sociaux et environnementaux
+- Instaurer un moratoire sur les fermes-usines de saumons et favoriser une aquaculture durable
+- Mettre en place un plan contre les sargasses aux Antilles
+- Défendre un moratoire sur les forages en Méditerranée et l’extraction minière en eaux profondes
+- Interdire les prélèvements massifs de sable marin pour la construction
+- Lutter contre l’acidification des océans et les zones mortes
+### Être à la hauteur de la responsabilité maritime française
+* Atteindre au moins 45 gigawatts d’éolien en mer en 2050
+- Concilier par une planification maritime la production d’énergie, les usages de la mer et la biodiversité
+- Renforcer la maîtrise publique de l’éolien maritime, par des nationalisations si nécessaire
+- Viser la neutralité carbone du transport maritime en 2050 par l’Organisation maritime internationale
+- Faire de la France le leader de la propulsion à voile pour la marine marchande
+- Défendre les emplois de marins face au dumping social
+- Réformer la taxation des armateurs, y compris la taxe au tonnage, et privilégier le pavillon français
+- Moderniser les ports en les reliant au rail et au fluvial, notamment Marseille et Le Havre
+- Refuser le canal Seine-Nord et développer le port du Havre
+- Soutenir la construction de navires publics dans les chantiers navals français
+- Poursuivre la cartographie de l’espace maritime français
+- Mettre la Marine nationale au service du droit international de la mer
+- Augmenter les moyens de surveillance et de protection du domaine maritime
+- Construire un brise-glace, reconstruire les stations en Antarctique et renforcer la recherche polaire
+### Forger une culture maritime humaniste
+* Créer en France un institut Océan de l’université des Nations unies, doté d’un navire-université
+- Faire de la France le leader mondial de la recherche et de l’éducation maritimes
+- Lancer un « Erasmus de la mer »
+- Créer un lycée de la mer dans chaque département maritime
+- Permettre à chaque enfant de participer à une « classe de mer »
+- Développer la formation aux pêches et à l’aquaculture durables
+- Proposer une première station sous-marine permanente dérivante
+## Mettre le spatial au service de l’intérêt général humain|6
+### Assurer la souveraineté spatiale française
+* Lutter contre la course à l’armement spatial tout en garantissant la souveraineté de la France
+- Doter la France d’un avion spatial souverain
+- Fermer le Centre spatial de l’OTAN à Toulouse
+- Nationaliser ArianeGroup et créer un pôle public du satellite
+- Doter la France de moyens pour neutraliser les actions hostiles dans l’espace
+- Garantir l’usage de Galileo pour le grand public et les armées
+- Concentrer les financements publics sur le lanceur MaiaSpace, en complément d’Ariane 6
+### Relancer la découverte de l’espace
+* Renforcer le CNES, maître d’œuvre de la politique spatiale
+- Intensifier la recherche sur la météorologie de l’espace, notamment les tempêtes solaires
+- Maintenir un accès libre aux données météo et d’observation de la Terre
+- Créer une université francophone des métiers de l’espace en Guyane
+- Renforcer le Centre spatial guyanais
+- Contribuer à des missions dans le système solaire et y assurer la participation française
+### Défendre l’espace comme bien commun de l’humanité
+* Proposer un traité sur la non-appropriation des ressources spatiales et la démilitarisation de l’espace
+- Se retirer des accords Artemis
+- Planifier la bifurcation écologique de l’industrie spatiale
+- Promouvoir un programme international de dépollution de l’orbite basse
+## Démocratiser la révolution numérique|7
+### Le numérique d’intérêt général
+* Garantir un accès minimal gratuit à Internet
+- Achever la couverture en fibre de tout le territoire
+- Inscrire le droit au chiffrement dans la Constitution
+- Publier en données ouvertes les informations publiques des collectivités
+- Maintenir des guichets physiques et des formulaires papier dans les services publics
+- Garantir un interlocuteur humain dans les échanges avec toute organisation
+- Créer une autorité de l’accessibilité numérique dotée d’un pouvoir de sanction
+- Faire de la lutte contre les fuites de données une priorité nationale
+- Former les personnes traitant des données sensibles et encadrer leur transmission à des tiers
+- Ne plus fonder le traitement des données sur le seul consentement
+- Réduire la sous-traitance dans la gestion des données personnelles
+- Renforcer les moyens de la CNIL
+- Faire de la France une puissance quantique
+- Augmenter le financement des bourses et des laboratoires publics de recherche quantique
+- Conditionner les aides aux start-ups quantiques à des garanties de souveraineté
+- Lancer un programme d’urgence de cryptographie post-quantique
+### Garantir la souveraineté numérique de la France
+* Garantir la neutralité du Net
+- Replacer sous contrôle public les infrastructures du numérique et des télécommunications
+- Nationaliser les entreprises numériques au savoir-faire essentiel menacées de faillite, de délocalisation ou de rachat
+- Construire un cloud public
+- Créer une agence publique des logiciels libres
+- Généraliser les logiciels libres dans les administrations et l’Éducation nationale
+- Donner à tous accès à des services en ligne hébergés en France
+- Développer une offre publique de services essentiels, comme un moteur de recherche ou le paiement en ligne
+- Créer une filière nationale de composants critiques, avec une fonderie de microprocesseurs en France
+- Refuser le contrôle privé des contenus par les géants du numérique sur les réseaux sociaux
+- Héberger en France, sur des serveurs publics, les données des services publics et des entreprises essentielles
+- Coopérer entre États pour développer des solutions indépendantes des géants du numérique
+- Réduire l’impact écologique du numérique, avec un indice carbone du Web
+- Décréter un moratoire sur les centres de données non souverains [d]
+- Améliorer l’efficacité énergétique des centres de données et soumettre leur construction à autorisation
+### L’intelligence artificielle au service de l’émancipation collective
+* Créer une mission nationale de maîtrise de l’IA
+- Développer de petits modèles spécialisés et sobres [d]
+- Concevoir avec les syndicats des IA qui assistent les travailleurs au lieu de les surveiller ou de les remplacer
+- Permettre à l’État de siéger dans les entreprises d’IA et du numérique et de bloquer la vente d’actifs [d]
+- Créer un domaine public des données [d]
+- Stocker ces données uniquement sur des solutions 100 % publiques
+- Garantir la vie privée et la protection contre les fuites de ces données
+- Réserver en priorité ces données à des solutions d’intérêt général
+- Créer une autorité nationale autorisant la mise sur le marché des IA à haut risque [d]
+- Interdire les IA visant à simuler une relation affective [l]
+- Obliger les fournisseurs d’IA à corriger les biais discriminatoires
+- Rendre obligatoire le signalement de toute intervention d’une IA sur un texte ou une image
+- Interdire l’identification biométrique, la notation des individus et la police prédictive
+# Démocratie|democratie|Fonder la 6e République|fonder-la-6e-republique
+## Le pouvoir au peuple|1
+### La souveraineté populaire permanente
+* Instaurer le référendum d’initiative citoyenne : révoquer des élus, proposer ou abroger une loi, modifier la Constitution
+- Donner le droit de vote à 16 ans
+- Reconnaître le vote blanc, rendre le vote obligatoire et fixer un seuil de votes exprimés pour valider une élection
+- Remplacer les 500 parrainages d’élus par des parrainages citoyens
+- Interdire de sous-traiter la propagande électorale à des entreprises privées
+- Présenter au bureau de l’Assemblée les propositions issues des conventions citoyennes
+- Obliger l’Assemblée à débattre des pétitions de plus de 500 000 signatures [l]
+- Rendre obligatoire le référendum pour modifier la Constitution ou adopter un traité européen
+- Organiser le pays en trois échelons : communes, départements et éco-régions
+- Organiser une conférence sur l’avenir institutionnel des territoires insulaires et éloignés
+- Donner à la Corse un statut garanti par la Constitution
+- Organiser l’accession de la Kanaky-Nouvelle-Calédonie à l’indépendance au 1er janvier 2028 [l]
+- Appliquer réellement le non-cumul des mandats et des indemnités, y compris dans le temps
+- Garantir aux élus un droit à la formation professionnelle en fin de mandat
+- Amnistier certains syndicalistes, Gilets jaunes et militants condamnés
+- Instaurer un moratoire sur les radiations des listes électorales et une inscription automatique
+### Réunir une Assemblée constituante
+* Convoquer une Constituante pour passer à la 6e République
+- Lancer le processus par un référendum fondé sur l’article 11
+- Soumettre le projet de Constitution à référendum
+### Abolir la monarchie présidentielle
+* Passer à un régime parlementaire stable, avec intervention citoyenne
+- Élire l’Assemblée nationale au scrutin proportionnel
+- Obliger le gouvernement à rendre des comptes devant le Parlement
+- Abolir les « votes forcés » du Parlement, comme l’article 49.3
+### Séparer l’argent et l’État
+* Mettre en place un plan de séparation de l’argent et de l’État
+- Interdire l’entrée du Parlement aux lobbyistes, ainsi que leurs cadeaux
+- Rendre inéligible toute personne condamnée pour corruption et lancer un plan anticorruption
+- Encadrer le pantouflage : démission et remboursement de la formation avant dix ans de service
+- Porter à dix ans l’interdiction de rejoindre une entreprise du même secteur après la fonction publique
+- Garantir des recrutements qui reflètent la diversité sociale dans la fonction publique
+- Supprimer le monopole de l’administration fiscale sur les poursuites pour fraude
+- Abaisser le plafond des dons individuels aux partis politiques
+- Interdire de confier l’évaluation des politiques publiques à des cabinets privés
+- Abolir la réforme du corps préfectoral et diplomatique menée sous Emmanuel Macron
+### Une République laïque
+* Garantir la liberté de conscience et l’application stricte de la laïcité
+- Abroger le concordat d’Alsace-Moselle et les statuts spécifiques dans les Outre-mer
+- Rétablir l’Observatoire de la laïcité
+- Interdire aux élus, ministres et préfets d’assister à des cérémonies religieuses dans leurs fonctions
+- Combattre tous les communautarismes et l’usage politique des religions
+- Refuser les financements publics pour les édifices religieux et les établissements confessionnels
+- Garantir à toutes les familles l’accès à une école publique laïque de proximité
+- Renforcer les moyens et l’autonomie de la Miviludes contre les dérives sectaires
+### La révolution citoyenne dans les médias
+* Démanteler les empires médiatiques des milliardaires
+- Adopter une loi anti-concentration et démocratiser les médias
+- Étendre les règles anti-concentration à tous les supports, plateformes comprises
+- Limiter la concentration entre presse, télévision et radio
+- Empêcher un même groupe de posséder les réseaux et de produire les contenus
+- Financer l’audiovisuel public par une contribution universelle et progressive
+- Faire du Conseil de déontologie des médias un contre-pouvoir citoyen
+- Donner aux rédactions des droits collectifs, dont un droit de préemption
+- Réguler les plateformes contre la désinformation et les ingérences étrangères
+- Donner aux abonnés et aux usagers des droits sur la gouvernance des médias
+- Refonder les aides publiques à la presse
+- Faire élire par le Parlement les présidents de France Télévisions et de Radio France
+- Revoir les missions de l’Arcom et garantir des fréquences aux médias locaux, associatifs et publics
+- Garantir aux médias locaux, notamment d’Outre-mer, les moyens d’informer
+- Protéger les journalistes contre les procédures bâillons
+- Protéger les journalistes qui couvrent les manifestations
+- Interdire les sondages politiques avant que les candidats soient connus et dans les jours précédant le vote
+## Libertés publiques et sûreté|2
+### Sortir de l’état d’urgence permanent
+* Élaborer une nouvelle stratégie antiterroriste
+- Recentrer la lutte antiterroriste sur le renseignement humain
+- Renforcer les moyens d’enquête contre le financement du terrorisme, le blanchiment et la fraude
+- Abroger les dispositions qui ont instauré un état d’urgence permanent
+- Garantir le contrôle du juge judiciaire
+- Placer la lutte antiterroriste sous l’autorité du Premier ministre
+- Étendre la prévention de l’embrigadement aux groupuscules d’extrême droite
+- Renforcer la plateforme PHAROS contre les appels en ligne à la violence et au racisme
+### Refonder une police républicaine
+* Refonder le service public de la police pour garantir le droit à la sûreté
+- Rétablir les principes du Code de déontologie de 1986
+- Remplacer l’IGPN et l’IGGN par une autorité indépendante rattachée au Défenseur des droits
+- Interdire tasers, grenades de désencerclement et LBD pour la police du quotidien et les rassemblements
+- Porter à deux ans la formation des gardiens de la paix
+- Interdire la nasse en manifestation et rendre obligatoire le port du numéro d’identification
+- Abroger la loi sur le refus d’obtempérer et refuser la présomption de légitime défense pour les policiers
+- Abroger les lois sécuritaires jugées inefficaces et développer la prévention avec des éducateurs et des médiateurs
+- Créer une commission « Vérité et Justice » sur les violences policières mortelles ou mutilantes
+- Réformer le dialogue social dans la police et la gendarmerie
+- Réintégrer au service public certaines missions de sécurité privatisées
+- Interdire le plaquage ventral, le pliage ventral et la clé d’étranglement
+### Une police de proximité
+* Rétablir la police de proximité et démanteler la BAC et la BRAV-M
+- Intégrer progressivement les polices municipales, sans armes létales
+- Mettre fin à la politique du chiffre et aux primes au résultat
+- Renforcer le recueil des plaintes et l’accompagnement des victimes
+- Donner la priorité à la criminalité organisée, aux trafics et à la délinquance financière
+- Doubler les moyens de la police scientifique et recréer une police judiciaire indépendante
+- Interdire la reconnaissance faciale dans les espaces publics
+### Une politique de justice efficace
+* Confier au Parlement l’orientation de la politique pénale, par un débat annuel suivi d’un vote
+- Renforcer l’indépendance de la justice vis-à-vis de l’exécutif
+- Mieux protéger le secret de l’instruction et de l’enquête
+- Instaurer un mécanisme contraignant contre la surpopulation carcérale et renforcer la réinsertion
+- Doubler les effectifs spécialisés contre la délinquance financière et supprimer le « verrou de Bercy »
+- Lutter contre l’impunité des agresseurs sexuels et la correctionnalisation des viols
+- Créer un service public d’accueil des victimes
+- Reconnaître le statut de victime indépendamment de la procédure pénale
+- Prendre en charge à 100 % les soins spécialisés des victimes de violences sexistes et sexuelles [d]
+- Donner des moyens à la justice environnementale et appliquer le principe pollueur-payeur
+- Rattacher la police judiciaire à l’autorité judiciaire
+- Abolir les procédures d’exception visant les étrangers
+### La justice au nom du peuple
+* Augmenter l’aide juridictionnelle et rétablir les tribunaux de proximité
+- Recruter des magistrats, des greffiers et des agents de la protection judiciaire de la jeunesse
+- Rétablir les jurés populaires et supprimer les cours criminelles sans jurés
+- Inscrire les droits de la défense dans la Constitution et limiter la visioconférence
+- Rendre gratuites les procédures courantes et supprimer la taxe de 50 € pour saisir la justice
+- Former aux enjeux locaux les magistrats affectés en Outre-mer
+## Une France sans déserts de droits|3
+### Le rôle central des communes
+* Faire des communes la cellule de base de la démocratie locale
+- Supprimer les métropoles et rendre aux communes le libre choix de s’associer
+- Rééquilibrer la dotation globale de fonctionnement et l’indexer sur l’inflation
+- Refuser les fusions forcées de communes
+- Créer un fonds de soutien pour les communes rurales
+- Fixer les indemnités des élus selon leur temps de travail et leurs responsabilités
+- Revaloriser le métier de secrétaire de mairie
+- Imposer la parité dans les exécutifs municipaux et communautaires
+- Réformer la désignation des conseils communautaires pour renforcer la parité
+- Rétablir une taxe d’habitation progressive, dont 80 % des ménages seraient exonérés
+### L’État au service de la planification écologique
+* Remplacer les régions actuelles par des éco-régions délimitées selon des critères écologiques
+- Associer pleinement les communes à la planification écologique
+- Supprimer les eurorégions
+- Réserver le statut de collectivité unique aux territoires insulaires et aux Outre-mer
+- Créer des Défenseurs de la nature au niveau communal
+- Mettre en place des assemblées citoyennes régionales
+- Stopper l’étalement urbain en rapprochant les bassins de vie et d’emploi
+- Désimperméabiliser les sols et créer des îlots de fraîcheur
+- Renforcer l’ingénierie territoriale pour restaurer les trames vertes et bleues
+### L’égalité par les services publics
+* Garantir école, gare, hôpital et bureau de poste à 15 à 30 minutes au maximum
+- Réaffirmer le département comme échelle d’organisation des services publics
+- Organiser des états généraux des quartiers populaires et des espaces ruraux
+- Rouvrir des accueils physiques dans les services publics
+- Développer des services publics itinérants pour les communes isolées
+- Renforcer les dotations de l’État aux collectivités selon leurs inégalités
+- Renforcer les moyens de sécurité civile et de secours selon les risques locaux
+- Instaurer un moratoire sur les fermetures d’écoles, de maternités, de bureaux de poste et de gares
+- Garantir une présence postale et des services bancaires dans toutes les collectivités
+### Garantir le droit au logement
+* Garantir un hébergement d’urgence inconditionnel et atteindre « zéro sans-abri » à la fin du quinquennat
+- Interdire les expulsions locatives sans relogement public et abroger la loi « Kasbarian »
+- Créer une garantie universelle des loyers contre les impayés
+- Produire 200 000 logements publics par an, et 30 000 logements jeunes pendant 5 ans
+- Geler les loyers, puis les encadrer partout, avec une baisse dans les grandes villes
+- Encadrer le prix du foncier contre la spéculation
+- Relever à 30 % le seuil de logements sociaux dans les villes et durcir les sanctions
+- Créer une Inspection du logement
+- Conditionner toute mise en location à un permis de louer
+- Rétablir les aides publiques aux HLM et garantir l’entretien du parc social
+- Réquisitionner des logements vides pour les remettre sur le marché
+- Instaurer une taxe unique et progressive sur les logements vacants
+- Limiter les locations touristiques de type Airbnb à 60 jours par an et supprimer leur niche fiscale
+- Limiter à 5 le nombre de logements transmissibles par héritage, les autres étant réquisitionnés
+- Rendre la taxe foncière progressive selon le patrimoine total
+- Lancer un plan d’urgence contre les punaises de lit
+- Réviser les plans de prévention des inondations et aider à déplacer les constructions menacées
+- Remplacer l’Agence nationale pour la rénovation urbaine par un office national du logement et du cadre de vie
+- Mettre fin aux rénovations urbaines menées contre l’avis des habitants
+- Garantir le droit de rester vivre dans son quartier
+- Privilégier la rénovation à la démolition et planifier de nouveaux quartiers écologiques
+### En finir avec l’abandon des Outre-mer
+* Lancer un plan pluriannuel d’investissement et de développement des services publics
+- Encadrer les prix et les marges des produits de première nécessité
+- Étendre la prime de vie chère aux minima sociaux et aux bas revenus
+- Engager un plan de rattrapage routier et ferroviaire, en particulier à La Réunion et en Guyane
+- Garantir l’accueil scolaire et la santé publique gratuits et reconstruire ou rénover les hôpitaux
+- Mettre en œuvre un plan de réparation face aux crises en Kanaky-Nouvelle-Calédonie
+- Soutenir l’enseignement des langues et cultures d’Outre-mer
+- Garantir 50 % de recrutements locaux dans la fonction publique ultramarine
+- Contrôler le prix des billets d’avion avec l’Hexagone
+- Aligner les prestations sociales et le droit du travail à Mayotte sur ceux de l’Hexagone
+# Monde|monde|Un monde ordonné|un-monde-ordonne
+## Se libérer du libéralisme en Europe|1
+### Le principe de non-régression écologique et sociale
+* N’appliquer une règle européenne que si elle améliore le droit existant, principe à inscrire dans la Constitution
+- Refuser les textes de dérégulation « omnibus »
+- Refuser le projet de « 28e régime », qui contournerait les lois sociales nationales
+- Refuser le pacte européen sur la migration et l’asile et le règlement « retour »
+- Refuser la directive sur les travailleurs détachés
+### Un droit d’objection sur certaines politiques européennes
+* Faire voter par le Parlement la suspension de certaines règles de l’Union, le temps de leur révision, et user si besoin du veto et de la contribution au budget européen [l]
+- Suspendre le semestre européen et sa surveillance budgétaire
+- Limiter la libre circulation des marchandises et des capitaux
+- Suspendre les règles de concurrence appliquées aux services publics
+- Refuser une Europe de la défense conçue comme « pilier européen de l’OTAN »
+- Suspendre les accords de libre-échange
+### Construire un bloc de bifurcation en Europe
+* Construire des coalitions avec d’autres États, notamment du sud de l’Europe
+- Mettre fin au resserrement monétaire de la BCE et reprendre ses rachats de dettes publiques
+- Suspendre pour tous la règle des 3 % de déficit
+- Organiser une sortie coordonnée du marché européen de l’énergie
+- Harmoniser « par le haut » la fiscalité et les droits sociaux
+- Réorienter la PAC pour cesser de favoriser l’agriculture industrielle
+- Introduire des protections douanières et un impôt sur les multinationales dans le budget européen
+- Suspendre l’accord d’association entre l’Union européenne et Israël
+### Rompre avec le traité de Lisbonne
+* Négocier de nouveaux traités, soumis à référendum
+- Garantir la souveraineté budgétaire des parlements nationaux
+- Placer la BCE sous contrôle démocratique
+- Supprimer le veto des paradis fiscaux européens en matière fiscale
+- Établir des règles d’harmonisation sociale, fiscale et écologique dans l’Union
+- Instaurer un protectionnisme écologique et solidaire, avec une taxe kilométrique aux frontières de l’Union
+- Permettre aux États d’aider des entreprises d’intérêt public ou de créer des monopoles publics
+- Créer une autorité éthique indépendante contre les conflits d’intérêts et la corruption
+- Harmoniser par le haut les droits des femmes
+- Garantir le droit à l’avortement partout dans l’Union
+- Accueillir dignement les demandeurs d’asile et sanctionner les États qui violent les droits humains
+- Préciser la clause de défense mutuelle entre États membres
+## Une France indépendante au service de la paix|2
+### Assumer l’indépendance de la France
+* Quitter immédiatement le commandement intégré de l’OTAN, puis l’organisation par étapes
+- Dialoguer avec l’ensemble du monde et rejeter la thèse du choc des civilisations
+- Devenir le premier membre permanent du Conseil de sécurité à rejoindre le « Front du refus » contre la guerre
+- Refuser l’objectif de 5 % du PIB pour la défense [l]
+- Étendre des garanties de sécurité aux territoires associés à l’Union, pour protéger le Groenland [l]
+- Refuser toute alliance militaire permanente en Asie-Pacifique
+- Former une nouvelle entente altermondialiste
+- Rétablir le réseau diplomatique français
+### Construire une défense souveraine
+* Investir en priorité dans le renseignement, la communication et la logistique militaires
+- Créer une armée fondée sur les technologies de rupture : cyber, spatial, cloud et IA
+- Offrir une alternative à Starlink pour les partenaires de la France
+- Créer un pôle public de l’armement
+- Relancer le désarmement nucléaire et participer en observateur au traité d’interdiction
+- Lancer une stratégie de maîtrise des fonds marins
+- Interdire l’usage d’infrastructures françaises et les exportations d’armes pour les guerres illégales
+- Instaurer un contrôle parlementaire effectif des exportations d’armes
+- Définir une doctrine internationale de protection des sites nucléaires, notamment en Ukraine et au Moyen-Orient
+- Porter à l’ONU la démilitarisation de l’espace et l’encadrement des armes létales autonomes
+- N’engager les forces en projection que dans le cadre d’un mandat de l’ONU
+- Lutter contre les violences sexuelles et sexistes et les discriminations dans les armées
+- Adapter les équipements militaires au changement climatique
+- Renforcer la condition militaire et le service de santé des armées
+### Renforcer l’ONU
+* Réaffirmer l’ONU comme seul organe légitime de la sécurité collective
+- Refuser toute intervention militaire sans mandat de l’ONU
+- Créer une organisation mondiale de l’environnement et défendre l’Unesco et l’OMS
+- Réformer le Conseil de sécurité et l’Assemblée générale
+- Réformer la FAO pour favoriser la souveraineté alimentaire
+- Soutenir l’UNRWA et renforcer la présence de l’ONU au Liban
+- Chercher des solutions politiques sous l’égide de l’ONU, du Sahel au Cachemire
+- Créer une force d’intervention et de sécurité écologique sous l’égide de l’ONU
+### Agir pour le droit international contre les guerres
+* Appuyer l’application des mandats d’arrêt de la CPI et des mesures conservatoires de la CIJ
+- Faire juger tous les criminels de guerre en appliquant les décisions de la CPI et de la CIJ
+- Imposer un cessez-le-feu durable en Palestine et mettre fin au blocus de Gaza et à la colonisation
+- S’opposer à la guerre d’Israël au Liban et à toute annexion de territoires libanais
+- Reconnaître la souveraineté de l’État de Palestine sur les territoires occupés depuis 1967
+- Envisager d’autres options pour les droits des Palestiniens, comme un État binational égalitaire
+- Imposer à Israël des sanctions et un embargo sur les armes et les biens à double usage
+- Soutenir l’élection d’une assemblée et la formation d’un gouvernement palestinien unique
+- Relancer le processus de paix sur la base des résolutions de l’ONU
+- Sanctionner le gouvernement Netanyahou et faire appliquer le mandat d’arrêt visant le Premier ministre
+- Refuser de participer à la guerre contre l’Iran et obtenir un cessez-le-feu dans le Golfe
+- Engager des négociations sur le nucléaire iranien dans le cadre de l’ONU
+- En Ukraine, obtenir un cessez-le-feu et le retrait des troupes russes, avec un vote des populations pour tout changement de frontières
+- Reconvoquer une conférence de Paris et rétablir l’OSCE comme cadre de sécurité européen
+- Cesser tout soutien aux paramilitaires au Soudan et apporter une aide humanitaire
+### Protéger les biens communs planétaires
+* Reconnaître le crime d’écocide
+- Faire de l’accès à l’eau pour tous une priorité de la politique internationale
+- Soutenir un tribunal international de justice climatique et environnementale
+- Créer un tribunal international de justice économique
+- Lever les brevets sur les vaccins et moyens médicaux contre les pandémies
+- Soutenir un traité contraignant pour les multinationales
+- Relancer le traité international contre la pollution plastique
+- Soutenir un traité de non-prolifération des énergies fossiles
+- Protéger l’Arctique et l’Antarctique comme biens communs
+- Négocier à l’ONU un traité encadrant l’intelligence artificielle
+## Les nouvelles coopérations de la diplomatie altermondialiste|3
+### Protectionnisme écologique et coopération économique
+* Porter au FMI, à la Banque mondiale et à l’OMC des propositions de rupture avec le néolibéralisme
+- Intégrer les règles de l’Organisation internationale du travail aux accords commerciaux
+- Obtenir à l’ONU des normes sociales et environnementales contraignantes pour les multinationales
+- Traiter collectivement les dettes publiques, hors des mécanismes de marché
+- Interdire l’exportation de pesticides interdits en Europe
+### Politique migratoire
+* Faciliter l’accès aux visas et faire de la carte de séjour de dix ans le titre de référence
+- Renforcer le Haut-Commissariat aux réfugiés et organiser une conférence annuelle sur les migrations
+- Refuser les accords commerciaux inéquitables qui poussent à l’exil
+- Créer un statut de protection temporaire pour « détresse environnementale »
+- Aider les pays touchés par le dérèglement climatique, notamment par des transferts de technologies
+- Refuser l’application en France du pacte européen sur la migration et l’asile
+- Garantir le droit d’asile
+- Ouvrir assez de structures d’accueil sur tout le territoire et créer un guichet unique
+- Garantir l’indépendance de l’Ofpra, qui examine les demandes d’asile
+- Régulariser les travailleurs, étudiants et parents d’enfants scolarisés sans papiers
+- Fermer les centres de rétention administrative
+- Supprimer la liste des pays d’origine sûrs
+- Abroger les dernières lois sur l’asile et l’immigration et la circulaire « Retailleau »
+- Garantir aux demandeurs d’asile l’accès à l’aide médicale d’État et à un soutien psychosocial
+- Garantir l’accès à la justice et aux soins des femmes victimes de violences sexuelles pendant leur migration
+### Les Outre-mer dans la diplomatie
+* Construire des politiques internationales à partir des Outre-mer, notamment pour l’Amazonie
+- Faire des Outre-mer des pôles régionaux de codéveloppement
+- Rejoindre la CELAC, l’Union africaine et la CDAA au titre des territoires concernés
+- Négocier une co-souveraineté avec Maurice (Tromelin) et Madagascar (îles Éparses)
+### Construire des coopérations altermondialistes
+* Consacrer 0,7 % du revenu national brut à l’aide publique au développement
+- Agir pour la paix dans le respect de l’indépendance des États et de la souveraineté des peuples
+- Relancer le codéveloppement, notamment contre le changement climatique
+- Soutenir un projet de monnaie commune mondiale face au dollar
+- Appuyer la restructuration des dettes souveraines
+- Réformer l’Agence française de développement
+### Unir le petit bassin méditerranéen
+* Créer un réseau méditerranéen d’universités et d’enseignement professionnel
+- Créer une force méditerranéenne de sécurité civile contre les incendies et pour le secours en mer
+- Créer une structure commune de dépollution de la Méditerranée
+- Organiser des moyens d’intervention sous-marine pour la recherche
+- Étendre à la Méditerranée les normes écologiques de la mer Baltique
+- Créer une chaîne de télévision méditerranéenne multilingue
+### Une relation avec l’Afrique fondée sur la souveraineté des peuples
+* Bâtir une politique qui reconnaît la souveraineté des peuples africains
+- Renforcer l’aide au Sahel, sous condition de respect des droits humains et écologiques
+- Réviser les accords de défense pour empêcher toute ingérence
+- Mettre fin au franc CFA au profit d’une monnaie souveraine, avec les pays concernés
+- Annuler les dettes « odieuses »
+### Passer à la francophonie des peuples
+* Défendre l’usage du français dans les institutions internationales
+- Faire vivre une francophonie des peuples, au-delà du cadre officiel
+- Créer une académie de la Francophonie
+- Créer un Erasmus francophone
+- Élaborer des diplômes communs entre pays francophones
+- Renforcer les médias audiovisuels francophones
+- Renforcer l’Assemblée parlementaire de la Francophonie
+- Participer à la création d’une grande revue scientifique francophone
+- Créer une université francophone de l’espace
+- Recréer des espaces culturels francophones, comme des scènes nationales
+</script>
+<script>{
+const $=i=>document.getElementById(i),B='https://melenchon2027.fr/programme/livre/';
+const art=[
+'<circle cx="78" cy="26" r="15" fill="#ffcf33"/><path d="M0 62Q30 34 60 56T120 48V90H0Z" fill="#3f9a63"/><path d="M0 76Q40 56 120 74V90H0Z" fill="#0f4529"/><path d="M34 76V40M34 54q-16-2-16-18 16 2 16 18M34 48q0-16 16-18 0 16-16 18" stroke="#d8f0c0" stroke-width="2.5" fill="#d8f0c0"/>',
+'<path d="M0 90V58l24-16v16l24-16v16l24-16v48Z" fill="#5c3003"/><path d="M78 90V20h14v70Z" fill="#c9771c"/><path d="M85 14q10-10 24-5" stroke="#f5d9ae" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 68h10v9H8zM32 68h10v9H32zM56 68h10v9H56z" fill="#ffcf33"/><path d="M92 58h28v32H92z" fill="#3d1f00"/>',
+'<path d="M14 50a46 40 0 0 1 92 0q-8-8-15 0-8-8-16 0-8-8-15 0-8-8-15 0-8-8-16 0-7-8-15 0" fill="#ffcf33"/><path d="M60 10a46 40 0 0 1 46 40q-8-8-15 0-8-8-16 0Q74 24 60 10" fill="#e79b1e"/><path d="M60 46v30q0 8 8 8t8-8" stroke="#fff" stroke-width="4" fill="none"/><circle cx="32" cy="70" r="7" fill="#f7c4d2"/><path d="M20 90q0-13 12-13t12 13" fill="#f7c4d2"/>',
+'<circle cx="26" cy="80" r="34" fill="#ff9d6b"/><path d="M-10 74q40 14 74-14" stroke="#ffd9b8" stroke-width="5" fill="none"/><path d="M70 58Q72 26 98 10q8 28-12 54Z" fill="#fff"/><path d="M98 10q8 28-12 54l-7-3Q96 40 98 10" fill="#c9c8ee"/><circle cx="88" cy="34" r="5" fill="#3c3a9c"/><path d="M72 60l-8 18 18-13Z" fill="#ffcf33"/><path d="M18 14h3v3h-3zM52 24h3v3h-3zM108 66h3v3h-3zM40 6h2v2h-2z" fill="#fff"/>',
+'<path d="M18 46h84v44H18z" fill="#c8d4d8"/><path d="M80 46h22v44H80z" fill="#91a3aa"/><path d="M12 38h96v10H12z" fill="#eef3f4"/><path d="M42 41h36v3H42z" fill="#17130a"/><path d="M46 8h28v35H46z" fill="#ffcf33"/><path d="M46 8h28L60 24Z" fill="#e0ab12"/><circle cx="60" cy="68" r="9" fill="#17130a"/><path d="M56 68l3 3 6-7" stroke="#fff" stroke-width="2" fill="none"/>',
+'<circle cx="60" cy="66" r="46" fill="#4fb0cc"/><path d="M28 34q18-6 24 6t-10 16-6 20-18-8-2-34M74 24q18 6 26 22-12 4-16 16t-14-4 4-34" fill="#d5e8a5"/><path d="M60 20a46 46 0 0 1 0 92 60 60 0 0 0 0-92" fill="#0b6380" opacity=".25"/><path d="M12 90q50-50 100-46" stroke="#ffcf33" stroke-width="3" fill="none" stroke-dasharray="6 5"/>'];
+const src={d:'dossier de presse',l:'LCP',s:'Public Sénat'},P=[];let p,c,s,n=0;
+for(let l of $('data').textContent.split('\n')){l=l.trim();if(!l)continue;
+ const [t]=l.split(' ',1),r=l.slice(t.length+1);
+ if(t=='#'){const [a,id,b,u]=r.split('|');P.push(p={a,id,b,u,i:P.length,c:[]})}
+ else if(t=='##'){const [a,k]=r.split('|');p.c.push(c={a,u:B+p.u+'/chapitre'+k,s:[]})}
+ else if(t=='###')c.s.push(s={a:r,m:[]});
+ else{const x=r.match(/^(.*?)(?: \[([dls])\])?$/);s.m.push({t:x[1],w:x[2],k:t=='*',id:p.id+'|'+x[1]});n++}}
+const no=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'").toLowerCase(),
+ es=x=>x.replace(/[&<>"']/g,h=>'&#'+h.charCodeAt()+';');
+const nf=x=>x.toLocaleString('fr-FR');$('nb').textContent=nf(n);
+let F=new Set;
+try{F=new Set(JSON.parse(localStorage.getItem('selection-mesures')||'[]'))}catch{}
+// Une mesure gardée avant une réécriture est rattachée au texte actuel le plus proche du même thème
+const all=P.flatMap(p=>p.c.flatMap(c=>c.s.flatMap(s=>s.m))),known=new Set(all.map(m=>m.id)),
+ mots=x=>new Set(no(x).match(/[a-z0-9]{4,}/g)||[]);
+F=new Set([...F].map(id=>{if(known.has(id))return id;const [p,t='']=String(id).split('|'),w=[...mots(t)];let best='',top=.5;
+ for(const m of all)if(m.id.startsWith(p+'|')){const v=mots(m.t),k=w.filter(x=>v.has(x)).length/(w.length||1);if(k>top){top=k;best=m.id}}return best}).filter(Boolean));
+// Couleur de chaque thème : affiche, puis accent de texte en clair et en sombre
+const col=[['#1d6b43','#1d6b43','#7fd0a0'],['#8a4b08','#8a4b08','#f0b26b'],['#a3264f','#a3264f','#ff9dbb'],['#3c3a9c','#3c3a9c','#b9b7ff'],['#17130a','#4f4733','#e6d9b4'],['#0b6380','#0b6380','#7fd0e8']],
+ tint=i=>`--c:light-dark(${col[i][1]},${col[i][2]})`;
+// Adresse stable d'une mesure, calculée sur son texte : elle change si le texte change
+const seen=new Set;
+for(const p of P)for(const [ci,c] of p.c.entries())for(const s of c.s)for(const m of s.m){let h=2166136261;for(const x of m.id)h=Math.imul(h^x.codePointAt(),16777619)>>>0;
+ let k='m-'+h.toString(36);while(seen.has(k))k+='b';seen.add(k);m.h=k;m.p=p;m.ci=ci}
+let part='',chap=0,neu=false,fav=false,fil='';
+const cnt=p=>p.c.reduce((a,c)=>a+c.s.reduce((b,s)=>b+s.m.length,0),0);
+$('panel').innerHTML=P.map((p,i)=>`<button class="af" data-p="${p.id}" style="background:${col[i][0]}"><span><b>${p.a}</b><small>${cnt(p)} mesures</small></span><svg viewBox="0 0 120 90" aria-hidden="true">${art[i]}</svg></button>`).join('');
+$('idea').innerHTML='<span>Recherches fréquentes</span>'+['Smic','Retraite','Impôt','Logement','Hôpital','École','Nucléaire','Police','Outre-mer','OTAN'].map(x=>`<button>${x}</button>`).join('');
+// Recherche par début de mot, sur le texte de la mesure et le titre de sa section
+const has=(t,w)=>w.every(x=>new RegExp('(^|[^a-z0-9])'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t));
+const hi=(t,w)=>{if(!w.length)return es(t);const a=[...t],f=a.map(x=>no(x)[0]||x).join('');const on=[];
+ if(f.length!=t.length)return es(t);
+ for(const x of w){let i=-1;while((i=f.indexOf(x,i+1))>=0)if(!i||!/[a-z0-9]/.test(f[i-1]))for(let j=0;j<x.length;j++)on[i+j]=1}
+ let o='',k=0;a.forEach((x,i)=>{if(!!on[i]!=!!k){o+=k?'</mark>':'<mark>';k=!k}o+=es(x)});return o+(k?'</mark>':'')};
+
+const li=(m,w)=>`<div class="m${m.k?' cle':''}" id="${m.h}"><p>${hi(m.t,w)}${m.w?`<span class="nv" title="Présentée comme nouvelle par : ${src[m.w]}">Nouveau</span>`:''}</p><div class="ic"><button data-l="${m.h}" title="Copier le lien" aria-label="Copier le lien : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3.500-3.500a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3.500 3.500a4 4 0 0 0 5.700 5.700L12 17"/></svg></button><button data-f="${es(m.id)}" title="Garder" aria-pressed="${F.has(m.id)}" aria-label="Garder : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5Z"/></svg></button></div></div>`;
+const words=()=>no($('q').value).split(/\s+/).filter(Boolean);
+function draw(){
+ const w=words(),res=!!(w.length||neu||fav),home=!part&&!res,pi=P.findIndex(p=>p.id==part),cur=res?fil:part;
+ $('top').classList.toggle('home',home);$('intro').hidden=!!part||res&&!!part;$('aff').hidden=$('idea').hidden=!home;$('corps').hidden=home;$('tabs').hidden=home;
+ $('tabs').innerHTML=[{id:'',a:res?'Tous les thèmes':'Accueil'},...P].map((p,i)=>`<button class="bt" data-p="${p.id}" aria-pressed="${p.id==cur}"${i?` style="${tint(i-1)}"`:''}>${p.a}</button>`).join('');
+ const on=$('tabs').querySelector('[aria-pressed=true]');if(on&&!home)$('tabs').scrollLeft=on.offsetLeft-$('tabs').offsetLeft-60;
+ $('corps').classList.toggle('th',!!part&&!res);$('toc').hidden=!part||res;$('etat').hidden=!res;$('act').hidden=!fav||!F.size;
+ $('new').setAttribute('aria-pressed',neu);$('fav').setAttribute('aria-pressed',fav);$('fav').textContent=`Ma sélection (${F.size})`;
+ $('corps').style=pi>=0&&!res?tint(pi):'';
+ if(home){$('liste').innerHTML='';return}
+ if(!res){const p=P[pi],c=p.c[chap]||p.c[chap=0];
+  $('toc').innerHTML=`<button aria-expanded="false">${c.a}</button><div><b>${p.b}</b><ol>${p.c.map((x,i)=>`<li><a href="#${p.id}-${i+1}"${i==chap?' aria-current="page"':''}>${x.a}</a>${i==chap?`<ul>${x.s.map((s,j)=>`<li><a href="#${p.id}-${i+1}" data-s="${j}">${s.a}</a></li>`).join('')}</ul>`:''}</li>`).join('')}</ol></div>`;$('toc').classList.remove('on');
+  const nb=(i,t)=>p.c[i]?`<button class="bt" data-c="${i}">${t} : ${p.c[i].a}</button>`:'<span></span>';
+  $('liste').innerHTML=`<div class="ch"><h2>${c.a}</h2><p>${c.s.reduce((a,s)=>a+s.m.length,0)} mesures. La mesure clé ouvre chaque section. <a href="${c.u}">Lire le chapitre officiel</a></p></div>`+c.s.map((s,j)=>`<section class="se"><h3 id="s${j}">${s.a}</h3>${s.m.map(m=>li(m,[])).join('')}</section>`).join('')+`<div class="pas">${nb(chap-1,'Précédent')}${nb(chap+1,'Suivant')}</div>`;return}
+ let tot=0;
+ $('liste').innerHTML=P.filter(p=>!fil||p.id==fil).map(p=>{const h=p.c.map((c,ci)=>c.s.map(s=>{
+   const ms=s.m.filter(m=>(!neu||m.w)&&(!fav||F.has(m.id))&&(!w.length||has(no(m.t+' '+s.a),w)));if(!ms.length)return'';tot+=ms.length;
+   return`<section class="se"><h3>${hi(s.a,w)}</h3><a href="#${ms[0].h}">Voir dans le chapitre « ${c.a} »</a>${ms.map(m=>li(m,w)).join('')}</section>`}).join('')).join('');
+  return h&&`<div style="${tint(p.i)}"><h2 class="grp">${p.b}</h2>${h}</div>`}).join('');
+ $('etat').textContent=tot?`${nf(tot)} mesure${tot>1?'s':''} trouvée${tot>1?'s':''}${fil?' dans ce thème':' dans tous les thèmes'}.`:fav&&!F.size?'Votre sélection est vide. Touchez le signet à côté d’une mesure pour la garder ici.':'Aucune mesure ne correspond. Essayez un mot plus court'+(fil?' ou un autre thème.':'.')}
+const V=[...document.querySelectorAll('#nav a')].map(a=>a.hash.slice(1));
+const show=v=>{document.body.dataset.v=v;for(const a of document.querySelectorAll('#nav a')){const on=a.hash=='#'+v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)$('nav').scrollLeft=a.offsetLeft-60}};
+const byH=new Map(P.flatMap(p=>p.c.flatMap(c=>c.s.flatMap(s=>s.m))).map(m=>[m.h,m]));
+const clear=()=>{$('q').value='';neu=fav=false;fil=''};
+// Une adresse mène à un onglet, un thème, un chapitre (#social-2) ou une mesure (#m-...)
+const open=h=>{const m=byH.get(h),t=h.match(/^([a-z]+)(?:-(\d))?$/),p=t&&P.find(p=>p.id==t[1]);
+ if(V.includes(h)&&h!='mesures'){show(h);scrollTo(0,0);return}
+ clear();show('mesures');part=m?m.p.id:p?p.id:'';chap=m?m.ci:p?Math.min((t[2]||1)-1,p.c.length-1):0;draw();
+ if(m){const e=$(h);e.classList.add('hit');e.scrollIntoView({block:'center'})}else scrollTo(0,0)};
+const nav=h=>{open(h);try{if(location.hash!='#'+h)history.pushState(null,'','#'+h)}catch{}};
+addEventListener('hashchange',()=>open(location.hash.slice(1)));
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+ if(a.dataset.s){$('toc').classList.remove('on');$('s'+a.dataset.s).scrollIntoView();return}nav(a.hash.slice(1))});
+$('panel').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.p)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(words().length||neu||fav){const x=$('tabs').scrollLeft;fil=b.dataset.p;draw();$('tabs').scrollLeft=x}else nav(b.dataset.p||'mesures')};
+$('idea').onclick=e=>{if(e.target.tagName=='BUTTON'){$('q').value=e.target.textContent;draw();scrollTo(0,0)}};
+$('toc').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-expanded',$('toc').classList.toggle('on'))};
+$('q').oninput=()=>{fil='';draw()};
+$('new').onclick=()=>{neu=!neu;fav=false;fil='';draw()};$('fav').onclick=()=>{fav=!fav;neu=false;fil='';if(fav)$('q').value='';draw()};
+let timer;const say=t=>{$('dit').textContent=t;$('dit').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('dit').hidden=true,3500)};
+const link=h=>location.href.split('#')[0]+'#'+h;
+const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let k=false;try{k=document.execCommand('copy')}catch{}a.remove();say(k?ok:'Copie refusée par le navigateur : '+t.slice(0,120))}};
+$('liste').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.c)return nav(part+'-'+(+b.dataset.c+1));
+ if(b.dataset.l)return copy(link(b.dataset.l),'Lien de la mesure copié');
+ const k=b.dataset.f;F.has(k)?F.delete(k):F.add(k);try{localStorage.setItem('selection-mesures',JSON.stringify([...F]))}catch{}
+ if(fav)draw();else{b.setAttribute('aria-pressed',F.has(k));$('fav').textContent=`Ma sélection (${F.size})`}};
+const sel=()=>P.map(p=>({p,m:p.c.flatMap(c=>c.s.flatMap(s=>s.m.filter(m=>F.has(m.id)).map(m=>({t:m.t,u:c.u,c:c.a}))))})).filter(x=>x.m.length);
+$('copy').onclick=()=>copy(sel().map(x=>x.p.b+'\n'+x.m.map(m=>`- ${m.t} (${m.u})`).join('\n')).join('\n\n'),'Sélection copiée');
+$('print').onclick=()=>print();
+const bars=(id,a)=>$(id).innerHTML=a.map(([l,v,x])=>`<div class="br${x?' nd':''}"><div><span>${l}</span><b>${x?'environ ':''}${String(v).replace('.',',')} Md€</b></div><i style="width:${v/56.1*100}%"></i></div>`).join('');
+bars('rec',[['Réduction de niches fiscales',22],['Droits de succession',20],['Taxe Zucman sur les patrimoines de plus de 100 M€',15],['ISF climatique',10],['Fin de la flat tax',9],['Non détaillé dans la source',30.4,1]]);
+bars('dep',[['Garantie d’autonomie pour les jeunes',9.5],['Retour de la retraite à 62 ans',9],['Cantines scolaires gratuites',3.6],['Hôpital, dont 10 000 postes de soignants',3],['10 000 postes d’enseignants',.5],['Non détaillé dans la source',56.1,1]]);
+$('cmp').innerHTML='<div class="cmp h"><span>Sujet</span><span>Édition 2022</span><span>Édition 2027</span></div>'+[
+['Nombre de mesures','694','1 069'],['Place de l’écologie','Troisième partie','Première des six parties'],['Récit de campagne','« Union populaire »','« Nouvelle France »'],['Baisse de 65 % des émissions','D’ici 2030','D’ici 2033'],['100 % d’énergies renouvelables','En 2050','En 2060 au plus tard'],['Retour à la retraite à 60 ans','Calendrier plus rapide','Passage par 62 ans, puis 60 ans'],['Taxe Zucman','Absente','Impôt minimal de 2 %, ajouté dès l’édition 2025'],['Conscription de neuf mois','Conscription citoyenne, pour les moins de 25 ans','Conscription « écologique », obligatoire et payée au Smic'],['Intelligence artificielle','Mission nationale de maîtrise de l’IA','S’y ajoute une autorité qui autorise les IA à haut risque']
+].map(r=>`<div class="cmp"><span>${r[0]}</span><div data-l="2022">${r[1]}</div><b data-l="2027">${r[2]}</b></div>`).join('');
+const L='https://melenchon2027.fr/programme/livre/',def=[
+['« Le programme n’est pas financé »','Guillaume Duval, dans la revue de Terra Nova, chiffre les dépenses à plus de 10 points de PIB par an, pour des recettes deux fois moindres. Le livre ne contient pas de chiffrage.',
+'Le budget présenté pour 2027 prévoit plus de recettes que de dépenses : 106,4 Md€ contre 81,7 Md€. La différence irait à la réduction du déficit. Le chiffrage complet est promis pour début 2027. Le programme rappelle aussi que le patrimoine de l’État dépasse sa dette, et que d’autres circuits de financement que les marchés existent.',
+[['Terra Nova','https://www.lagrandeconversation.com/politique/programme-de-jean-luc-melenchon-une-kyrielle-de-promesses-non-financees/']],[['Public Sénat','https://www.publicsenat.fr/actualites/politique/presidentielle-2027-jean-luc-melenchon-table-sur-106-milliards-de-recettes-supplementaires-et-82-milliards-de-depenses-nouvelles-pour-2027'],['Programme, partie 2','L+une-economie-au-service-des-besoins/chapitre3']]],
+['« Les Français de l’étranger seront tous taxés »','L’impôt lié à la nationalité a été compris comme une taxe sur tous les expatriés.',
+'La mesure ne vise pas les Français de l’étranger, répondent deux de leurs conseillers insoumis. L’amendement déposé en octobre 2026 cible l’exil fiscal : revenus supérieurs à 240 300 € par an, départ de moins de dix ans et pays dont la fiscalité est inférieure de plus de 40 % à celle de la France. L’impôt payé sur place serait déduit.',
+[['Qactus','https://qactus.fr/2026/11/12/expat-lfi-precise-impot-universel-vise-exil/']],[['Qactus','https://qactus.fr/2026/11/12/expat-lfi-precise-impot-universel-vise-exil/']]],
+['« C’est un Frexit déguisé »','Suspendre des règles européennes et placer le droit national au-dessus reviendrait, selon Guillaume Duval, à une sortie de fait de l’Union.',
+'Le programme écrit que la France ne quittera ni l’Union ni la zone euro. Il propose d’écarter certaines règles le temps de les réviser. Il cite des précédents : les règles budgétaires ont été suspendues pendant le Covid-19, et l’Allemagne contourne aujourd’hui celles qui la gênent pour réorienter son industrie.',
+[['Terra Nova','https://www.lagrandeconversation.com/politique/programme-de-jean-luc-melenchon-une-kyrielle-de-promesses-non-financees/']],[['Programme, partie 6','L+un-monde-ordonne/chapitre1']]],
+['« Sortir du nucléaire est irresponsable »','Le nucléaire fournit un peu moins de 70 % de l’électricité française. Une chercheuse décrit un quasi-consensus politique en sa faveur, hors LFI et écologistes.',
+'La sortie serait progressive, sans prolonger les centrales au-delà de 60 ans, avec 100 % de renouvelables en 2060 au plus tard. Le député Maxime Laisney souligne que deux des cinq scénarios de RTE qu’il cite atteignent la neutralité carbone sans nouveau réacteur. Le devis des six EPR2 atteint déjà 72,8 Md€, hors intérêts.',
+[['L’Info durable','https://www.linfodurable.fr/environnement/presidentielle-large-soutien-la-relance-du-nucleaire-mais-son-cout-interroge-59973']],[['L’Insoumission','https://linsoumission.fr/2026/12/09/nucleaire-epr2-maxime-laisney/'],['L’Info durable','https://www.linfodurable.fr/environnement/presidentielle-large-soutien-la-relance-du-nucleaire-mais-son-cout-interroge-59973']]],
+0,
+['« Mélenchon est le porte-parole du Kremlin »','Le ministre Jean-Noël Barrot l’en accuse après son discours du 7 novembre 2026 sur un vote dans le Donbass. Raphaël Glucksmann y voit la propagande de Poutine. Pour la diplomatie ukrainienne, un référendum sous occupation est un outil d’annexion.',
+'Le programme demande un cessez-le-feu, le retrait des troupes russes et des garanties de sécurité. LFI rappelle que Volodymyr Zelensky évoquait lui-même, en décembre 2025, des élections ou un référendum pour que le peuple ukrainien se prononce. Le mouvement dit avoir soutenu la défense de l’Ukraine au Parlement européen depuis 2022, sauf sur les missiles à longue portée, l’envoi de troupes et l’adhésion à l’Union.',
+[['LCP','https://lcp.fr/actualites/accuse-de-se-faire-le-porte-parole-du-kremlin-jean-luc-melenchon-replique-sur-l-ukraine']],[['Communiqué de LFI','https://linsoumission.fr/2026/11/10/ukraine-melenchon-communique/'],['Programme, partie 6','L+un-monde-ordonne/chapitre2']]],
+['« LFI est complaisante avec l’antisémitisme »','En décembre 2026, Mediapart révèle qu’au moins six publications antisémites ou complotistes ont été partagées entre juin et septembre sur les comptes Facebook de Jean-Luc Mélenchon.',
+'LFI reconnaît des erreurs de partage d’un modérateur, assure qu’elles n’étaient pas malveillantes et dit avoir pris des mesures internes. Jean-Luc Mélenchon dénonce une « campagne d’accusation ». Le programme prévoit un milliard d’euros contre toutes les formes de racisme, antisémitisme compris, et la protection des synagogues et des mosquées.',
+[['Euronews','https://fr.euronews.com/2026/12/10/des-posts-antisemites-relayes-sur-les-comptes-de-jean-luc-melechon-lfi-plaide-des-erreurs-']],[['Euronews','https://fr.euronews.com/2026/12/10/des-posts-antisemites-relayes-sur-les-comptes-de-jean-luc-melechon-lfi-plaide-des-erreurs-'],['Programme, partie 3','L+mettre-en-securite-sociale/chapitre4']]],
+['« La Nouvelle France est un projet communautariste »','Édouard Philippe dénonce une « vision communautariste », Marine Le Pen un « projet de démantèlement de la France ».',
+'Jean-Luc Mélenchon parle d’une France « constituée de tous ceux qui veulent vivre ensemble ». Il écrit qu’elle « n’est pas un “grand remplacement” mais une série de conditions nouvelles ». Le programme invoque l’unité du peuple et affirme que l’universalité des droits n’est pas négociable. Il demande une application stricte de la laïcité.',
+[['Yahoo Actualités','https://fr.news.yahoo.com/edouard-philippe-critique-vision-communautariste-144626245.html'],['L’Essentiel de l’Éco','https://lessentieldeleco.fr/9345-ce-que-contient-vraiment-le-programme-de-melenchon-pour-2027/']],[['Regards','https://regards.fr/de-la-creolisation-et-de-la-nouvelle-france/'],['Histoires crépues','https://histoirescrepues.fr/une-nouvelle-france/'],['Programme, partie 3','L+mettre-en-securite-sociale/chapitre4']]],
+['« LFI encourage la violence politique »','Après la mort du militant Quentin Deranque à Lyon, en février 2026, Gérald Darmanin et Sébastien Lecornu mettent en cause les liens de LFI avec la Jeune Garde. L’assistant d’un député insoumis fait partie des suspects interpellés.',
+'Jean-Luc Mélenchon répond que LFI « n’approuve pas la violence » et que « tous les coups ne sont pas permis », même pour se défendre. Il assume un rapprochement passé avec la Jeune Garde, tout en évoquant des divergences.',
+[['Ouest-France','https://www.ouest-france.fr/politique/jean-luc-melenchon/mort-de-quentin-deranque-nous-napprouvons-pas-la-violence-affirme-jean-luc-melenchon-0579ee9c-0c47-11f1-a992-d10c268d755d']],[['Ouest-France','https://www.ouest-france.fr/politique/jean-luc-melenchon/mort-de-quentin-deranque-nous-napprouvons-pas-la-violence-affirme-jean-luc-melenchon-0579ee9c-0c47-11f1-a992-d10c268d755d']]],
+['« LFI est contre la police »','Jean-Luc Mélenchon a écrit « la police tue » en 2022. En décembre 2026, il juge qu’elle doit être « profondément rééduquée ».',
+'Il refuse l’étiquette « antiflic » et dit viser l’usage disproportionné de la force. Le programme veut une police de proximité, deux ans de formation, le double de moyens pour la police scientifique et la fin de la politique du chiffre. Il présente la sûreté comme un droit fondamental.',
+[['LCP','https://lcp.fr/actualites/etat-de-droit-jean-luc-melenchon-estime-que-la-police-doit-etre-profondement-reeduquee']],[['Konbini','https://www.konbini.com/societe/la-police-tue-jean-luc-melenchon-se-defend-suite-a-ses-tweets/'],['Programme, partie 5','L+fonder-la-6e-republique/chapitre2']]],
+['« C’est un parti d’extrême gauche »','Le ministère de l’Intérieur a classé ainsi ses listes aux municipales de 2026. Le Conseil d’État n’y a pas vu d’erreur manifeste d’appréciation.',
+'Manuel Bompard juge ce classement « juste faux » et y voit une étiquette destinée à stigmatiser. LFI était rangée dans le bloc de gauche en 2020.',
+[['CNews','https://www.cnews.fr/france/2026-02-27/municipales-2026-le-conseil-detat-confirme-la-classification-de-lfi-lextreme']],[['CNews','https://www.cnews.fr/france/2026-02-27/municipales-2026-le-conseil-detat-confirme-la-classification-de-lfi-lextreme'],['Club des juristes','https://www.leclubdesjuristes.com/politique/lfi-classee-a-l-extreme-gauche-quel-controle-du-conseil-detat-14193/']]],
+['« Tout est décidé par un seul homme »','Le livre-enquête « La Meute » (2025) décrit un fonctionnement clanique, vertical, et des militants écartés.',
+'Manuel Bompard parle d’une « fiction ». Selon lui, les militants s’engagent pour des convictions et un programme, pas pour un chef, et l’institut La Boétie les forme à penser par eux-mêmes. La campagne met aussi en avant les 24 000 contributions citoyennes au programme.',
+[['Politis','https://www.politis.fr/articles/2025/05/politique-enquete-la-meute-les-militants-lfi-font-bloc/']],[['Yahoo Actualités','https://fr.news.yahoo.com/fiction-manuel-bompard-r%C3%A9agit-%C3%A0-211817693.html'],['Dossier de presse','https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE_0611_PROGRAMME_ST.pdf']]]];
+const so=a=>'<small>'+(a.length>1?'Sources : ':'Source : ')+a.map(([n,u])=>`<a href="${u.replace('L+',L)}">${n}</a>`).join(', ')+'</small>';
+const at=a=>a.map(([t,x,y,p,q])=>`<details class="at" name="attaque"><summary>${t.replace(/« /g,'«\u00a0').replace(/ ([»?!:])/g,'\u00a0$1')}</summary><div><div><strong>L’attaque</strong><p>${x}</p>${so(p)}</div><div><strong>La réponse des insoumis</strong><p>${y}</p>${so(q)}</div></div></details>`).join(''),k=def.indexOf(0);
+$('d1').innerHTML=at(def.slice(0,k));$('d2').innerHTML=at(def.slice(k+1));
+// Assistant sans IA : recherche des mesures et rubriques proches des mots de la question
+const TABS={budget:'Budget 2027',debat:'Ce qui fait débat',defense:'Plaidoyer'};
+let log=[];
+const cites=c=>c.length?'<div class="cit">'+c.map((k,i)=>{const m=all[k-1];return`<a href="#${m?m.h:k}"${m?` style="${tint(m.p.i)}"`:''}><b>${i+1}</b><span>${m?es(m.t)+`<small>${m.p.a}</small>`:'Onglet « '+TABS[k]+' »'}</span></a>`}).join('')+'</div>':'';
+// Recherche par mots : mots rares d'abord, avec quelques équivalents
+const VIDE=new Set("a ai au aux avec ce ces cet cette comment contre dans de des dit du elle elles en est et etre fait faire faut il ils je la le les leur lui ma mais mes moi mon ne ni nous on ou par parle pas plus pour pourquoi prevoit prevu prevue programme propose proposent proposition propositions mesure mesures melenchon lfi insoumis insoumise jean luc qu quand que quel quelle quelles quels quelqu qui quoi sa sans se ses si son sont sur ta te tes ton tu un une va veut veulent vont vos votre vous y sera seront peut concernant propos sujet question savoir dire donne cela ca chose choses combien avoir etes est-ce d l s n c j m t".split(' ')),
+ EQ=[['retraite','pension'],['salaire','smic','paie'],['loyer','logement','locataire','hlm'],['impot','fiscal','taxe','isf'],['sante','hopita','soin','medecin'],['ecole','educat','eleve','enseignant','professeur'],['etudiant','universit'],['ia','intelligence artificielle','algorithm'],['climat','ecolog','emission','carbone'],['immigr','migr','asile','exil','titre de sejour','sans-papiers'],['voiture','automobile','vehicule'],['train','ferroviaire','sncf'],['police','policier','securite'],['chomage','chomeur','emploi'],['agricult','paysan','agricole'],['femme','feminis','sexiste'],['ue','europe','europeen'],['armee','militaire','defense nationale'],['prison','carceral','detenu'],['energie','electricite','nucleaire','renouvelable'],['handicap','validis'],['animaux','animal'],['constitution','constituante','republique'],['dette','bce'],['jeune','jeunesse'],['financ','budget','recette']];
+const find=q=>{const w=[...new Set((no(q).match(/[a-z0-9]+(?:-[a-z0-9]+)*/g)||[]).filter(x=>x.length>1&&!VIDE.has(x)))];
+ const re=x=>new RegExp('(^|[^a-z0-9])'+x+(x.length<4?'(?![a-z0-9])':''));
+ const g=w.map(x=>{const b=x.length>4?x.replace(/[sx]$/,''):x,e=EQ.find(e=>e.some(y=>b.startsWith(y)||y.length>4&&y.startsWith(b)&&b.length>3));return Object.assign([[re(b),1],...(e||[]).filter(y=>!b.startsWith(y)).map(y=>[re(y),.5])],{th:!!e})}),th=g.some(f=>f.th);
+ const D=P.flatMap(p=>p.c.flatMap(c=>c.s.flatMap(x=>x.m.map(m=>({m,t:no(m.t),s:no(x.a),k:m.k}))))),A=D.map(d=>g.map(f=>Math.max(0,...f.map(([r,v])=>r.test(d.t)?v:r.test(d.s)?v*.4:0)))),
+  idf=g.map((f,i)=>Math.log(1+D.length/(1+A.filter(a=>a[i]).length))*(f.th?3:1)); // un mot de thème compte plus qu'un mot courant
+ const m=D.map((d,j)=>({m:d.m,v:A[j].reduce((a,x,i)=>a+x*idf[i],0)*(d.k?1.1:1)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),top=m[0]?.v||0;
+ const x=[...document.querySelectorAll('.cr,.at')].filter(e=>g.some(f=>f.th==th&&f[0][0].test(no(e.textContent)))).slice(0,4).map(e=>({k:e.className=='at'?'defense':'debat',t:e.querySelector('h3,summary').textContent}));
+ if(/financ|budget|recette|cout/.test(no(q)))x.unshift({k:'budget',t:'Le budget annoncé pour 2027'});
+ return{m:m.filter(x=>x.v>=top*.45).slice(0,8).map(x=>String(all.indexOf(x.m)+1)),x}};
+const near=q=>{const f=find(q);return(f.x.length?'<p>Rubriques à lire :</p><div class="cit" style="margin:8px 0 18px">'+f.x.map(x=>`<a href="#${x.k}" style="display:block"><span>${es(x.t)}<small>Onglet « ${TABS[x.k]} »${x.k=='defense'?', qui prend parti':''}</small></span></a>`).join('')+'</div>':'')
+ +(f.m.length?`<p>${f.m.length>1?'Mesures les plus proches':'Mesure la plus proche'} des mots de votre question :</p>${cites(f.m)}`:'<p>Aucune mesure ne contient ces mots. Cela ne veut pas dire que le programme n’en parle pas : essayez un autre mot.</p>')};
+const intro='<p>Posez une question avec vos mots. L’assistant fonctionne sans IA : il ne rédige pas de réponse, il retrouve les mesures les plus proches.</p>';
+const paint=()=>{$('raz').hidden=!log.length;
+ $('fil').innerHTML=intro+(log.length?'':['Que prévoit le programme pour les retraites ?','Comment le programme est-il financé ?','Que propose-t-il sur le logement ?'].map(x=>`<button class="ex">${x}</button>`).join(''))+log.map(q=>`<div class="qu">${es(q.replace(/ ([?!:;»])/g,'\u00a0$1'))}</div><div class="rep">${near(q)}</div>`).join('')};
+const bas=()=>{const q=[...$('fil').querySelectorAll('.qu')].pop();if(q)$('fil').scrollTop=q.offsetTop-$('fil').offsetTop-8};
+const send=q=>{q=q.trim();if(!q)return;log.push(q);$('mot').value='';paint();bas()};
+const bot=on=>{$('bot').hidden=!on;$('ask').hidden=on;$('ask').setAttribute('aria-expanded',on);if(on){paint();bas();$('mot').focus()}else $('ask').focus()};
+$('ask').onclick=()=>bot(true);$('ferme').onclick=()=>bot(false);$('bot').onkeydown=e=>{if(e.key=='Escape')bot(false)};
+$('raz').onclick=()=>{log=[];paint();$('mot').focus()};
+$('envoi').onsubmit=e=>{e.preventDefault();send($('mot').value)};
+$('mot').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(e.target.value)}};
+$('fil').onclick=e=>{const b=e.target.closest('.ex');if(b)send(b.textContent);else if(e.target.closest('a[href^="#"]')&&matchMedia('(max-width:820px)').matches)bot(false)};
+open(location.hash.slice(1));
+}</script></body></html>
