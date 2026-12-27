@@ -1,6 +1,6 @@
 # Le programme en clair
 
-Site indépendant pour explorer et comparer les programmes de sept candidats à l'élection présidentielle de 2027 : https://julienrude-glitch.github.io/le-programme-en-clair/
+Site indépendant pour explorer et comparer les programmes de sept candidats à l'élection présidentielle de 2027 : https://leprogrammeenclair.fr/
 
 Site édité par Julien Rude. Il n'est ni produit ni validé par les candidats, leurs partis ou leurs campagnes. Les mesures sont résumées à partir des textes officiels, qui seuls font foi (état au 26 décembre 2026) :
 
