@@ -151,6 +151,9 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 @media(max-width:600px){#top.ac #tq{margin-top:23px}.ac #lp{margin-right:-50px}#top.ac #q{height:56px!important;font-size:17px}#top.ac .row .bt{height:46px!important}#ex button{padding:0 13px}#ex span{flex-basis:100%}}
 #remonter{position:fixed;z-index:3;right:16px;bottom:82px;width:54px;height:54px;padding:0;border:1px solid var(--soft);border-radius:27px;background:var(--bg);color:var(--ink);display:grid;place-items:center}#remonter svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4}#remonter:hover{background:var(--ink);color:var(--bg)}
 @media(max-width:1359px){#remonter{right:246px;bottom:16px}}@media(max-width:600px){#remonter{right:auto;left:16px}}
+/* Accueil : frise décorative des six illustrations */
+#frise{flex:1 0 100%;display:grid;grid-template-columns:repeat(6,1fr);height:170px;margin-top:17px;border-radius:18px;overflow:hidden}#frise span{position:relative;overflow:hidden}#frise img{position:absolute;left:0;bottom:-14px;width:100%;height:auto}
+@media(max-width:1119px){#frise{height:auto;aspect-ratio:5.6}#frise img{bottom:-3%}}@media(max-width:600px){#frise{margin-top:12px;border-radius:12px}}
 @media print{#remonter,#ask,#bot{display:none!important}body{padding:0}#intro{display:block!important}:root{color-scheme:light}#nav,#sub,#choix,#sujets,#tq,#hc,#ex,.row,#tabs,#act,.ic,#toc,.pas,#dit,.panel,#idea{display:none!important}#top.home{background:none}#corps.th{display:block}.m,.se>h3{break-inside:avoid}.band{padding:0 0 12px}}
 </style></head><body data-v="mesures">
 <nav id="nav" aria-label="Candidats et pages communes"></nav>
@@ -168,7 +171,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <div id="aff"><div class="panel" id="panel"></div></div>
 </header>
 <div class="band" id="idea" role="group" aria-label="Recherches fréquentes"></div>
-<section class="band" id="sujets" hidden><h2>Ou comparez les candidats sur un sujet</h2><a class="co" href="#comparer">Comparer</a></section>
+<section class="band" id="sujets" hidden><h2>Ou comparez les candidats sur un sujet</h2><a class="co" href="#comparer">Comparer</a><div id="frise" aria-hidden="true"></div></section>
 <main class="band" id="corps" hidden><nav id="toc" aria-label="Sommaire du thème"></nav><div><p id="etat" aria-live="polite"></p>
 <div id="act" hidden><button class="bt" id="copy">Copier la sélection</button><button class="bt" id="print">Version imprimable</button></div><div id="liste"></div></div></main>
 </div>
@@ -4037,6 +4040,8 @@ $('panel').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.p)}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(words().length||neu||fav){const x=$('tabs').scrollLeft;fil=b.dataset.p;draw();$('tabs').scrollLeft=x}else nav(b.dataset.p||who)};
 // Exemples de l’accueil : tous donnent des résultats chez les sept candidats, sauf « Environnement » (rien chez Attal ni Le Pen au 27/12/2026)
 $('ex').innerHTML='<span>Par exemple :</span>'+['Environnement','Agriculture','École','Europe','Immigration','Impôt','Logement','Retraite','Salaire'].map(x=>`<button>${x}</button>`).join('');
+// Frise décorative en bas de l’accueil : les six illustrations, sans texte ni lien
+$('frise').innerHTML=art.map(([c,d])=>`<span style="background:${c}"><img src="data:image/webp;base64,${d}" width="400" height="460" alt=""></span>`).join('');
 $('ex').onclick=$('idea').onclick=e=>{if(e.target.tagName=='BUTTON'){$('q').value=e.target.textContent;draw();scrollTo(0,0)}};
 $('toc').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-expanded',$('toc').classList.toggle('on'))};
 $('q').oninput=()=>{fil='';draw()};
