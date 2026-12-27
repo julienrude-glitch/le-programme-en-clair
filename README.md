@@ -12,6 +12,6 @@ Site édité par Julien Rude. Il n'est ni produit ni validé par les candidats, 
 - [Bruno Retailleau](https://www.avecretailleau.fr/projet), en cours de publication ;
 - [Dominique de Villepin](https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html), complet.
 
-Les candidats sont présentés par ordre alphabétique, avec les mêmes thèmes. Les onglets « Plaidoyer », un par candidat, sont les seuls à défendre un point de vue.
+Les candidats sont présentés par ordre alphabétique, avec les mêmes thèmes.
 
 Tout le site tient dans `index.html`, sans installation ni étape de construction. La police Archivo est distribuée sous licence SIL Open Font License (`OFL.txt`).
