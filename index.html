@@ -101,8 +101,8 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 /* Pourquoi voter sur ordinateur : la page tient à l’écran, la source suit le texte */
 @media(min-width:1000px){#pourquoi-voter.band{padding-block:26px 16px}#pourquoi-voter h2{margin-bottom:6px}.pv{margin-top:12px;gap:0 36px}.pv li{display:block;position:relative;padding:9px 0 11px 46px;line-height:1.4;text-align:justify}.pv li::before{position:absolute;left:0;top:12px;font-size:36px}.pv h3{font-size:20px;line-height:1.15;margin-bottom:3px;text-align:left}.pv li p{display:inline}.pv small{display:inline;margin:0 0 0 4px}#pourquoi-voter>h3{font-size:20px;margin:6px 0 2px}#pourquoi-voter>h3+p{line-height:1.4}}
 /* Accueil sur ordinateur : deux lignes de sujets par thème, la page tient à l’écran */
-@media(min-width:1000px){#sujets.band{padding-bottom:18px}}
-@media(min-width:1290px){#sujets .suj{grid-template-columns:346px 420px minmax(0,1fr);column-gap:20px}#sujets .suj a{padding-inline:12px}}
+@media(min-width:1000px){#sujets.band{padding-bottom:18px}#sujets .suj a{flex:1 0 auto;text-align:center}}
+@media(min-width:1290px){#sujets .suj{grid-template-columns:346px 420px minmax(0,1fr);column-gap:20px}#sujets .suj a{padding-inline:12px}#sujets .suj section:nth-child(5) a{flex-basis:30%}#sujets .suj section:nth-child(6) a{flex-basis:40%}}
 /* Le bouton de l’assistant est à côté du texte : pas de réserve en bas */
 @media(min-width:1700px){body:has(#comparer.on,#pourquoi-voter.on,#sujets:not([hidden])){padding-bottom:0}}
 /* Avatar de l’assistant : le phare */
