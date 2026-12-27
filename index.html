@@ -20,8 +20,19 @@ h1,h2,h3,h4{line-height:1.12;margin:0;text-wrap:balance;font-weight:750}
 h1{font-size:clamp(28px,4.2vw,48px);font-stretch:88%}h2{font-size:clamp(26px,3.2vw,38px);font-stretch:88%}
 p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}[hidden]{display:none!important}
-#nav{position:sticky;top:0;z-index:3;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:max(6px,calc((100vw - 1200px)/2 - 14px),calc(4vw - 14px))}
+#nav{position:sticky;top:0;z-index:3;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);display:flex;padding-inline:max(6px,calc((100vw - 1200px)/2 - 14px),calc(4vw - 14px))}
 #nav a{flex:none;padding:13px 14px 10px;text-decoration:none;border-bottom:3px solid transparent}#nav a:hover{text-decoration:underline}#nav a[aria-current]{border-color:var(--ink);font-weight:650}#nav a:focus-visible{outline-offset:-4px}#nav a[href="#comparer"],#nav a[href="#methode"],#nav a[href="#pourquoi-voter"]{font-weight:700}
+/* Menu en trois groupes */
+#nav{overflow:visible}#nav.ouvert{z-index:5}#nav .gr a small{display:none}.mb{display:none}.gt{flex:none;padding:14px 4px 10px 0;color:var(--soft);font-size:15px}
+@media(min-width:1000px){#nav .gr{display:flex}.gt,#g-plus{position:relative;margin-left:10px;padding-left:16px}#g-plus{padding-left:6px}.gt::before,#g-plus::before{content:"";position:absolute;left:0;top:13px;height:24px;border-left:1px solid var(--line)}}
+@media(min-width:1000px) and (max-width:1199px){.gt{padding-inline:0;font-size:0}#nav a{padding-inline:11px}#nav .gt{margin-left:6px}#g-plus{margin-left:6px}}
+@media(max-width:999px){.gt{display:none}#nav .mb{display:flex;align-items:center;gap:6px;flex:none;border:0;border-bottom:3px solid transparent;background:none;padding:13px 14px 10px;font-weight:700}.mb svg{width:10px;height:6px;fill:none;stroke:currentColor;stroke-width:2}.mb[aria-expanded=true] svg{transform:rotate(180deg)}#nav .mb.ici{border-color:var(--ink)}#nav .mb[aria-expanded=true]{background:var(--sun)}#nav .mb:focus-visible{outline-offset:-4px}
+#nav>a:first-child{order:-2}#nav .mb[data-g=noms]{order:-1}
+#nav .gr{display:none}#nav .gr.on{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 52px);overflow:auto;padding:12px max(12px,4vw) 16px;background:var(--bg);border-bottom:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:0 14px 28px #0003}
+#nav .gr a{box-sizing:border-box;width:calc(25% - 6px);min-height:44px;border:1px solid var(--soft);border-radius:12px;padding:8px 14px;font-weight:700;font-size:18px;line-height:1.2}#nav .gr a small{display:block;font-weight:400;font-size:14px}#nav .gr a[aria-current]{background:var(--ink);color:var(--bg)}#g-plus a{padding-block:11px!important}}
+@media(max-width:600px){#nav{justify-content:space-between;padding-inline:2px}#nav>a,#nav .mb{padding-inline:12px}#nav .gr a{width:calc(50% - 4px)}#g-plus a{font-size:16px!important}}
+@media(max-width:374px){#nav>a,#nav .mb{padding-inline:8px;font-size:15px}}
+@media(max-width:340px){#nav>a,#nav .mb{padding-inline:5px;gap:4px}}
 .v,#mes{display:none}[data-v=mesures] #mes,.v.on{display:block}.v{scroll-margin-top:400px}
 #sub{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding:12px max(12px,calc((100vw - 1200px)/2 - 4px),calc(4vw - 4px)) 0}#sub a{flex:none;min-height:44px;padding:10px 12px;text-decoration:none;border-radius:12px;line-height:24px}#sub a:hover{text-decoration:underline}#sub a[aria-current]{background:var(--sun);font-weight:650}#sub b{flex:none;padding:10px 12px 10px 4px;line-height:24px}
 #sub:not([hidden])~* #top.home{padding-top:20px}
@@ -3905,7 +3916,13 @@ const cnt=p=>p.c.reduce((a,c)=>a+c.s.reduce((b,s)=>b+s.m.length,0),0);
 for(const c of cand)c.nb=T.filter(p=>p.k==c.id).reduce((a,p)=>a+cnt(p),0);for(const c of cand){const e=$('nb-'+c.id);if(e)e.textContent=nf(c.nb)}
 // Espaces insécables : ponctuation, milliers, dates
 const nb=t=>t.replace(/« /g,'«\u00a0').replace(/ ([»?!:;%€])/g,'\u00a0$1').replace(/(\d) (?=\d{3}(?!\d)|M[d€])/g,'$1\u00a0').replace(/(\d(?:er)?) (?=(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|janv\.|févr\.|déc\.)(?![a-zé]))/g,'$1\u00a0');
-$('nav').innerHTML=[['accueil','Accueil'],['comparer','Comparer'],...cand.map(c=>[c.id,c.c]),['methode','Méthode'],['pourquoi-voter','Pourquoi voter']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('');
+// Menu : trois groupes sur grand écran ; en dessous de 1000 px, « Candidats » et « Plus » ouvrent chacun leur liste
+{const l=(h,t)=>`<a href="#${h}">${t}</a>`,b=(k,t)=>`<button class="mb" data-g="${k}" aria-expanded="false" aria-controls="g-${k}">${t}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>`;
+$('nav').innerHTML=l('accueil','Accueil')+l('comparer','Comparer')+b('noms','Candidats')+'<span class="gt" aria-hidden="true">Candidats</span><div class="gr" id="g-noms">'+cand.map(c=>l(c.id,`<small>${c.pre} </small>${c.c}`)).join('')+'</div>'+b('plus','Plus')+'<div class="gr" id="g-plus">'+l('methode','Méthode')+l('pourquoi-voter','Pourquoi voter')+'</div>'}
+const menu=k=>{for(const b of $('nav').querySelectorAll('.mb')){const on=b.dataset.g==k;b.setAttribute('aria-expanded',on);$('g-'+b.dataset.g).classList.toggle('on',on)}$('nav').classList.toggle('ouvert',!!k)};
+addEventListener('click',e=>{const b=e.target.closest('#nav .mb');if(b)menu(b.getAttribute('aria-expanded')=='true'?'':b.dataset.g);else if(!e.target.closest('#nav .gr')||e.target.closest('a'))menu('')});
+$('nav').onkeydown=e=>{if(e.key=='Escape'){const b=$('nav').querySelector('[aria-expanded=true]');menu('');b?.focus()}};
+$('nav').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('nav').contains(e.relatedTarget))menu('')});
 $('choix').innerHTML=cand.map(c=>`<a class="ca" href="#${c.id}"><b><small>${c.pre} </small>${c.c}</b><span>${nf(c.nb)} mesures<i> résumées</i></span><small>${nb(c.e).replace(/(\sau\s.*)/,'<i>$1</i>')}</small></a>`).join('');
 // Le candidat ouvert change le titre, les affiches et les onglets
 const setWho=k=>{who=k;P=T.filter(p=>p.k==k);const c=cand.find(c=>c.id==k);
@@ -3979,7 +3996,8 @@ function draw(){
  $('liste').innerHTML=vus.map(r=>r.tot?`<div${r.p?` style="${tint(r.p.i)}"`:''}><h2 class="grp">${r.c?r.c.n:r.p.b}</h2>${r.h}${r.c&&!fil&&!fav&&r.tot>3?`<button class="bt" data-k="${r.c.id}" style="margin-top:14px">Voir les ${nf(r.tot)} mesures : ${r.c.c}</button>`:''}</div>`:r.c&&!fil&&w.length&&tot?`<div><h2 class="grp">${r.c.n}</h2><p>Aucune mesure ne contient ces mots.</p></div>`:'').join('');
  $('etat').textContent=tot?`${nf(tot)} mesure${tot>1?'s':''} trouvée${tot>1?'s':''}${fil?(tous?' chez ce candidat':' dans ce thème'):tous?' dans les sept programmes':' dans ce programme'}.`:fav&&!F.size?'Votre sélection est vide. Touchez le signet à côté d’une mesure pour la garder ici.':'Aucune mesure ne correspond. Essayez un mot plus court'+(fil?(tous?' ou un autre candidat.':' ou un autre thème.'):'.')}
 const show=v=>{document.body.dataset.v=v;for(const e of document.querySelectorAll('.v'))e.classList.toggle('on',e.id==v);
- for(const [n,h] of [['nav',who||(v=='mesures'?'accueil':v)],['sub',v=='mesures'?who:v]])for(const a of $(n).querySelectorAll('a')){const on=a.hash=='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)$(n).scrollLeft=a.offsetLeft-60}};
+ for(const [n,h] of [['nav',who||(v=='mesures'?'accueil':v)],['sub',v=='mesures'?who:v]])for(const a of $(n).querySelectorAll('a')){const on=a.hash=='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&n=='sub')$(n).scrollLeft=a.offsetLeft-60}
+ for(const b of $('nav').querySelectorAll('.mb'))b.classList.toggle('ici',!!$('g-'+b.dataset.g).querySelector('[aria-current]'))};
 const byH=new Map(all.map(m=>[m.h,m]));
 const clear=()=>{$('q').value='';neu=fav=false;fil=''};
 // Une adresse mène à un candidat (#villepin), un thème (#villepin-social), un chapitre (#social-2), une rubrique, un sujet comparé (#comparer-sante) ou une mesure (#m-...)
