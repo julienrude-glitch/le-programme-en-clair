@@ -88,10 +88,10 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 /* Colonnes étroites : coupures plus fréquentes pour limiter les blancs entre les mots */
 .uq li>div,.et small,.cmp>*{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:5 2 3}
 #etat,#qui p,.tq thead small,.au{text-align:left;hyphens:manual;-webkit-hyphens:manual}
-/* Bouton « Soutenir le site » : inactif tant que DON est vide dans construire.py, jamais sur la page d’un candidat ; il suit la fin de page sur petit écran */
-#don{display:flex;align-items:center;gap:10px;width:fit-content;height:54px;margin:8px auto 28px;padding:0 20px 0 7px;border:2px solid var(--bg);border-radius:27px;background:var(--ink);color:var(--bg);font-weight:650;text-decoration:none}#don::before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:var(--av) center/cover}a#don:hover{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:999px){#don{position:relative}}span#don{background:var(--line);color:var(--soft);cursor:not-allowed}span#don::before{opacity:.65}#don small{font-size:14px;font-weight:500}#don small::before{content:"· "}
-@media(hover:hover){#don small{position:absolute;right:0;bottom:calc(100% + 8px);padding:5px 12px;border-radius:10px;background:var(--ink);color:var(--bg);opacity:0;transition:opacity .15s}#don small::before{content:none}#don:hover small{opacity:1}}
+/* Bouton « Soutenir le site » et sa fenêtre (texte dans construire.py) : jamais sur la page d’un candidat ; le bouton suit la fin de page sur petit écran */
+#don{display:flex;align-items:center;gap:10px;width:fit-content;height:54px;margin:8px auto 28px;padding:0 20px 0 7px;border:2px solid var(--bg);border-radius:27px;font-size:inherit;cursor:pointer;background:var(--ink);color:var(--bg);font-weight:650;text-decoration:none}#don::before{content:"";flex:none;width:36px;height:36px;border-radius:50%;background:var(--av) center/cover}#don:hover{text-decoration:underline;text-underline-offset:3px}
+#aide{box-sizing:border-box;width:min(440px,100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:22px 24px 24px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);box-shadow:0 18px 48px #0005}#aide::backdrop{background:#0006}#aide h2{margin:0 0 12px;font-size:24px;line-height:1.2;text-align:left}#aide p,#aide ul{margin:0 0 12px}#aide ul{padding-left:20px}#aide .tip{padding:12px 14px;border-radius:12px;background:var(--sun)}#aide a.tip{display:block;margin-bottom:12px;font-weight:650;text-align:center}#aide form{margin:0}#aide button{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--ink);color:var(--bg);font:inherit;font-weight:650;cursor:pointer}
+@media(min-width:1000px){#aide{margin:auto 16px 16px auto}}
 @media(min-width:1000px){#don{position:fixed;right:16px;bottom:16px;z-index:4;margin:0}body:has(#don:not([hidden])){padding-bottom:84px}body:has(#don:not([hidden])) #remonter{bottom:82px}}body{padding-bottom:20px}
 /* Réponses en bref et état des programmes : une seule couleur, sans rapport avec les partis */
 #comparer{--k:light-dark(#3c3a9c,#b9b7ff)}
@@ -146,7 +146,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 /* Accueil : frise décorative des six illustrations */
 #frise{flex:1 0 100%;display:grid;grid-template-columns:repeat(6,1fr);height:clamp(190px,100vh - 742px,214px);margin-top:17px;border-radius:18px;overflow:hidden}#frise span{position:relative;overflow:hidden}#frise img{position:absolute;left:0;top:-5px;width:100%;height:auto}
 @media(max-width:1119px){#frise{height:auto;aspect-ratio:5.6}#frise img{top:-3%}}@media(max-width:600px){#frise{margin-top:12px;border-radius:12px}}
-@media print{#remonter,#don{display:none!important}body{padding:0}#intro{display:block!important}:root{color-scheme:light}#nav,#sub,#choix,#sujets,#tq,#hc,#ex,.row,#tabs,#act,.ic,#toc,.pas,#dit,.panel,#idea{display:none!important}#top.home{background:none}#corps.th{display:block}.m,.se>h3{break-inside:avoid}.band{padding:0 0 12px}}
+@media print{#remonter,#don,#aide{display:none!important}body{padding:0}#intro{display:block!important}:root{color-scheme:light}#nav,#sub,#choix,#sujets,#tq,#hc,#ex,.row,#tabs,#act,.ic,#toc,.pas,#dit,.panel,#idea{display:none!important}#top.home{background:none}#corps.th{display:block}.m,.se>h3{break-inside:avoid}.band{padding:0 0 12px}}
 </style></head><body data-v="mesures">
 <nav id="nav" aria-label="Candidats et pages communes"></nav>
 <nav id="sub" aria-label="Rubriques du candidat" hidden></nav>
@@ -307,8 +307,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <p>Éditeur du site : Julien Rude.</p>
 <p>Ce site n’utilise pas de cookie. Il compte ses visites avec <a href="https://www.goatcounter.com/">GoatCounter</a>, qui reçoit la page ouverte (accueil, candidat ou onglet), le site d’où vous venez, votre navigateur, votre système, votre langue, votre pays et la largeur de votre écran. D’après <a href="https://www.goatcounter.com/privacy">ses règles</a>, l’adresse IP sert à trouver le pays et à ne pas compter deux fois une même visite, sans être enregistrée, et les données sont conservées en Allemagne et en Finlande.</p>
 <p><button class="bt" id="gc" aria-pressed="false">Ne pas compter mes visites</button></p>
-<p>Vos recherches et votre sélection de mesures ne sont jamais envoyées : elles restent dans votre navigateur. Le site est hébergé par GitHub, qui peut enregistrer l’adresse IP des visiteurs.</p>
-</section>
+<p>Vos recherches et votre sélection de mesures ne sont jamais envoyées : elles restent dans votre navigateur. Le site est hébergé par GitHub, qui peut enregistrer l’adresse IP des visiteurs.</p></section>
 <section class="band v" id="pourquoi-voter"><h2>Pourquoi voter</h2>
 <p>Dix arguments pour aller voter, quel que soit votre choix. Cet onglet défend le vote, jamais un candidat.</p>
 <ol class="pv">
@@ -328,7 +327,14 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 </section>
 <button id="remonter" aria-label="Revenir en haut de la page" title="Haut de page" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button>
 <footer class="band" id="pied"><p>Le programme en clair est un site indépendant, édité par Julien Rude. Il n’est ni produit ni validé par les candidats, leurs partis ou leurs campagnes. Textes officiels : <a href="https://attalpresident.fr/programme">attalpresident.fr</a>, <a href="https://marinelepen.com/">marinelepen.com</a>, <a href="https://www.unenouvelleenergie.fr/notre-programme/">unenouvelleenergie.fr</a>, <a href="https://melenchon2027.fr/programme/livre/">melenchon2027.fr</a>, <a href="https://www.edouardphilippe.fr/programme">edouardphilippe.fr</a>, <a href="https://www.avecretailleau.fr/projet">avecretailleau.fr</a>, <a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html">lafrancehumaniste.fr</a>.</p></footer>
-<span id="don" role="link" aria-disabled="true">Soutenir le site <small>Bientôt</small></span>
+<button id="don" type="button" aria-haspopup="dialog">Soutenir le site</button>
+<dialog id="aide" aria-labelledby="aidet"><h2 id="aidet">Pourquoi soutenir le site ?</h2>
+<p>Le programme en clair résume et classe les programmes de sept candidats à la présidentielle de 2027. Il est indépendant des campagnes.</p>
+<p>Vos dons aideront à payer les frais du site et le temps qu’il demande, pour :</p>
+<ul><li>tenir les programmes à jour ;</li><li>préparer le site aux prochaines élections législatives, prévues en 2029 sauf dissolution.</li></ul>
+<p>Les dons iront au site, jamais à un candidat ni à un parti.</p>
+<p class="tip">Le lien vers la page Tipeee, pour faire un don, sera bientôt ajouté ici.</p>
+<form method="dialog"><button>Fermer</button></form></dialog>
 <div id="dit" role="status" hidden></div>
 <script type="text/plain" id="data">
 @ attal
@@ -4011,7 +4017,8 @@ function draw(){
  const vus=R.filter(r=>!fil||(r.c||r.p).id==fil),tot=vus.reduce((a,r)=>a+r.tot,0);
  $('liste').innerHTML=vus.map(r=>r.tot?`<div${r.p?` style="${tint(r.p.i)}"`:''}><h2 class="grp">${r.c?r.c.n:r.p.b}</h2>${r.h}${r.c&&!fil&&!fav&&r.tot>3?`<button class="bt" data-k="${r.c.id}" style="margin-top:14px">Voir les ${nf(r.tot)} mesures : ${r.c.c}</button>`:''}</div>`:r.c&&!fil&&w.length&&tot?`<div><h2 class="grp">${r.c.n}</h2><p>Aucune mesure ne contient ces mots.</p></div>`:'').join('');
  $('etat').textContent=tot?`${nf(tot)} mesure${tot>1?'s':''} trouvée${tot>1?'s':''}${fil?(tous?' chez ce candidat':' dans ce thème'):tous?' dans les sept programmes':' dans ce programme'}${ou(w).length>1?', avec au moins un de ces mots dans la mesure ou ses titres : '+es($('q').value.trim().split(/\s+ou\s+/i).join(', ')):''}.`:fav&&!F.size?'Votre sélection est vide. Touchez le signet à côté d’une mesure pour la garder ici.':'Aucune mesure ne correspond. Essayez un mot plus court'+(fil?(tous?' ou un autre candidat.':' ou un autre thème.'):'.')}
-const show=v=>{document.body.dataset.v=v;if($('don'))$('don').hidden=!!who;for(const e of document.querySelectorAll('.v'))e.classList.toggle('on',e.id==v);
+$('don').onclick=()=>$('aide').showModal();$('aide').onclick=e=>{if(e.target==$('aide')){const b=$('aide').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('aide').close()}};
+const show=v=>{document.body.dataset.v=v;$('don').hidden=!!who;$('aide').close();for(const e of document.querySelectorAll('.v'))e.classList.toggle('on',e.id==v);
  for(const [n,h] of [['nav',who||(v=='mesures'?'accueil':v)],['sub',v=='mesures'?who:v]])for(const a of $(n).querySelectorAll('a')){const on=a.hash=='#'+h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&n=='sub')$(n).scrollLeft=a.offsetLeft-60}
  for(const b of $('nav').querySelectorAll('.mb'))b.classList.toggle('ici',!!$('g-'+b.dataset.g).querySelector('[aria-current]'));compte(v)};
 // Visites : une vue par page ouverte, sans doublon tant que la page ne change pas
