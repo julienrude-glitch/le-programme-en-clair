@@ -4035,8 +4035,8 @@ addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.c
  if(a.dataset.s){$('toc').classList.remove('on');$('toc').querySelector('button').setAttribute('aria-expanded',false);fixe=+a.dataset.s;$('s'+a.dataset.s).scrollIntoView();reperes();return}nav(a.hash.slice(1))});
 $('panel').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.p)};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(words().length||neu||fav){const x=$('tabs').scrollLeft;fil=b.dataset.p;draw();$('tabs').scrollLeft=x}else nav(b.dataset.p||who)};
-// Exemples de l’accueil : chacun donne des résultats chez les sept candidats (à revérifier quand les mesures changent)
-$('ex').innerHTML='<span>Par exemple :</span>'+['Agriculture','École','Europe','Immigration','Impôt','Logement','Retraite','Salaire'].map(x=>`<button>${x}</button>`).join('');
+// Exemples de l’accueil : tous donnent des résultats chez les sept candidats, sauf « Environnement » (rien chez Attal ni Le Pen au 27/12/2026)
+$('ex').innerHTML='<span>Par exemple :</span>'+['Environnement','Agriculture','École','Europe','Immigration','Impôt','Logement','Retraite','Salaire'].map(x=>`<button>${x}</button>`).join('');
 $('ex').onclick=$('idea').onclick=e=>{if(e.target.tagName=='BUTTON'){$('q').value=e.target.textContent;draw();scrollTo(0,0)}};
 $('toc').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-expanded',$('toc').classList.toggle('on'))};
 $('q').oninput=()=>{fil='';draw()};
