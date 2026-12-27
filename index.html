@@ -3910,7 +3910,7 @@ $('choix').innerHTML=cand.map(c=>`<a class="ca" href="#${c.id}"><b><small>${c.pr
 // Le candidat ouvert change le titre, les affiches et les onglets
 const setWho=k=>{who=k;P=T.filter(p=>p.k==k);const c=cand.find(c=>c.id==k);
  $('intro').innerHTML=c?`<h1 class="un">Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${nb(c.t)}. ${nf(c.nb)} mesures résumées, classées en six thèmes. Site officiel&nbsp;: ${c.src}.</p>`
-  :`<h1>Le programme en clair</h1><p class="mi">Présidentielle 2027 : choisissez un candidat pour explorer son programme, résumé et classé. Site indépendant des campagnes.</p>`;
+  :`<h1>Le programme en clair</h1><p class="mi">Présidentielle 2027 : choisissez un(e) candidat(e) pour explorer son programme, résumé et classé. Site indépendant des campagnes.</p>`;
  $('q').placeholder='Chercher : retraite, loyer, IA, eau';$('q').setAttribute('aria-label',c?'Chercher dans les mesures de '+c.n:'Chercher dans les mesures des sept candidats');
  $('panel').innerHTML=P.map(p=>`<button class="af" data-p="${p.id}" style="background:${art[p.i][0]}"><span><b>${p.a}</b><small>${cnt(p)} mesures</small></span><img src="data:image/webp;base64,${art[p.i][1]}" width="400" height="460" alt=""></button>`).join('');
  $('sub').hidden=!c;$('sub').innerHTML=c?`<b>${c.n}</b>`+c.tabs.map(([h,t])=>`<a href="#${h}">${t}</a>`).join(''):''};
