@@ -4548,14 +4548,14 @@ const lire=q=>{if(q===dem.q)return dem;const v=no(q),net=s=>s.replace(/[§?!;:«
   PRO.forEach((p,i)=>{part=part.replace(p.a,(m,a)=>{vus.push([i,m.slice(a.length)]);return a+'§'+(vus.length-1)+' '})});
   let t=part.replace(/-(?:t-)?(?:ils?|elles?|on|nous|vous|je)(?![a-z0-9])/g,' ').split(/\s+/).map(x=>x.replace(/^(?:(?:[cdjlmnst]|(?:jus|lors|puis)?qu)')+(?=.)/,'').replace(/^['-]+|['-]+$/g,'')).filter(Boolean);
   const utile=t.filter(x=>x!='§n'&&!VIDE.has(x));
-  if(utile.length){if(utile.length<t.length)d.saute=true;t=utile}else if(t.includes('§n')){d.nom=true;continue}
+  if(utile.length){if(utile.length<t.filter(x=>x!='§n').length)d.saute=true;t=utile}else if(t.includes('§n')){d.nom=true;continue}
   if(!t.length)continue;
   d.g.push(t.map(x=>{if(/^§\d+$/.test(x)){const [i,m]=vus[x.slice(1)];d.pro.add(i);d.pr.push(ecrit(m));return {x:m,ok:true,r:re(PRO[i].b)}}
    d.pr.push(ecrit(x));const e=esc(x);
    if(x.length<4&&VOC().has(x))return {x,ok:true,r:re(e+'[sx]?'+FIN)};
    const s=[e];if(x.length>3&&/[sx]$/.test(x))s.push(esc(x.slice(0,-1))+FIN);if(x.length>4&&/aux$/.test(x))s.push(esc(x.slice(0,-3))+'al'+FIN);if(x.length>4&&/al$/.test(x))s.push(esc(x.slice(0,-1))+'ux'+FIN);
    return {x,r:re(s.join('|'))}}))}
- if(!d.g.length&&d.nom){const n=[...d.noms][0].replace('-',' ');d.g.push([{x:n,ok:true,r:re(n)}])}
+ d.nom&&=!d.g.length;if(d.nom){const n=[...d.noms][0].replace('-',' ');d.g.push([{x:n,ok:true,r:re(n)}])}
  return dem=d};
 const has=(t,d)=>d.g.some(g=>g.every(y=>{y.r.lastIndex=0;return y.r.test(t)}));
 const hi=(t,d)=>{if(!d.g.length)return es(t);const a=[...t],f=a.map(x=>no(x)[0]||x).join('');const on=[];
@@ -4589,11 +4589,12 @@ const reperes=()=>{const t=$('toc'),A=[...t.querySelectorAll('[data-s]')],long=!
  if(!t.classList.contains('on')){const h=A[n].offsetTop;if(h<t.scrollTop||h+A[n].offsetHeight>t.scrollTop+t.clientHeight)t.scrollTop=h-t.clientHeight/2}};
 {let f=0;const g=()=>{f||=requestAnimationFrame(()=>{f=0;reperes()})};addEventListener('scroll',g,{passive:true});addEventListener('resize',g);for(const e of ['wheel','touchmove','keydown'])addEventListener(e,()=>{fixe=-1},{passive:true})}
 $('remonter').onclick=()=>{fixe=-1;$('top').focus({preventScroll:true});scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const de=k=>{const c=cand.find(c=>c.id==k);return (/^[ÉAEIOU]/.test(c.pre)?'d’':'de ')+c.n};
 function draw(){
- const w=words(),res=!!(w.g.length||neu||fav),home=!part&&!res,tous=!who||fav,pi=P.findIndex(p=>p.id==part),cur=res?fil:part,ho=home&&!who;
+ const w=words(),res=!!(w.g.length||neu||fav),home=!part&&!res,noms=fav||w.nom?[]:[...w.noms],tous=!who||fav||noms.some(n=>n!=who),qui=tous&&!fil?noms:[],fi=fil=='*'?'':fil||(qui.length==1?qui[0]:''),pi=P.findIndex(p=>p.id==part),cur=res?fi:part,ho=home&&!who;
  $('top').classList.toggle('home',home);$('intro').hidden=!!part;$('aff').hidden=$('idea').hidden=$('synthese').hidden=$('tout').hidden=!home||!who;$('choix').hidden=$('sujets').hidden=$('tq').hidden=$('ex').hidden=$('hc').hidden=!ho;$('top').classList.toggle('ac',ho);$('corps').hidden=home;$('tabs').hidden=home;$('new').hidden=who!='melenchon';
- const R=!res?[]:tous?cand.map(c=>({c,...res1(T.filter(p=>p.k==c.id),w,fil||fav?1e9:3)})):P.map(p=>({p,...res1([p],w,1e9)}));
- $('tabs').innerHTML=(res&&tous?[{id:'',a:'Tous les candidats'},...R.map(r=>({id:r.c.id,a:`${r.c.c} (${r.tot})`}))]:[{id:'',a:res?'Tous les thèmes':'Les six thèmes'},...P]).map(p=>`<button class="bt" data-p="${p.id}" aria-pressed="${p.id==cur}"${p.i>=0?` style="${tint(p.i)}"`:''}>${p.a}</button>`).join('');
+ const R=!res?[]:tous?cand.map(c=>({c,...res1(T.filter(p=>p.k==c.id),w,fi||fav?1e9:3)})):P.map(p=>({p,...res1([p],w,1e9)}));
+ $('tabs').innerHTML=(res&&tous?[{id:'',a:'Tous les candidats'},...R.map(r=>({id:r.c.id,a:`${r.c.c} (${r.tot})`}))]:[{id:'',a:res?'Tous les thèmes':'Les six thèmes'},...P]).map(p=>`<button class="bt" data-p="${p.id}" aria-pressed="${qui.length>1?qui.includes(p.id):p.id==cur}"${p.i>=0?` style="${tint(p.i)}"`:''}>${p.a}</button>`).join('');
  const on=$('tabs').querySelector('[aria-pressed=true]');if(on&&!home)$('tabs').scrollLeft=on.offsetLeft-$('tabs').offsetLeft-60;
  $('corps').classList.toggle('th',!!part&&!res);$('toc').hidden=!part||res;$('etat').hidden=!res;$('act').hidden=!fav||!F.size;
  $('new').setAttribute('aria-pressed',neu);$('fav').setAttribute('aria-pressed',fav);$('fav').textContent=`Ma sélection (${F.size})`;
@@ -4603,15 +4604,16 @@ function draw(){
   $('toc').innerHTML=`<button aria-expanded="false"><span>${c.a}<small></small></span></button><div><b>${p.b}</b><ol>${p.c.map((x,i)=>`<li><a href="#${p.id}-${i+1}"${i==chap?' aria-current="page"':''}>${x.a}</a>${i==chap?`<ul>${x.s.map((s,j)=>`<li><a href="#${p.id}-${i+1}" data-s="${j}" aria-label="${s.a}, ${s.m.length} mesure${s.m.length>1?'s':''}">${s.a}<i>${s.m.length}</i></a></li>`).join('')}</ul>`:''}</li>`).join('')}</ol></div>`;$('toc').classList.remove('on');
   const nb=(i,t)=>p.c[i]?`<button class="bt" data-c="${i}">${t} : ${p.c[i].a}</button>`:'<span></span>';
   $('liste').innerHTML=`<div class="ch"><h2>${c.a}</h2><p>${nm} mesure${nm>1?'s':''}. ${p.q.note}${P.some(x=>x!=p&&x.c.some(y=>y.u==c.u))?' Le reste de ce chapitre est classé dans un autre thème.':''} <a href="${c.u}">Lire le texte officiel</a></p></div>`+c.s.map((s,j)=>`<section class="se"><h3 id="s${j}">${s.a}</h3>${s.m.map(m=>li(m,lire(''))).join('')}</section>`).join('')+`<div class="pas">${nb(chap-1,'Précédent')}${nb(chap+1,'Suivant')}</div>`;fixe=-1;reperes();return}
- const vus=R.filter(r=>!fil||(r.c||r.p).id==fil),tot=vus.reduce((a,r)=>a+r.tot,0);
- $('liste').innerHTML=vus.map(r=>r.tot?`<div${r.p?` style="${tint(r.p.i)}"`:''}><h2 class="grp">${r.c?r.c.n:r.p.b}</h2>${r.h}${r.c&&!fil&&!fav&&r.tot>3?`<button class="bt" data-k="${r.c.id}" style="margin-top:14px">Voir les ${nf(r.tot)} mesures : ${r.c.c}</button>`:''}</div>`:r.c&&!fil&&w.g.length&&tot?`<div><h2 class="grp">${r.c.n}</h2><p>Aucune mesure ne contient ces mots.</p></div>`:'').join('');
- $('etat').textContent=tot?`${nf(tot)} mesure${tot>1?'s':''} trouvée${tot>1?'s':''}${fil?(tous?' dans ce programme':' dans ce thème'):tous?' dans les huit programmes':' dans ce programme'}${/\S\s+ou\s+\S/i.test($('q').value)?', avec au moins un de ces mots dans la mesure ou ses titres : '+es($('q').value.trim().split(/\s+ou\s+/i).join(', ')):''}.`:fav&&!F.size?'Votre sélection est vide. Touchez le signet à côté d’une mesure pour la garder ici.':'Aucune mesure ne correspond. Essayez un mot plus court'+(fil?(tous?' ou un autre programme.':' ou un autre thème.'):'.');
+ const vus=R.filter(r=>fi?(r.c||r.p).id==fi:!qui.length||qui.includes(r.c.id)),tot=vus.reduce((a,r)=>a+r.tot,0);
+ $('liste').innerHTML=vus.map(r=>r.tot?`<div${r.p?` style="${tint(r.p.i)}"`:''}><h2 class="grp">${r.c?r.c.n:r.p.b}</h2>${r.h}${r.c&&!fi&&!fav&&r.tot>3?`<button class="bt" data-k="${r.c.id}" style="margin-top:14px">Voir les ${nf(r.tot)} mesures : ${r.c.c}</button>`:''}</div>`:r.c&&!fi&&w.g.length&&tot?`<div><h2 class="grp">${r.c.n}</h2><p>Aucune mesure ne contient ces mots.</p></div>`:'').join('');
+ $('etat').textContent=tot?`${nf(tot)} mesure${tot>1?'s':''} trouvée${tot>1?'s':''}${fi?(tous?' dans le programme '+de(fi):' dans ce thème'):qui.length?' dans les programmes '+qui.map(de).join(' et '):tous?' dans les huit programmes':' dans ce programme'}${w.g.length>1?', avec au moins un de ces mots dans la mesure ou ses titres : '+es($('q').value.trim().split(/\s+ou\s+/i).join(', ')):''}.`:fav&&!F.size?'Votre sélection est vide. Touchez le signet à côté d’une mesure pour la garder ici.':fi&&tous?`Aucune mesure relevée ne correspond dans le programme ${de(fi)}.`:'Aucune mesure ne correspond. Essayez un mot plus court'+(fi?' ou un autre thème.':'.');
  const cite=x=>x.map(y=>'« '+y+' »').join(', '),aussi=[...w.pro].flatMap(i=>PRO[i].c).filter(y=>!w.pr.some(x=>no(y).startsWith(no(x).replace(/[sx]$/,''))));
  if(w.g.length){if(w.saute&&!w.nom)$('etat').textContent+=' '+nb('Mots retenus : '+cite(w.pr)+'.');if(aussi.length)$('etat').textContent+=' '+nb((aussi.length>1?'Autres mots cherchés : ':'Autre mot cherché : ')+cite(aussi)+'.')}
  if(!tot){const v=!w.nom&&w.g.length&&proche(w);bs=x=>`<button class="bt" data-v="${es(x)}">${es(x)}</button>`;
   if(v){$('etat').textContent='Aucune mesure ne correspond.';$('liste').innerHTML=`<p>Vouliez-vous dire ${bs(v)}&nbsp;?</p>`}else if(w.g.length==1&&w.g[0].length>1){$('etat').textContent='Aucune mesure ne réunit tous ces mots.';$('liste').innerHTML=`<p>Chercher un seul mot&nbsp;: ${w.pr.map(bs).join(' ')}</p>`}}
+ if(qui.length)$('liste').insertAdjacentHTML('afterbegin',`<p style="margin-top:8px"><button class="bt" data-t>Chercher chez les huit candidats</button></p>`);
  if(w.nom&&!fav&&!tot)$('etat').textContent='';
- if(w.nom&&!fav)$('liste').insertAdjacentHTML('afterbegin',cand.filter(c=>w.noms.has(c.id)).map(c=>`<p><a href="#${c.id}">Voir le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}${c.n}</a></p>`).join(''))}
+ if(w.nom&&!fav)$('liste').insertAdjacentHTML('afterbegin',cand.filter(c=>w.noms.has(c.id)).map(c=>`<p><a href="#${c.id}">Voir le programme ${de(c.id)}</a></p>`).join(''))}
 if($('don')){$('don').onclick=()=>$('aide').showModal();$('aide').onclick=e=>{if(e.target==$('aide')){const b=$('aide').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('aide').close()}}}
 const show=v=>{document.body.dataset.v=v;if($('don')){$('don').hidden=!!who;$('aide').close()}for(const e of document.querySelectorAll('.v'))e.classList.toggle('on',e.id==v);
  for(const [n,h] of [['nav',who||(v=='mesures'?'accueil':v)],['sub',v=='mesures'?who:v]])for(const a of $(n).querySelectorAll('a')){const on=cible(a)==h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&n=='sub')$(n).scrollLeft=a.offsetLeft-60}
@@ -4635,7 +4637,7 @@ for(const e of ['popstate','hashchange'])addEventListener(e,aller);
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],a[data-r]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
  if(a.dataset.s){$('toc').classList.remove('on');$('toc').querySelector('button').setAttribute('aria-expanded',false);fixe=+a.dataset.s;$('s'+a.dataset.s).scrollIntoView();reperes();return}nav(cible(a))});
 $('panel').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.p)};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(words().g.length||neu||fav){const x=$('tabs').scrollLeft;fil=b.dataset.p;draw();$('tabs').scrollLeft=x}else nav(b.dataset.p||who)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(words().g.length||neu||fav){const x=$('tabs').scrollLeft;fil=b.dataset.p||(w=>w.noms.size&&!w.nom&&!fav?'*':'')(words());draw();$('tabs').scrollLeft=x}else nav(b.dataset.p||who)};
 // Exemples de l’accueil : tous donnent des résultats chez les huit candidats, sauf « Agriculture » et « Immigration » chez Glucksmann au 28/12/2026 ; « Environnement » grâce à ses mots proches (PRO)
 $('ex').innerHTML='<span>Par exemple :</span>'+['Agriculture','École','Environnement','Europe','Immigration','Impôt','Logement','Retraite','Salaire'].map(x=>`<button>${x}</button>`).join('');
 // Frise décorative en bas de l’accueil : les six illustrations, sans texte ni lien
@@ -4649,6 +4651,7 @@ let timer;const say=t=>{$('dit').textContent=t;$('dit').hidden=false;clearTimeou
 const link=h=>location.origin+RAC+byH.get(h).p.k+'/#'+h;
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let k=false;try{k=document.execCommand('copy')}catch{}a.remove();say(k?ok:'Copie refusée par le navigateur : '+t.slice(0,120))}};
 $('liste').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if('t' in b.dataset){fil='*';draw();scrollTo(0,0);return}
  if(b.dataset.k){fil=b.dataset.k;draw();scrollTo(0,0);return}
  if(b.dataset.v){$('q').value=b.dataset.v;fil='';draw();$('q').focus({preventScroll:true});scrollTo(0,0);return}
  if(b.dataset.c)return nav(part+'-'+(+b.dataset.c+1));
