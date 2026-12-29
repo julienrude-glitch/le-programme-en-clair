@@ -47,7 +47,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 .col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:26px 36px;margin-top:26px}.col>details{border-top:3px solid var(--c);padding-top:12px}.col h3{font-size:22px}.col summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;cursor:pointer;list-style:none;margin-bottom:6px}.col summary::-webkit-details-marker{display:none}.col summary span{color:var(--soft);font-size:15px;white-space:nowrap;margin-left:auto}.col summary::after{content:"+";font-size:24px;line-height:1;color:var(--c);width:18px;text-align:center;align-self:center}.col [open]>summary::after{content:"–"}
 #qui{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#qui p{flex-basis:100%;max-width:none;text-align:left;color:var(--soft)}.col ul{list-style:none;margin:0;padding:0}.col li a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.42}.col li a:hover{text-decoration:underline}.col .tt{display:inline-block;padding:12px 0;color:var(--c)}
 .no{font-size:14px;color:var(--soft);white-space:nowrap;margin-left:4px}.se>h3+.th{color:var(--c)}
-#synthese{padding-block:6px 34px}#synthese h2{font-size:clamp(24px,2.6vw,32px)}#synthese p{max-width:none;margin-top:12px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}#synthese b{color:var(--c)}#synthese .pt{font-size:15px}.rn{display:inline-block;margin-left:2px;padding:1px 4px;min-width:22px;text-align:center;font-size:13px;line-height:20px;border-radius:6px;background:var(--sun);text-decoration:none;hyphens:none;-webkit-hyphens:none}.rn:hover{text-decoration:underline}
+#synthese{padding-block:6px 34px}.sc{margin-top:22px}.sc h3{font-size:22px}#synthese h2{font-size:clamp(24px,2.6vw,32px)}#synthese p,.sc p{max-width:none;margin-top:12px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}#synthese b,.sc b{color:var(--c)}#synthese .pt,.sc .pt{font-size:15px}.rn{display:inline-block;margin-left:2px;padding:1px 4px;min-width:22px;text-align:center;font-size:13px;line-height:20px;border-radius:6px;background:var(--sun);text-decoration:none;hyphens:none;-webkit-hyphens:none}.rn:hover{text-decoration:underline}
 #top{padding-bottom:0}#top p{margin-top:10px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}#top:not(.home) .row{margin-top:0}
 .row input{flex:1 1 240px;height:46px;padding:0 14px;border:1px solid var(--soft);background:var(--field);border-radius:12px}
@@ -312,6 +312,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <p>Ce site porte sur les idées et les programmes. Il ne traite pas d’affaires judiciaires.</p>
 <h3>Les synthèses</h3>
 <p>La page de chaque candidat propose une synthèse, rédigée avec l’aide d’une intelligence artificielle à partir des seules mesures du site, puis relue. Le plan est le même pour les huit&nbsp;: deux phrases par thème, puis ce qui manque. Le choix des mesures est fait par le site&nbsp;: d’abord les sujets des 24 questions de la page Comparer, puis des mesures chiffrées ou qui changent une règle. D’autres choix étaient possibles.</p>
+<p>Dans Comparer, chaque sujet s’ouvre sur une synthèse des huit programmes&nbsp;: les points communs, les différences, puis les candidats sans mesure relevée. Un point commun porte sur un but ou un type de mesure&nbsp;; les moyens peuvent différer.</p>
 <h3>Les réponses en bref</h3>
 <p>La page Comparer pose les mêmes questions aux huit textes, quatre par thème. Le choix des questions est fait par le site, et il oriente forcément la comparaison. Nous avons retenu des questions précises auxquelles au moins trois des huit textes répondent. Chaque réponse est un résumé et mène à la mesure d’origine&nbsp;; aucune n’est déduite du reste du programme ni de déclarations publiques.</p>
 <p>«&nbsp;Non précisé&nbsp;» veut dire que nous n’avons pas trouvé de réponse dans les textes lus. Cela ne veut dire ni «&nbsp;contre&nbsp;» ni «&nbsp;sans avis&nbsp;», et un passage a pu nous échapper. Les programmes encore incomplets ont naturellement plus de cases vides. Pour David Lisnard, les réponses viennent du programme de son parti&nbsp;: ses annonces de campagne peuvent en différer.</p>
@@ -4193,6 +4194,157 @@ monde|Le texte définit la politique migratoire après un an de concertation et 
 monde|Il prépare une loi militaire visant 3,5 % du PIB, selon la croissance, et porte l’aide au développement à 0,7 % du PIB.|230,254
 fin|Ce programme est complet et compte 258 propositions. Sur les 24 questions de Comparer, nous n’avons pas trouvé de réponse à 6 d’entre elles, dont le quota de logements sociaux, le RSA et la carte scolaire.|
 </script>
+<script type="text/plain" id="syc">
+= energie
++|Attal, Lisnard, Philippe, Retailleau et Villepin prévoient de nouveaux réacteurs nucléaires.|A11,L1,P0,R1,V2
+-|Glucksmann garde le nucléaire et fixera le calendrier des nouveaux réacteurs après expertise, tandis que Mélenchon ferme progressivement les centrales.|G36,M96
+-|Glucksmann veut au moins doubler les capacités renouvelables d’ici 2035 et Mélenchon atteindre 100 % de renouvelables en 2060 au plus tard ; Lisnard met fin à leurs dérogations, et Retailleau aux aides à l’éolien et aux nouvelles installations solaires.|G17,M94,L2,R5
+-|Le Pen ramène la TVA sur toutes les énergies à 5,5 %.|N0
+= climat
++|Glucksmann, Le Pen, Philippe et Villepin prévoient des moyens contre les effets du changement climatique : un fonds pour les sinistrés, un fonds de prévention, 2 milliards d’euros par an pour l’adaptation, ou environ 4,5 milliards de plus par an pour réduire les émissions et s’adapter.|G33,N7,P10,V4
+-|Attal vise des émissions réduites de moitié en dix ans, Mélenchon une baisse de 65 % d’ici 2033, Le Pen et Villepin la neutralité carbone en 2050.|A8,M2,N6,V1
+-|Glucksmann investit 200 milliards d’euros d’argent public en cinq ans ; Lisnard taxe la pollution sans hausse du total des prélèvements.|G2,L6
+= agriculture
++|Attal, Lisnard, Philippe et Retailleau veulent faciliter le stockage de l’eau agricole.|A5,L15,P27,R15
++|Attal, Le Pen et Lisnard demandent des clauses miroirs sur les importations.|A58,N151,L12
+-|Mélenchon instaure un moratoire sur les méga-bassines.|M468
+-|Mélenchon réduit les pesticides et interdit tout de suite le glyphosate, Villepin réduit de moitié les phytosanitaires d’ici 2030 ; Retailleau supprime l’objectif de baisse de 50 %.|M452,V20,R11
+-|Sur les revenus, Attal et Mélenchon fixent des prix planchers, et Villepin un revenu minimum annuel pour les exploitations familiales.|A57,M140,V24
+= transports
++|Attal, Glucksmann, Philippe et Villepin aident l’accès à la voiture électrique, par la location, le leasing social ou une aide à l’achat d’occasion.|A22,G12,P8,V7
++|Mélenchon prévoit aussi du leasing social pour des voitures électriques légères.|M87
+-|Mélenchon renationalise la SNCF et refuse la mise en concurrence des lignes ; Philippe vise 20 % de fret ferroviaire.|M78,P7
+-|Villepin garantit une desserte quotidienne entre préfectures et sous-préfectures, Lisnard investit dans les routes et le rail des zones mal desservies, et Le Pen prévoit un prix de continuité pour les transports outre-mer.|V6,L56,N119
+= travail
++|Attal, Glucksmann, Philippe, Retailleau et Villepin veulent augmenter le salaire net.|A29,G39,P28,R22,V52
+-|Les moyens diffèrent : Attal supprime la CSG sur les revenus d’activité, Retailleau baisse les cotisations, et Villepin les transfère en partie vers la CSG.|A29,R22,V52
+-|Mélenchon porte le Smic à 1 700 euros nets.|M200
+-|Mélenchon rétablit les 35 heures effectives ; Philippe laisse les entreprises fixer leur temps de travail par accord, et Attal supprime le plafond légal d’heures supplémentaires.|M269,P29,A34
+-|Philippe et Retailleau réduisent la durée d’indemnisation du chômage, Mélenchon annule les dernières réformes.|P32,R27,M276
+-|Lisnard crée un contrat de travail unique, Le Pen élargit l’intéressement et la participation.|L49,N44
+= impots
++|Le Pen, Lisnard, Philippe, Retailleau et Villepin baissent ou suppriment des impôts de production.|N24,L43,P39,R32,V69
++|Attal n’augmente aucun impôt pendant cinq ans, et Philippe n’en crée aucun.|A72,P62
+-|Glucksmann crée une contribution exceptionnelle au-delà de 100 millions d’euros de patrimoine, Mélenchon et Villepin rétablissent un impôt sur la fortune, et Le Pen remplace l’IFI par un impôt sur la fortune financière.|G37,M182,V46,N29
+-|Sur les héritages, Attal exclut toute hausse, Glucksmann taxe au-delà de 2 millions d’euros par héritier, Mélenchon les plafonne à 12 millions.|A73,G41,M185
+= finances
++|Attal, Le Pen, Lisnard, Philippe et Retailleau veulent une règle d’or budgétaire dans la Constitution ; Villepin passe par une loi organique.|A68,N19,L29,P58,R45,V42
+-|Pour le déficit, Retailleau vise 2,2 % en 2032, Philippe moins de 2,5 % en fin de quinquennat, Villepin 2,9 % en 2031, et Attal moins de 3 % avant 2032.|R47,P59,V43,A66
+-|Le Pen ramène la dette à 112 % du PIB d’ici 2032, Glucksmann la stabilise à cette date, et Lisnard réduit la dépense de 8 points de PIB en dix ans.|N17,G38,L30
+-|Mélenchon suspend la règle des 3 % et demande à la BCE d’annuler la dette des États qu’elle détient, ou de la rendre perpétuelle à taux nul.|M942,M233
+= industrie
++|Attal, Glucksmann, Mélenchon, Philippe et Retailleau veulent mieux protéger l’industrie face aux importations.|A60,G46,M44,P54,R39
++|Attal, Lisnard, Philippe et Retailleau allègent les règles ou les procédures.|A79,L35,P49,R28
+-|Le Pen crée un fonds souverain, Retailleau un fonds de 600 millions d’euros par an pour les usines, et Villepin un Fonds France réunissant des actifs de l’État.|N42,R42,V61
+-|Mélenchon permet aux salariés de reprendre en priorité leur entreprise en coopérative, et Villepin lie les aides aux grandes entreprises à des engagements.|M158,V72
+= retraites
++|Le Pen, Lisnard, Philippe, Retailleau et Villepin prévoient une part de capitalisation.|N57,L59,P74,R56,V103
+-|Attal oriente une part de l’épargne retraite vers l’innovation, et Mélenchon supprime les avantages fiscaux de la capitalisation.|A45,M301
+-|L’âge varie : 60 ans avec 40 annuités pour Mélenchon, 65 ans pour Lisnard et Philippe, un départ dès 63 ans et le taux plein à 65 ans pour Retailleau.|M298,L57,P68,R51
+-|Attal supprime l’âge légal, Le Pen se fonde sur l’âge du premier emploi stable, et Villepin décide après un an de concertation.|A44,N47,V102
+-|Glucksmann veut tenir compte de la pénibilité et des carrières hachées, sans âge précisé.|G48
+= femmes
++|Glucksmann, Mélenchon et Villepin prévoient une loi ou des moyens contre les violences faites aux femmes ou les violences sexuelles ; Mélenchon et Villepin chiffrent ces moyens à 3 milliards d’euros, enfants compris pour Villepin.|G50,M398,V211
++|Attal, Philippe et Villepin ont des mesures sur la santé des femmes : l’endométriose, le cancer du sein ou une campagne nationale.|A132,P181,V140
+-|Le Pen garde les trimestres de retraite accordés aux mères, et Retailleau annule la décote à 65 ans, d’abord pour les femmes.|N53,R52
+-|Mélenchon supprime la double clause de conscience des médecins sur l’IVG, et Villepin impose au moins 40 % de chaque sexe parmi les cadres dirigeants des entreprises de 250 salariés et plus.|M408,V126
+= pauvrete
++|Le Pen et Retailleau veulent regrouper des aides, dans une allocation unique ou un compte social unique.|N22,R26
+-|Mélenchon garantit 1 337 euros par mois à une personne seule ; Retailleau remplace le RSA par 300 euros, plus 250 euros contre 15 heures d’activité.|M253,R25
+-|Philippe veut 30 % d’allocataires du RSA en moins, par le suivi, l’insertion et la lutte contre les abus, et Lisnard aide les entreprises qui embauchent après deux ans de RSA.|P66,L51
+-|Villepin adopte une loi-cadre contre la pauvreté et crée 30 000 places d’hébergement, et Glucksmann verse des chèques énergie.|V86,V85,G9
+= familles
++|Le Pen, Lisnard, Mélenchon, Philippe et Retailleau augmentent des aides ou des avantages fiscaux aux familles.|N27,L67,M192,P79,R58
++|Attal, Lisnard, Mélenchon, Philippe, Retailleau et Villepin veulent agir sur l’accueil des jeunes enfants.|A87,L68,M414,P83,R61,V91
+-|Philippe verse 350 euros par mois dès le premier enfant, selon le revenu ; Retailleau 240 euros par enfant, sous conditions de résidence et d’activité.|P79,R58
+-|Attal verse automatiquement les pensions alimentaires, Le Pen crée un ministère pour la protection de l’enfance, et Glucksmann garantit un séjour collectif à chaque enfant.|A86,N73,G57
+= handicap
++|Attal, Mélenchon, Philippe et Villepin ont des mesures sur les AESH, qui accompagnent les élèves handicapés : un corps professionnel ou de fonctionnaires, la reconnaissance du métier ou un déploiement plus souple.|A111,M366,P146,V83
+-|Mélenchon porte l’allocation aux adultes handicapés au niveau du Smic ; Philippe permet de la cumuler un an avec un salaire, et Villepin refond la prestation de compensation du handicap.|M359,P122,V81
+-|Pour l’hébergement, Mélenchon crée 10 000 places par an en Ehpad publics pendant cinq ans, Villepin 100 000 places d’Ehpad et de logements intermédiaires en dix ans, et Philippe 100 000 logements ou places en habitat partagé d’ici 2035.|M350,V100,P126
+= sante
++|Attal, Lisnard, Mélenchon, Philippe et Villepin veulent faciliter l’accès aux soins.|A121,L89,M639,P151,V135
+-|Mélenchon régule l’installation des médecins, Philippe aussi dans les zones surdotées si la concertation échoue ; Lisnard rembourse mieux les actes là où les médecins manquent.|M649,P151,L88
+-|Mélenchon rembourse à 100 % les soins prescrits, et Villepin plafonne le reste à charge selon le revenu.|M305,V137
+-|Attal veut garantir une réponse médicale en 48 heures, et Le Pen affecte une part des économies aux soins dentaires, optiques et auditifs.|A121,N88
+= ecole
++|Attal, Glucksmann, Lisnard, Mélenchon, Philippe, Retailleau et Villepin veulent mieux payer les enseignants.|A109,G51,L82,M519,P127,R96,V144
++|Attal, Glucksmann, Mélenchon et Philippe veulent des classes moins chargées.|A114,G52,M499,P134
+-|Lisnard et Retailleau suppriment la carte scolaire, Mélenchon la redessine contre la ségrégation sociale, et Villepin fixe des objectifs de mixité sociale au privé financé par l’État.|L69,R89,M509,V153
+-|Attal et Retailleau prévoient des groupes de niveau, et Le Pen remet la lecture au centre de l’école.|A102,R92,N89
+= universite
++|Le Pen, Lisnard, Mélenchon et Villepin veulent augmenter l’effort de recherche, dans la santé pour Lisnard.|L100,N34,M547,V161
+-|Glucksmann et Mélenchon suppriment Parcoursup, Lisnard pour les études de santé ; Retailleau le refond, et Villepin le recentre sur l’aide à la décision.|G54,M556,L97,R94,V155
+-|Mélenchon garantit un accès sans sélection, tandis que Philippe laisse chaque université choisir son mode de sélection.|M556,P148
+-|Retailleau porte les frais d’inscription à environ 1 000 euros en licence et augmente les bourses ; Le Pen supprime la contribution de vie étudiante.|R104,R101,N84
+-|Attal veut permettre le lancement d’un essai clinique en 90 jours.|A135
+= ia
++|Attal, Glucksmann, Philippe et Villepin misent sur des projets européens : politique commune, mise en commun de moyens, infrastructure ou consortium.|A139,G63,P189,V127
++|Attal et Retailleau prévoient de former largement à l’IA.|A142,R110
+-|Mélenchon et Villepin créent une autorité de contrôle ou de sûreté ; Philippe allège les normes dans des zones d’accélération.|M762,V129,P190
+-|Retailleau veut libérer par l’IA l’équivalent de 300 000 postes administratifs, sans licenciement.|R117
+-|Le Pen y voit un moyen de créer des emplois et d’augmenter les salaires, et Lisnard assouplit les règles de l’IA en santé.|N43,L101
+= culture
++|Mélenchon et Villepin veulent agir sur la concentration des médias et sur le revenu des artistes.|M809,M587,V196,V173
++|Attal et Le Pen ont une mesure sur le patrimoine.|A146,N91
+-|Mélenchon porte la dépense publique pour la culture à 1 % du PIB, et Villepin affecte 4 % de l’impôt sur le revenu à l’audiovisuel public.|M574,V197
+-|Glucksmann vise les plateformes, avec des sanctions et un réseau social européen, et Lisnard crée un répertoire national d’œuvres.|G65,G64,L87
+= institutions
++|Attal, Le Pen, Mélenchon, Retailleau et Villepin veulent un usage plus large du référendum.|A185,N103,M767,R125,V181
++|Glucksmann, Le Pen et Mélenchon veulent la proportionnelle, avec une prime majoritaire pour Le Pen.|G68,N102,M787
++|Mélenchon et Villepin ouvrent le vote à 16 ans.|M768,V218
+-|Mélenchon convoque une Constituante pour une 6e République, Attal réduit l’Assemblée à 350 députés, et Lisnard remplace départements et régions par des provinces.|M783,A189,L134
+-|Philippe prévoit un référendum sur une règle d’or budgétaire.|P58
+= securite
++|Attal, Glucksmann et Lisnard veulent plus de forces de l’ordre sur le terrain.|A180,G70,L102
++|Glucksmann, Le Pen, Lisnard, Philippe et Villepin ont des mesures propres au trafic de drogue.|G71,N108,L107,P199,V209
+-|Mélenchon légalise le cannabis sous monopole d’État ; Philippe punit son usage d’une amende proportionnelle aux revenus.|M664,P165
+-|Attal crée une police municipale armée dans les villes de plus de 10 000 habitants, Lisnard laisse le choix aux communes, et Mélenchon intègre progressivement les polices municipales, sans armes létales.|A181,L106,M846
+-|Retailleau inscrit le droit à la sécurité dans la Constitution.|R129
+= justice
++|Attal, Lisnard, Mélenchon et Villepin veulent recruter dans la justice.|A160,L124,M865,V182
++|Le Pen, Lisnard et Philippe rétablissent des peines planchers, pour certains cas seulement chez Lisnard et Philippe.|N92,L112,P212
+-|Le Pen et Lisnard abaissent la majorité pénale à 16 ans ; Attal met fin à l’excuse de minorité automatique.|N98,L114,A149
+-|Attal et Philippe suppriment le juge de l’application des peines, alors que Lisnard en recrute.|A159,P214,L124
+-|Mélenchon confie l’orientation de la politique pénale au Parlement, Philippe permet au ministre d’adresser des instructions écrites aux procureurs, et Villepin fait élire un procureur général de la Nation.|M852,P221,V188
+-|Retailleau ouvre une maison des enfants victimes par tribunal judiciaire d’ici 2030.|R88
+= logement
++|Le Pen, Mélenchon, Philippe et Villepin fixent un objectif annuel de construction.|N72,M901,P98,V74
+-|Les chiffres de construction ne portent pas sur la même chose : 100 000 logements sociaux pour Le Pen, 200 000 logements publics pour Mélenchon, 400 000 logements en tout pour Philippe et 500 000 pour Villepin.|N72,M901,P98,V74
++|Attal, Mélenchon et Villepin créent une garantie universelle des loyers.|A94,M900,V78
+-|Le Pen, Lisnard et Retailleau suppriment les quotas de logements sociaux de la loi SRU, que Mélenchon relève à 30 %.|N68,L64,R79,M904
+-|Mélenchon encadre les loyers partout, Philippe confie ce choix aux maires, et Retailleau y met fin.|M902,P110,R76
+-|Glucksmann remet des logements vacants sur le marché.|G49
+= outre-mer
++|Attal, Le Pen, Philippe et Villepin prévoient un plan ou une loi de programmation, sur dix ans pour Attal et Le Pen, et sur quinze ans pour Villepin.|A194,N114,P239,V225
++|Le Pen, Mélenchon et Philippe ont des mesures sur l’accès à l’eau, à Mayotte pour Philippe.|P232,N120,M68
+-|Contre la vie chère, Mélenchon encadre les prix et les marges, et Philippe modernise l’octroi de mer, que Le Pen limite à certains produits.|M920,P236,N116
+-|Villepin permet une évolution institutionnelle jusqu’à l’autonomie, si les populations le souhaitent.|V228
+-|Philippe suspend toute immigration à Mayotte pendant le quinquennat, et Retailleau ouvre un centre de retour en Afrique de l’Est, puis un second pour la Guyane.|P225,R149
+= immigration
++|Attal, Lisnard, Philippe et Retailleau veulent des quotas, limités à l’immigration de travail chez Lisnard et Philippe.|A197,L141,P248,R135
++|Le Pen, Lisnard et Philippe veulent réduire l’immigration légale, par huit pour les titres de séjour chez Lisnard et par deux chez Philippe.|N132,L140,P247
+-|Le Pen et Retailleau suppriment le droit du sol, Lisnard met fin à son caractère automatique, Philippe le maintient sans acquisition automatique, et Mélenchon le garantit.|N135,R137,L143,P251,M433
+-|Mélenchon facilite l’accès aux visas et régularise des travailleurs, étudiants et parents d’élèves sans papiers.|M1020,M1029
+-|Villepin fixe sa politique après un an de concertation et augmente les réadmissions.|V236,V233
+= europe
++|Attal, Glucksmann, Le Pen, Philippe et Villepin veulent une préférence européenne, dans la défense, l’industrie ou les achats publics.|A204,G47,N142,P53,V244
+-|Attal veut construire les « États-Unis d’Europe », et Villepin un pacte de souveraineté européen.|A210,V240
+-|Lisnard et Mélenchon veulent renégocier les règles européennes par un ou plusieurs traités.|L158,M948
+-|Mélenchon fait voter par le Parlement la suspension de certaines règles de l’Union ; Retailleau écarte le droit européen contraire à la Constitution ou qui dépasse les traités.|M934,R132
+-|Le Pen plafonne à 5 milliards d’euros par an la contribution nette de la France et refuse tout élargissement.|N138,N140
+= defense
++|Attal et Villepin visent 3,5 % du PIB pour la défense : en 2035 pour Attal, dans une loi 2031-2036 et selon la croissance pour Villepin.|A203,V230
++|Philippe et Villepin soutiennent l’Ukraine et son rapprochement avec l’Union européenne.|P270,V247
+-|Le Pen respecte le budget déjà voté, Lisnard remet les moyens à niveau, sans chiffre, et Mélenchon refuse l’objectif de 5 % du PIB.|N152,L162,M963
+-|Mélenchon quitte l’OTAN par étapes, Philippe soutient l’entrée de l’Ukraine dans l’OTAN, et Villepin veut y inscrire un pilier européen.|M960,P270,V241
+-|Attal étend à l’Europe la protection nucléaire française ; Le Pen en garde la maîtrise exclusive.|A209,N153
+-|Retailleau multiplie par cinq les moyens de l’IA de défense.|R122
+= proche-orient
++|Mélenchon et Villepin veulent agir pour la paix et revoir l’accord entre l’Union européenne et Israël.|M992,M947,V246
+-|Mélenchon suspend cet accord et reconnaît la souveraineté de l’État de Palestine sur les territoires occupés depuis 1967.|M947,M994
+-|Villepin lie cet accord à des avancées concrètes et propose une conférence pour la paix dès 2027.|V246
+</script>
 <script>{
 const $=i=>document.getElementById(i),B='https://melenchon2027.fr/programme/livre/';
 const art=`#17703d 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
@@ -4299,11 +4451,15 @@ const brefs=(h,V)=>{const u=QU.find(x=>'q-'+x.h==h),ret='<a class="ret" href="#c
 const suj=ids.map((t,i)=>`<section style="${tint(i)}"><h3>${TH[t]}</h3><div>${SU.filter(x=>x.i==i).map(x=>`<a href="#comparer-${x.h}">${x.a}</a>`).join('')}</div></section>`).join('');
 // Candidats choisis pour la comparaison ; aucun choix = tous, repliés sur téléphone
 const duo=new Set;
+// Synthèse comparative d'un sujet : comparatives.txt ; porte toujours sur les huit candidats
+const SC={};{let k;for(const l of $('syc').textContent.trim().split('\n')){if(l[0]=='='){SC[k=l.slice(2)]=[];continue}const [t,a,r]=l.split('|');SC[k].push({t,a,m:r.split(',').map(y=>par[y[0]].m[+y.slice(1)])})}}
+const compar=x=>{let n=0;const z=cand.filter(c=>!x.m.some(m=>m.p.k==c.id)).map(c=>c.c);
+ return`<section class="sc" aria-label="Synthèse"><h3>Synthèse des huit programmes</h3>`+[['+','Points communs'],['-','Différences']].map(([t,a])=>`<p><b>${a}.</b> `+SC[x.h].filter(y=>y.t==t).map(y=>es(nb(y.a))+y.m.map(m=>{const e=es(m.p.q.n+', '+m.t);return`<a class="rn" href="#${m.h}" title="${e}" aria-label="Mesure ${++n} : ${e}">${n}</a>`}).join('')).join(' ')+'</p>').join('')+(z.length?`<p><b>Aucune mesure relevée.</b> ${z.length>1?z.slice(0,-1).join(', ')+' et '+z.at(-1):z[0]}.</p>`:'')+'<p class="pt">Chaque numéro mène à la mesure d’origine. Synthèse rédigée avec l’aide d’une IA à partir des mesures du site. Elle ne remplace ni les textes officiels, ni votre esprit critique.</p></section>'};
 const compare=h=>{const qs=h=='questions'||/^q-/.test(h||''),x=SU.find(x=>x.h==h),V=cand.filter(c=>!duo.size||duo.has(c.id)),pli=!duo.size&&matchMedia('(max-width:600px)').matches;
  $('qui').innerHTML=`<p>${duo.size?'Candidats affichés :':'Choisissez plusieurs candidats, ou gardez-les tous :'}</p><button class="bt" data-d="" aria-pressed="${!duo.size}">Tous</button>`+cand.map(c=>`<button class="bt" data-d="${c.id}" aria-pressed="${duo.has(c.id)}">${c.c}</button>`).join('');
  $('qui').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;d?duo.has(d)?duo.delete(d):duo.add(d):duo.clear();compare(h);$('qui').querySelector(`[data-d="${d}"]`).focus({preventScroll:true})};
 $('cible').style=x?tint(x.i):'';
- $('cible').innerHTML=qs?brefs(h,V):x?`<label for="sujet">Sujet</label><select id="sujet">${ids.map((t,i)=>`<optgroup label="${TH[t]}">${SU.filter(y=>y.i==i).map(y=>`<option value="${y.h}"${y==x?' selected':''}>${y.a}</option>`).join('')}</optgroup>`).join('')}</select><div class="col">${V.map(c=>{const m=x.m.filter(m=>m.p.k==c.id),p=T.find(p=>p.k==c.id&&p.i==x.i);
+ $('cible').innerHTML=qs?brefs(h,V):x?`<label for="sujet">Sujet</label><select id="sujet">${ids.map((t,i)=>`<optgroup label="${TH[t]}">${SU.filter(y=>y.i==i).map(y=>`<option value="${y.h}"${y==x?' selected':''}>${y.a}</option>`).join('')}</optgroup>`).join('')}</select>${compar(x)}<div class="col">${V.map(c=>{const m=x.m.filter(m=>m.p.k==c.id),p=T.find(p=>p.k==c.id&&p.i==x.i);
   return`<details${pli?'':' open'}><summary><h3>${c.n}</h3><span>${m.length||'Aucune'} mesure${m.length>1?'s':''}</span></summary>${m.length?`<ul>${m.map(m=>`<li><a href="#${m.h}">${es(m.t)}</a></li>`).join('')}</ul>`:'<p>Aucune mesure relevée sur ce sujet dans les textes consultés.</p>'}<a class="tt" href="#${p.id}">Tout le thème « ${p.a} »</a></details>`}).join('')}</div>`:`<a class="ent" href="#comparer-questions"><b>${QU.length} questions, une réponse courte par programme</b><span>Retraite, impôts, école, immigration : ce que chaque texte précise, et ce qu’il ne précise pas</span></a><h3 class="g">Les mesures, sujet par sujet</h3><div class="suj">${suj}</div>${etats(V)}`;
  const g=$('question');if(g)g.onchange=()=>{nav('comparer-q-'+g.value);$('question').focus()};
  if(qs)$('cible').onclick=e=>{const b=e.target.closest('[data-q]');if(b){nav('comparer-q-'+b.dataset.q);const t=$('une');t.querySelector('h3').focus({preventScroll:true});scrollTo(0,$('cible').getBoundingClientRect().top+scrollY-60)}};else $('cible').onclick=null;
@@ -4365,7 +4521,7 @@ let vue=null;const compte=v=>{const g=window.goatcounter,p='/'+(who||(v=='mesure
 const byH=new Map(all.map(m=>[m.h,m]));
 const clear=()=>{$('q').value='';neu=fav=false;fil=''};
 // Une adresse mène à un candidat (#villepin), un thème (#villepin-social), un chapitre (#social-2), une rubrique, un sujet comparé (#comparer-sante) ou une mesure (#m-...)
-const open=h=>{if(h=='mesures')h='melenchon';h=h.replace(/^(?:(.+)-)?defense$/,(_,k)=>k||'melenchon'); // anciens liens d’onglets retirés le 27/12/2026
+const open=h=>{if(h=='mesures')h='melenchon';h=h.replace(/^(?!comparer-)(?:(.+)-)?defense$/,(_,k)=>k||'melenchon'); // anciens liens d’onglets retirés le 27/12/2026
  const m=byH.get(h),t=h.match(/^([a-z-]+?)(?:-(\d))?$/),p=t&&T.find(p=>p.id==t[1]),g=h.match(/^comparer(?:-(.+))?$/),v=g?'comparer':RUB.has(h)?h:'';
  if(v){setWho(RUB.get(v).dataset.k||'');clear();part='';draw();if(g)compare(g[1]);show(v);scrollTo(0,0);if(g&&large.matches&&/^q-/.test(g[1]))$(g[1])?.scrollIntoView();return}
  clear();part=m?m.p.id:p?p.id:'';setWho(m?m.p.k:p?p.k:cand.some(c=>c.id==h)?h:'');chap=m?m.ci:p?Math.min((t[2]||1)-1,p.c.length-1):0;draw();show('mesures');
