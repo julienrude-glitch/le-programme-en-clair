@@ -15,4 +15,4 @@ Site édité par Julien Rude. Il n'est ni produit ni validé par les candidats, 
 
 Les candidats sont présentés par ordre alphabétique, avec les mêmes thèmes.
 
-Tout le site tient dans `index.html`, sans installation ni étape de construction. La police Archivo est distribuée sous licence SIL Open Font License (`OFL.txt`).
+L'accueil, la comparaison et la méthode sont dans `index.html` ; chaque candidat a sa page, par exemple `glucksmann/index.html` pour https://leprogrammeenclair.fr/glucksmann/. Ces pages sont produites ensemble : ne pas en modifier une seule à la main. `sitemap.xml` et `robots.txt` s'adressent aux moteurs de recherche, `partage/` contient les images affichées quand un lien est partagé. La police Archivo est distribuée sous licence SIL Open Font License (`OFL.txt`).
