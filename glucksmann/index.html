@@ -4475,27 +4475,105 @@ large.onchange=()=>{const g=location.hash.match(/^#comparer-(q.+)$/);if(g)compar
 $('idea').innerHTML='<span>Recherches fréquentes</span>'+['Smic','Retraite','Impôt','Logement','Hôpital','École','Nucléaire','Police','Outre-mer','OTAN'].map(x=>`<button>${x}</button>`).join('');
 // Recherche par début de mot, sur le texte de la mesure et les titres de sa section et de son chapitre
 // « ou » entre deux mots : l’un ou l’autre suffit ; sinon, tous les mots sont exigés
-// Mots proches, les mêmes pour les huit candidats : mot tapé, mots cherchés (début de mot ; mot entier si FIN), phrase affichée.
-// « réacteur » plutôt que « nucléaire », qui remonterait l’arme et les essais nucléaires. « environnement » : « écologique » écarté, il est dans trop de titres de chapitres.
-const FIN='\n',PRO=[[/^energies?$/,['energ','electricite','reacteur'],'« Énergie » cherche aussi « électricité » et « réacteur ».'],
- [/^ia$/,['ia'+FIN,'intelligence artificielle'],'« IA » et « intelligence artificielle » donnent les mêmes résultats.'],
- [/^agricultures?$/,['agricul','agricole'],'« Agriculture » cherche aussi « agricole » et « agriculteur ».'],
- [/^environnements?$/,['environnement','ecologie','climat'],'« Environnement » cherche aussi « écologie » et « climat ».']],
- pro=x=>PRO.find(p=>p[0].test(x));
-let ouw,oug;
-const ou=w=>{if(w===ouw)return oug;const g=[[]];for(const x of w)x=='ou'?g.push([]):g[g.length-1].push(x);const p=g.filter(x=>x.length);ouw=w;
- return oug=(p.length?p:[w]).flatMap(g=>g.reduce((a,x)=>a.flatMap(y=>(pro(x)?.[1]||[x]).map(z=>[...y,...z.split(' ')])),[[]]))};
-const has=(t,w)=>ou(w).some(g=>g.every(x=>new RegExp('(^|[^a-z0-9])'+x.replace(FIN,'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(x.endsWith(FIN)?'(?![a-z0-9])':'')).test(t)));
-const hi=(t,w)=>{if(!w.length)return es(t);const a=[...t],f=a.map(x=>no(x)[0]||x).join('');const on=[];
+// Recherche. PRO : mots proches, les mêmes pour les huit candidats : [mots tapés, expressions cherchées (début de mot, sans accents), mots affichés].
+// N’y mettre que des équivalents sûrs, puis relire les mesures ajoutées. « réacteur » plutôt que « nucléaire », qui remonterait l’arme et les essais.
+const FIN='(?![a-z0-9])',PRO=[
+['energies?','energ|electricite|reacteur','énergie|électricité|réacteur'],
+['ia|intelligences? artificielles?',`ia${FIN}|intelligences? artificielles?`,'IA|intelligence artificielle'],
+['agricultures?|agriculteurs?|agricoles?|paysans?','agricult|agricole|paysan','agriculture|agriculteur|agricole|paysan'],
+['environnements?|ecologies?','environnement|ecologie|climat','environnement|écologie|climat'],
+['(?:rechauffement|dereglement|changement)(?: climatique)?','climat','climat'],
+['insecurite|delinquances?|criminalite','insecurite|police|policier|gendarm|delinquan|criminalite|narcotrafic|stupefiant|securite(?: et ordre public| et justice)?$','insécurité|délinquance|criminalité|police|gendarmerie|narcotrafic'],
+["pouvoir d'? ?achat|vie chere","pouvoir d'achat|vie chere|salaire|smic|inflation",'pouvoir d’achat|vie chère|salaire|Smic|inflation'],
+['immigrations?|immigree?s?|migrants?|migrations?|clandestins?|sans[- ]papiers?|refugies?','immigr|migrant|migration|migratoire|asile|refugie|sans[- ]papiers|titres? de sejour','immigration|migrant|asile|réfugié|titre de séjour'],
+['oqtf|obligations? de quitter le territoire',"oqtf|quitter le territoire|eloignement|expuls[a-z]*(?: [a-z']+){0,5} etrangers",'obligation de quitter le territoire|éloignement|expulsion des étrangers'],
+['expulsions?|expulser','expuls','expulser'],
+['medecins?|generalistes?|deserts? medica(?:l|ux)','medecins?'+FIN+'|deserts? medica|acces aux soins','médecin|déserts médicaux|accès aux soins'],
+['professeurs?|profs?|enseignante?s?|instituteurs?','professeur|enseignante?s?'+FIN,'professeur|enseignant'],
+['chomage|chomeurs?','chomage|chomeu|france travail|sans emploi','chômage|chômeur|France Travail|sans emploi'],
+['natalite|naissances?','natalite|naissance|allocations familiales|conge parental','naissance|allocations familiales|congé parental'],
+['handicapee?s?','handicap','handicap'],
+["personnes? agees?|seniors?|vieux|vieillesse|ehpad|grand age","personnes? agees?|senior|ehpad|grand age|vieillesse|vieillissement|perte d'autonomie",'personnes âgées|senior|Ehpad|vieillissement|perte d’autonomie'],
+['heritages?|successions?|donations?','heritage|succession|donation','héritage|succession|donation'],
+['isf|milliardaires?|riches|(?:grandes )?fortunes?',`isf${FIN}|fortune|milliardaire|plus riches|hauts patrimoines`,'ISF|fortune|milliardaire|hauts patrimoines'],
+['ric|referendums?','referendum|initiative citoyenne','référendum|initiative citoyenne'],
+['essence|gazole|gasoil|diesel|carburants?','carburant|gazole|diesel|petrole','carburant|pétrole'],
+['artisans?|commercants?|(?:travailleurs? )?independants?|(?:auto|micro)[- ]?entrepreneurs?',`artisan|commercant|independants${FIN}|(?:auto|micro)-entrepr`,'artisan|commerçant|indépendant'],
+['voitures?|automobiles?','voiture|automobil|vehicule','voiture|automobile|véhicule'],
+['trains?|sncf|tgv',`trains?${FIN}|ferroviaire|sncf|rail${FIN}|gares?${FIN}`,'train|ferroviaire|SNCF|rail|gare'],
+['drogues?|narcotrafic|stupefiants?','drogue|narcotrafic|stupefiant|trafiquant|cannabis','drogue|narcotrafic|stupéfiant|cannabis'],
+['ruralite|ruraux','rural|village','rural|village'],
+['banlieues?|quartiers populaires',`banlieue|quartiers?${FIN}`,'quartier'],
+['euthanasie|fin de vie|suicide assiste|aide a mourir','euthanasie|fin de vie|soins palliatifs|mourir','fin de vie|soins palliatifs|mourir'],
+['ivg|avortements?',`ivg${FIN}|avortement`,'IVG|avortement'],
+['bien[- ]etre animal|cause animale|maltraitance animale','animal|animaux','animaux'],
+["ame|aide medicale(?: d'? ?etat)?",'aide medicale','aide médicale d’État'],
+['secu|securite sociale','securite sociale|assurance maladie','Sécurité sociale|assurance maladie'],
+['fonctionnaires?|fonction publique|agents publics','fonctionnaire|fonction publique|agents? publics?'+FIN,'fonctionnaire|fonction publique|agent public'],
+['prisons?|detenus?','prison|detention|detenu|incarcer','prison|détention|détenu'],
+['bureaucratie|paperasse|simplifications?','bureaucrat|simplifi|surtransposition','simplifier|bureaucratie|surtransposition'],
+['rsa',`rsa${FIN}|minima sociaux`,'RSA|minima sociaux'],
+['laicite|signes religieux','laicite|laique|signes religieux','laïcité|laïque|signes religieux'],
+['hlm|logements? socia(?:l|ux)','hlm|logements? socia|bailleurs sociaux','HLM|logement social|bailleurs sociaux'],
+['service (?:militaire|national)(?: obligatoire)?|conscription','service militaire|service national|service civique|conscription','service militaire|service national|service civique|conscription'],
+['jeunes?|jeunesse','jeune','jeunes|jeunesse'],
+['pesticides?|glyphosate|phytosanitaires?','pesticide|phytosanitaire|glyphosate','pesticide|phytosanitaire|glyphosate'],
+["creches?|gardes? d'? ?enfants?","creche|garde d'enfants|petite enfance|assistantes? maternelles?",'crèche|garde d’enfants|petite enfance'],
+['pme|tpe|petites entreprises',`pme${FIN}|tpe${FIN}|petites (?:et moyennes )?entreprises`,'PME|TPE|petites entreprises'],
+['deputes?|senateurs?|senat|parlement(?:aires?)?|assemblee nationale','depute|senat|parlement|assemblee nationale','député|sénateur|Parlement'],
+['ue|union europeenne|bruxelles|commission europeenne','europe','Europe|européen'],
+['sante mentale|psychiatr(?:ie|es?)|psychologues?|depression','sante mentale|psychiatr|psycholog','santé mentale|psychiatre|psychologue'],
+['israel|palestine|gaza|proche[- ]orient','israel|palestin|gaza','Israël|Palestine|Gaza'],
+['chine|chinois','chinois','chinois'],
+['cyber[- ]?securite','cyber','cyber'],
+['terrorisme|terroristes?','terroris','terrorisme'],
+['feminisme|feministes?','femme|feminis','femmes'],
+['eolien(?:ne)?s?','eolien','éolien'],
+].map(([a,b,c])=>({a:RegExp("(^|[^a-z0-9-])(?:"+a+")(?![a-z0-9-])",'g'),b,c:c.split('|')}));
+// Petits mots ignorés dans une phrase (« que proposent-ils sur les retraites ? »), et noms des candidats quand un sujet les accompagne
+const VIDE=new Set('a ai au aux avec c ce ces cet cette chez comment contre d dans de des dit disent du elle elles en est et etre faire fait font il ils j je l la le les leur leurs ma me mes mon n nos notre nous on par pense pensent pour pourquoi prevoit prevoient propose proposent proposer proposition propositions qu quand que quel quelle quelles quels qui quoi s sa se ses son sont sujet sur t un une vers veut veulent vont vos votre vous y y-a-t-il candidat candidats candidate programme programmes mesure mesures position positions presidentielle 2027'.split(' ')),
+ NOMS=/(^|\s)(?:(?:gabriel|raphael|marine|david|jean[- ]luc|edouard|bruno|dominique(?: de)?)\s+)?(attal|glucksmann|le ?pen|lisnard|melenchon|philippe|retailleau|(?:de )?villepin)(?![a-z0-9])/g;
+// Mots des mesures et de leurs titres : forme écrite et nombre d’emplois
+let voc;const VOC=()=>{if(voc)return voc;voc=new Map;for(const p of T)for(const c of p.c)for(const s of c.s)for(const x of [c.a,s.a,...s.m.map(m=>m.t)])for(const f of x.split(/[^\p{L}\p{N}]+/u)){if(!f)continue;
+  const k=no(f),v=voc.get(k),l=f==f.toLowerCase();v?(v.n++,l&&!v.l&&(v.f=f,v.l=l)):voc.set(k,{f,n:1,l})}
+ for(const p of PRO)for(const f of p.c)if(!/\s/.test(f)&&!voc.has(no(f)))voc.set(no(f),{f,n:1,l:true})
+ for(const c of cand)if(!/ /.test(c.c))voc.set(no(c.c),{f:c.c,n:99,l:true});return voc};
+// Requête : dem.g = groupes séparés par « ou », chaque groupe exige tous ses termes
+let dem={q:null};
+const lire=q=>{if(q===dem.q)return dem;const v=no(q),net=s=>s.replace(/[§?!;:«»"“”()…]|[.,](?!\d)/g,' '),d={q,g:[],pro:new Set,pr:[],noms:new Set,saute:false},
+  esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=s=>RegExp('(^|[^a-z0-9])('+s+')','g'),
+  ecrit=x=>{const i=v.length==q.length?v.indexOf(x):-1;return i<0?x:q.slice(i,i+x.length)};
+ for(let part of net(v).split(/\sou\s/)){const vus=[];
+  part=part.replace(NOMS,(_,a,n)=>{d.noms.add(n.replace(/^de /,'').replace(/^le ?pen/,'le-pen'));return a+'§n '});
+  PRO.forEach((p,i)=>{part=part.replace(p.a,(m,a)=>{vus.push([i,m.slice(a.length)]);return a+'§'+(vus.length-1)+' '})});
+  let t=part.replace(/-(?:t-)?(?:ils?|elles?|on|nous|vous|je)(?![a-z0-9])/g,' ').split(/\s+/).map(x=>x.replace(/^(?:(?:[cdjlmnst]|(?:jus|lors|puis)?qu)')+(?=.)/,'').replace(/^['-]+|['-]+$/g,'')).filter(Boolean);
+  const utile=t.filter(x=>x!='§n'&&!VIDE.has(x));
+  if(utile.length){if(utile.length<t.length)d.saute=true;t=utile}else if(t.includes('§n')){d.nom=true;continue}
+  if(!t.length)continue;
+  d.g.push(t.map(x=>{if(/^§\d+$/.test(x)){const [i,m]=vus[x.slice(1)];d.pro.add(i);d.pr.push(ecrit(m));return {x:m,ok:true,r:re(PRO[i].b)}}
+   d.pr.push(ecrit(x));const e=esc(x);
+   if(x.length<4&&VOC().has(x))return {x,ok:true,r:re(e+'[sx]?'+FIN)};
+   const s=[e];if(x.length>3&&/[sx]$/.test(x))s.push(esc(x.slice(0,-1))+FIN);if(x.length>4&&/aux$/.test(x))s.push(esc(x.slice(0,-3))+'al'+FIN);if(x.length>4&&/al$/.test(x))s.push(esc(x.slice(0,-1))+'ux'+FIN);
+   return {x,r:re(s.join('|'))}}))}
+ if(!d.g.length&&d.nom){const n=[...d.noms][0].replace('-',' ');d.g.push([{x:n,ok:true,r:re(n)}])}
+ return dem=d};
+const has=(t,d)=>d.g.some(g=>g.every(y=>{y.r.lastIndex=0;return y.r.test(t)}));
+const hi=(t,d)=>{if(!d.g.length)return es(t);const a=[...t],f=a.map(x=>no(x)[0]||x).join('');const on=[];
  if(f.length!=t.length)return es(t);
- for(const y of ou(w).flat()){const x=y.replace(FIN,'');let i=-1;while((i=f.indexOf(x,i+1))>=0)if((!i||!/[a-z0-9]/.test(f[i-1]))&&(x==y||!/[a-z0-9]/.test(f[i+x.length]||' ')))for(let j=0;j<x.length;j++)on[i+j]=1}
+ for(const y of d.g.flat()){y.r.lastIndex=0;for(const m of f.matchAll(y.r))for(let j=m[1].length;j<m[0].length;j++)on[m.index+j]=1}
  let o='',k=0;a.forEach((x,i)=>{if(!!on[i]!=!!k){o+=k?'</mark>':'<mark>';k=!k}o+=es(x)});return o+(k?'</mark>':'')};
 
 const li=(m,w)=>`<div class="m${m.k?' cle':''}" id="${m.h}"><p>${nb(hi(m.t,w))}${m.w?`<span class="nv" title="Présentée comme nouvelle par : ${src[m.w]}">Nouveau</span>`:''}${m.o?` <a class="no" href="${m.p.c[m.ci].u}#proposition-${m.o}">Proposition ${m.o}</a>`:''}</p><div class="ic"><button data-l="${m.h}" title="Copier le lien" aria-label="Copier le lien : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3.500-3.500a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3.500 3.500a4 4 0 0 0 5.700 5.700L12 17"/></svg></button><button data-f="${es(m.id)}" title="Garder" aria-pressed="${F.has(m.id)}" aria-label="Garder : ${es(m.t)}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-5-6 5Z"/></svg></button></div></div>`;
-const words=()=>no($('q').value).replace(/(^|\s)intelligences? artificielles?(?=\s|$)/g,'$1ia').split(/\s+/).filter(Boolean);
+const words=()=>lire($('q').value);
+// « Vouliez-vous dire » : seulement pour un mot absent des huit programmes, vers le mot le plus proche (une faute, deux dans un mot long)
+const ecart=(a,b,x)=>{if(Math.abs(a.length-b.length)>x)return 9;let p,q=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const r=[i];for(let j=1;j<=b.length;j++){r[j]=Math.min(q[j]+1,r[j-1]+1,q[j-1]+(a[i-1]!=b[j-1]));if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])r[j]=Math.min(r[j],p[j-2]+1)}p=q;q=r}return q[b.length]};
+const proche=d=>{let s=d.q,ok=false;const V=VOC(),K=[...V.keys()];for(const y of d.g.flat()){const x=y.x;if(y.ok||x.length<4||/\d/.test(x)||K.some(k=>k.startsWith(x)&&V.get(k).n!=99))continue;
+  const mx=x.length>9?2:1;let b,bd=9,bn=0;for(const k of K){const n=V.get(k).n;if(k.length<4||x.length<8&&n<4)continue;const e=ecart(x,k,mx);if(e<=mx){const z=e+(k[0]!=x[0]?.5:0);if(z<bd||z==bd&&n>bn){b=k;bd=z;bn=n}}}
+  if(!b)return '';const i=no(s).indexOf(x);if(i<0||no(s).length!=s.length)return '';s=s.slice(0,i)+V.get(b).f+s.slice(i+x.length);ok=true}
+ return ok?s.trim():''};
 // Résultats d'une liste de thèmes ; max limite l'extrait affiché quand plusieurs candidats sont mélangés
 const res1=(L,w,max)=>{let tot=0,h='';for(const p of L)for(const c of p.c)for(const s of c.s){
-  const ms=s.m.filter(m=>(!neu||m.w)&&(!fav||F.has(m.id))&&(!w.length||has(no(m.t+' '+s.a+' '+c.a),w))),v=ms.slice(0,Math.max(0,max-tot));tot+=ms.length;
+  const ms=s.m.filter(m=>(!neu||m.w)&&(!fav||F.has(m.id))&&(!w.g.length||has(no(m.t+' '+s.a+' '+c.a),w))),v=ms.slice(0,Math.max(0,max-tot));tot+=ms.length;
   if(v.length)h+=`<section class="se" style="${tint(p.i)}"><h3>${hi(s.a,w)}</h3><a href="#${v[0].h}">${p.a} : voir le chapitre « ${c.a} »</a>${v.map(m=>li(m,w)).join('')}</section>`}return{h,tot}};
 // Repères d’un chapitre : la partie en cours de lecture dans le sommaire, et le retour en haut
 let fixe=-1;
@@ -4512,7 +4590,7 @@ const reperes=()=>{const t=$('toc'),A=[...t.querySelectorAll('[data-s]')],long=!
 {let f=0;const g=()=>{f||=requestAnimationFrame(()=>{f=0;reperes()})};addEventListener('scroll',g,{passive:true});addEventListener('resize',g);for(const e of ['wheel','touchmove','keydown'])addEventListener(e,()=>{fixe=-1},{passive:true})}
 $('remonter').onclick=()=>{fixe=-1;$('top').focus({preventScroll:true});scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 function draw(){
- const w=words(),res=!!(w.length||neu||fav),home=!part&&!res,tous=!who||fav,pi=P.findIndex(p=>p.id==part),cur=res?fil:part,ho=home&&!who;
+ const w=words(),res=!!(w.g.length||neu||fav),home=!part&&!res,tous=!who||fav,pi=P.findIndex(p=>p.id==part),cur=res?fil:part,ho=home&&!who;
  $('top').classList.toggle('home',home);$('intro').hidden=!!part;$('aff').hidden=$('idea').hidden=$('synthese').hidden=$('tout').hidden=!home||!who;$('choix').hidden=$('sujets').hidden=$('tq').hidden=$('ex').hidden=$('hc').hidden=!ho;$('top').classList.toggle('ac',ho);$('corps').hidden=home;$('tabs').hidden=home;$('new').hidden=who!='melenchon';
  const R=!res?[]:tous?cand.map(c=>({c,...res1(T.filter(p=>p.k==c.id),w,fil||fav?1e9:3)})):P.map(p=>({p,...res1([p],w,1e9)}));
  $('tabs').innerHTML=(res&&tous?[{id:'',a:'Tous les candidats'},...R.map(r=>({id:r.c.id,a:`${r.c.c} (${r.tot})`}))]:[{id:'',a:res?'Tous les thèmes':'Les six thèmes'},...P]).map(p=>`<button class="bt" data-p="${p.id}" aria-pressed="${p.id==cur}"${p.i>=0?` style="${tint(p.i)}"`:''}>${p.a}</button>`).join('');
@@ -4524,11 +4602,16 @@ function draw(){
  if(!res){const p=P[pi],c=p.c[chap]||p.c[chap=0],nm=c.s.reduce((a,s)=>a+s.m.length,0);
   $('toc').innerHTML=`<button aria-expanded="false"><span>${c.a}<small></small></span></button><div><b>${p.b}</b><ol>${p.c.map((x,i)=>`<li><a href="#${p.id}-${i+1}"${i==chap?' aria-current="page"':''}>${x.a}</a>${i==chap?`<ul>${x.s.map((s,j)=>`<li><a href="#${p.id}-${i+1}" data-s="${j}" aria-label="${s.a}, ${s.m.length} mesure${s.m.length>1?'s':''}">${s.a}<i>${s.m.length}</i></a></li>`).join('')}</ul>`:''}</li>`).join('')}</ol></div>`;$('toc').classList.remove('on');
   const nb=(i,t)=>p.c[i]?`<button class="bt" data-c="${i}">${t} : ${p.c[i].a}</button>`:'<span></span>';
-  $('liste').innerHTML=`<div class="ch"><h2>${c.a}</h2><p>${nm} mesure${nm>1?'s':''}. ${p.q.note}${P.some(x=>x!=p&&x.c.some(y=>y.u==c.u))?' Le reste de ce chapitre est classé dans un autre thème.':''} <a href="${c.u}">Lire le texte officiel</a></p></div>`+c.s.map((s,j)=>`<section class="se"><h3 id="s${j}">${s.a}</h3>${s.m.map(m=>li(m,[])).join('')}</section>`).join('')+`<div class="pas">${nb(chap-1,'Précédent')}${nb(chap+1,'Suivant')}</div>`;fixe=-1;reperes();return}
+  $('liste').innerHTML=`<div class="ch"><h2>${c.a}</h2><p>${nm} mesure${nm>1?'s':''}. ${p.q.note}${P.some(x=>x!=p&&x.c.some(y=>y.u==c.u))?' Le reste de ce chapitre est classé dans un autre thème.':''} <a href="${c.u}">Lire le texte officiel</a></p></div>`+c.s.map((s,j)=>`<section class="se"><h3 id="s${j}">${s.a}</h3>${s.m.map(m=>li(m,lire(''))).join('')}</section>`).join('')+`<div class="pas">${nb(chap-1,'Précédent')}${nb(chap+1,'Suivant')}</div>`;fixe=-1;reperes();return}
  const vus=R.filter(r=>!fil||(r.c||r.p).id==fil),tot=vus.reduce((a,r)=>a+r.tot,0);
- $('liste').innerHTML=vus.map(r=>r.tot?`<div${r.p?` style="${tint(r.p.i)}"`:''}><h2 class="grp">${r.c?r.c.n:r.p.b}</h2>${r.h}${r.c&&!fil&&!fav&&r.tot>3?`<button class="bt" data-k="${r.c.id}" style="margin-top:14px">Voir les ${nf(r.tot)} mesures : ${r.c.c}</button>`:''}</div>`:r.c&&!fil&&w.length&&tot?`<div><h2 class="grp">${r.c.n}</h2><p>Aucune mesure ne contient ces mots.</p></div>`:'').join('');
+ $('liste').innerHTML=vus.map(r=>r.tot?`<div${r.p?` style="${tint(r.p.i)}"`:''}><h2 class="grp">${r.c?r.c.n:r.p.b}</h2>${r.h}${r.c&&!fil&&!fav&&r.tot>3?`<button class="bt" data-k="${r.c.id}" style="margin-top:14px">Voir les ${nf(r.tot)} mesures : ${r.c.c}</button>`:''}</div>`:r.c&&!fil&&w.g.length&&tot?`<div><h2 class="grp">${r.c.n}</h2><p>Aucune mesure ne contient ces mots.</p></div>`:'').join('');
  $('etat').textContent=tot?`${nf(tot)} mesure${tot>1?'s':''} trouvée${tot>1?'s':''}${fil?(tous?' dans ce programme':' dans ce thème'):tous?' dans les huit programmes':' dans ce programme'}${/\S\s+ou\s+\S/i.test($('q').value)?', avec au moins un de ces mots dans la mesure ou ses titres : '+es($('q').value.trim().split(/\s+ou\s+/i).join(', ')):''}.`:fav&&!F.size?'Votre sélection est vide. Touchez le signet à côté d’une mesure pour la garder ici.':'Aucune mesure ne correspond. Essayez un mot plus court'+(fil?(tous?' ou un autre programme.':' ou un autre thème.'):'.');
- for(const p of new Set(w.map(pro).filter(Boolean)))$('etat').textContent+=' '+nb(p[2])}
+ const cite=x=>x.map(y=>'« '+y+' »').join(', '),aussi=[...w.pro].flatMap(i=>PRO[i].c).filter(y=>!w.pr.some(x=>no(y).startsWith(no(x).replace(/[sx]$/,''))));
+ if(w.g.length){if(w.saute&&!w.nom)$('etat').textContent+=' '+nb('Mots retenus : '+cite(w.pr)+'.');if(aussi.length)$('etat').textContent+=' '+nb((aussi.length>1?'Autres mots cherchés : ':'Autre mot cherché : ')+cite(aussi)+'.')}
+ if(!tot){const v=!w.nom&&w.g.length&&proche(w);bs=x=>`<button class="bt" data-v="${es(x)}">${es(x)}</button>`;
+  if(v){$('etat').textContent='Aucune mesure ne correspond.';$('liste').innerHTML=`<p>Vouliez-vous dire ${bs(v)}&nbsp;?</p>`}else if(w.g.length==1&&w.g[0].length>1){$('etat').textContent='Aucune mesure ne réunit tous ces mots.';$('liste').innerHTML=`<p>Chercher un seul mot&nbsp;: ${w.pr.map(bs).join(' ')}</p>`}}
+ if(w.nom&&!fav&&!tot)$('etat').textContent='';
+ if(w.nom&&!fav)$('liste').insertAdjacentHTML('afterbegin',cand.filter(c=>w.noms.has(c.id)).map(c=>`<p><a href="#${c.id}">Voir le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}${c.n}</a></p>`).join(''))}
 if($('don')){$('don').onclick=()=>$('aide').showModal();$('aide').onclick=e=>{if(e.target==$('aide')){const b=$('aide').getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('aide').close()}}}
 const show=v=>{document.body.dataset.v=v;if($('don')){$('don').hidden=!!who;$('aide').close()}for(const e of document.querySelectorAll('.v'))e.classList.toggle('on',e.id==v);
  for(const [n,h] of [['nav',who||(v=='mesures'?'accueil':v)],['sub',v=='mesures'?who:v]])for(const a of $(n).querySelectorAll('a')){const on=cible(a)==h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on&&n=='sub')$(n).scrollLeft=a.offsetLeft-60}
@@ -4552,7 +4635,7 @@ for(const e of ['popstate','hashchange'])addEventListener(e,aller);
 addEventListener('click',e=>{const a=e.target.closest('a[href^="#"],a[data-r]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
  if(a.dataset.s){$('toc').classList.remove('on');$('toc').querySelector('button').setAttribute('aria-expanded',false);fixe=+a.dataset.s;$('s'+a.dataset.s).scrollIntoView();reperes();return}nav(cible(a))});
 $('panel').onclick=e=>{const b=e.target.closest('button');if(b)nav(b.dataset.p)};
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(words().length||neu||fav){const x=$('tabs').scrollLeft;fil=b.dataset.p;draw();$('tabs').scrollLeft=x}else nav(b.dataset.p||who)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(words().g.length||neu||fav){const x=$('tabs').scrollLeft;fil=b.dataset.p;draw();$('tabs').scrollLeft=x}else nav(b.dataset.p||who)};
 // Exemples de l’accueil : tous donnent des résultats chez les huit candidats, sauf « Agriculture » et « Immigration » chez Glucksmann au 28/12/2026 ; « Environnement » grâce à ses mots proches (PRO)
 $('ex').innerHTML='<span>Par exemple :</span>'+['Agriculture','École','Environnement','Europe','Immigration','Impôt','Logement','Retraite','Salaire'].map(x=>`<button>${x}</button>`).join('');
 // Frise décorative en bas de l’accueil : les six illustrations, sans texte ni lien
@@ -4567,6 +4650,7 @@ const link=h=>location.origin+RAC+byH.get(h).p.k+'/#'+h;
 const copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);say(ok)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let k=false;try{k=document.execCommand('copy')}catch{}a.remove();say(k?ok:'Copie refusée par le navigateur : '+t.slice(0,120))}};
 $('liste').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.k){fil=b.dataset.k;draw();scrollTo(0,0);return}
+ if(b.dataset.v){$('q').value=b.dataset.v;fil='';draw();$('q').focus({preventScroll:true});scrollTo(0,0);return}
  if(b.dataset.c)return nav(part+'-'+(+b.dataset.c+1));
  if(b.dataset.l)return copy(link(b.dataset.l),'Lien de la mesure copié');
  const k=b.dataset.f;F.has(k)?F.delete(k):F.add(k);try{localStorage.setItem('selection-mesures',JSON.stringify([...F]))}catch{}
