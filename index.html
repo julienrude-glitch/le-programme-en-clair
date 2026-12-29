@@ -617,7 +617,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 # monde
 ## Immigration|immigration
 ### Entrées et séjour
-- Allonger la durée de résidence exigée pour le regroupement familial
+- Allonger la durée de résidence exigée pour le regroupement familial, et renforcer les conditions de logement et de ressources
 - Choisir l’immigration par un système à points
 - Faire voter des quotas migratoires par le Parlement, révisés tous les deux ans
 - Inscrire une « préférence travail » dans la Constitution
@@ -4051,7 +4051,7 @@ P Maintenu, sans acquisition automatique, et suspendu à Mayotte|251,227
 R Supprimé|137
 V Cité comme un fondement de la nation, sans mesure précise|=Chapitre 6|6
 ? Quelles règles pour le regroupement familial ?|regroupement-familial|monde|Il permet à un étranger installé en France de faire venir sa famille.
-A Une durée de résidence plus longue|195
+A Des conditions de résidence, de logement et de ressources renforcées|195
 L Des ressources et des tests d’intégration exigés|142
 P Suspendu pendant le quinquennat|249
 R Deux ans de présence et des ressources plus élevées|140
@@ -4115,8 +4115,10 @@ const col=[['#1d6b43','#1d6b43','#7fd0a0'],['#8a4b08','#8a4b08','#f0b26b'],['#a3
  tint=i=>`--c:light-dark(${col[i][1]},${col[i][2]})`;
 // Adresse stable d'une mesure, calculée sur son texte : elle change si le texte change
 const seen=new Set;
+// Mesures réécrites : texte actuel, puis texte d’origine, qui garde l’adresse déjà partagée
+const ORIG={'attal-monde|Allonger la durée de résidence exigée pour le regroupement familial, et renforcer les conditions de logement et de ressources':'attal-monde|Allonger la durée de résidence exigée pour le regroupement familial'};
 all.forEach((m,i)=>m.n=i+1);
-for(const p of T)for(const [ci,c] of p.c.entries())for(const s of c.s)for(const m of s.m){let h=2166136261;for(const x of m.id)h=Math.imul(h^x.codePointAt(),16777619)>>>0;
+for(const p of T)for(const [ci,c] of p.c.entries())for(const s of c.s)for(const m of s.m){let h=2166136261;for(const x of ORIG[m.id]||m.id)h=Math.imul(h^x.codePointAt(),16777619)>>>0;
  let k='m-'+h.toString(36);while(seen.has(k))k+='b';seen.add(k);m.h=k;m.p=p;m.ci=ci}
 let who='',part='',chap=0,neu=false,fav=false,fil='';
 const cnt=p=>p.c.reduce((a,c)=>a+c.s.reduce((b,s)=>b+s.m.length,0),0);
