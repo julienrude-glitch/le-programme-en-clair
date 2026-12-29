@@ -4420,7 +4420,7 @@ const setWho=k=>{who=k;if(k===deja)return;deja=k;
  // Toutes les mesures à la suite : même contenu que tout() dans pages.py
  $('tout').innerHTML=c?`<details><summary>Lire les ${nf(c.nb)} mesures ${c.de}${c.n} à la suite</summary>${T.filter(p=>p.k==k).map(p=>`<h2>${p.a}</h2>`+p.c.map((x,i)=>`<h3><a href="#${p.id}-${i+1}">${es(x.a)}</a></h3>`+x.s.map(s=>`<h4>${es(s.a)}</h4><ul>${s.m.map(m=>`<li>${es(nb(m.t))}</li>`).join('')}</ul>`).join('')).join('')).join('')}</details>`:''}
  P=T.filter(p=>p.k==k);const c=cand.find(c=>c.id==k);
- $('intro').innerHTML=c?`<h1 class="un">Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${nb(c.t)}. ${nf(c.nb)} mesures résumées, classées en six thèmes. Site officiel&nbsp;: ${c.src}.</p>`
+ $('intro').innerHTML=c?`<h1 class="un">Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${nb(c.t)}. ${nf(c.nb)} mesures résumées, classées en six thèmes.</p>`
   :`<h1 class="lg"><span class="ph" aria-hidden="true"></span><span>Le programme en clair</span></h1><p class="mi">Présidentielle 2027 : huit programmes résumés et classés. Site indépendant des campagnes.</p>`;
  $('q').placeholder='Chercher : retraite, loyer, IA, eau';$('q').setAttribute('aria-label',c?'Chercher dans les mesures de '+c.n:'Chercher dans les mesures des huit candidats');
  $('panel').innerHTML=P.map(p=>`<button class="af" data-p="${p.id}" style="background:${art[p.i][0]}"><span><b>${p.a}</b><small>${cnt(p)} mesures</small></span><img src="data:image/webp;base64,${art[p.i][1]}" width="400" height="460" alt=""></button>`).join('');

@@ -158,7 +158,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <nav id="sub" aria-label="Rubriques du candidat" hidden></nav>
 <div id="mes">
 <header class="band home" id="top" tabindex="-1">
-<div id="intro"><h1 class="un">Le programme de <span style="white-space:nowrap">Jean-Luc</span> Mélenchon</h1><p>« L’Avenir en commun », édition 2027, programme complet. Relevé du 26 décembre 2026. 1 066 mesures résumées, classées en six thèmes. Site officiel&nbsp;: melenchon2027.fr.</p></div>
+<div id="intro"><h1 class="un">Le programme de <span style="white-space:nowrap">Jean-Luc</span> Mélenchon</h1><p>« L’Avenir en commun », édition 2027, programme complet. Relevé du 26 décembre 2026. 1 066 mesures résumées, classées en six thèmes.</p></div>
 <h2 id="tq">Chercher dans les programmes</h2>
 <div class="row"><svg id="lp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="q" type="search" placeholder="Chercher : retraite, loyer, IA, eau" aria-label="Chercher dans toutes les mesures" autocomplete="off">
 <button class="bt" id="new" aria-pressed="false">Nouveautés</button><button class="bt" id="fav" aria-pressed="false">Ma sélection (0)</button></div>
@@ -4420,7 +4420,7 @@ const setWho=k=>{who=k;if(k===deja)return;deja=k;
  // Toutes les mesures à la suite : même contenu que tout() dans pages.py
  $('tout').innerHTML=c?`<details><summary>Lire les ${nf(c.nb)} mesures ${c.de}${c.n} à la suite</summary>${T.filter(p=>p.k==k).map(p=>`<h2>${p.a}</h2>`+p.c.map((x,i)=>`<h3><a href="#${p.id}-${i+1}">${es(x.a)}</a></h3>`+x.s.map(s=>`<h4>${es(s.a)}</h4><ul>${s.m.map(m=>`<li>${es(nb(m.t))}</li>`).join('')}</ul>`).join('')).join('')).join('')}</details>`:''}
  P=T.filter(p=>p.k==k);const c=cand.find(c=>c.id==k);
- $('intro').innerHTML=c?`<h1 class="un">Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${nb(c.t)}. ${nf(c.nb)} mesures résumées, classées en six thèmes. Site officiel&nbsp;: ${c.src}.</p>`
+ $('intro').innerHTML=c?`<h1 class="un">Le programme ${/^[ÉAEIOU]/.test(c.pre)?'d’':'de '}<span style="white-space:nowrap">${c.pre}</span> ${c.c}</h1><p>${nb(c.t)}. ${nf(c.nb)} mesures résumées, classées en six thèmes.</p>`
   :`<h1 class="lg"><span class="ph" aria-hidden="true"></span><span>Le programme en clair</span></h1><p class="mi">Présidentielle 2027 : huit programmes résumés et classés. Site indépendant des campagnes.</p>`;
  $('q').placeholder='Chercher : retraite, loyer, IA, eau';$('q').setAttribute('aria-label',c?'Chercher dans les mesures de '+c.n:'Chercher dans les mesures des huit candidats');
  $('panel').innerHTML=P.map(p=>`<button class="af" data-p="${p.id}" style="background:${art[p.i][0]}"><span><b>${p.a}</b><small>${cnt(p)} mesures</small></span><img src="data:image/webp;base64,${art[p.i][1]}" width="400" height="460" alt=""></button>`).join('');
