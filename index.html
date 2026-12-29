@@ -47,6 +47,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 .col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:26px 36px;margin-top:26px}.col>details{border-top:3px solid var(--c);padding-top:12px}.col h3{font-size:22px}.col summary{display:flex;justify-content:space-between;align-items:baseline;gap:12px;cursor:pointer;list-style:none;margin-bottom:6px}.col summary::-webkit-details-marker{display:none}.col summary span{color:var(--soft);font-size:15px;white-space:nowrap;margin-left:auto}.col summary::after{content:"+";font-size:24px;line-height:1;color:var(--c);width:18px;text-align:center;align-self:center}.col [open]>summary::after{content:"–"}
 #qui{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}#qui p{flex-basis:100%;max-width:none;text-align:left;color:var(--soft)}.col ul{list-style:none;margin:0;padding:0}.col li a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.42}.col li a:hover{text-decoration:underline}.col .tt{display:inline-block;padding:12px 0;color:var(--c)}
 .no{font-size:14px;color:var(--soft);white-space:nowrap;margin-left:4px}.se>h3+.th{color:var(--c)}
+#synthese{padding-block:6px 34px}#synthese h2{font-size:clamp(24px,2.6vw,32px)}#synthese p{max-width:none;margin-top:12px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}#synthese b{color:var(--c)}#synthese .pt{font-size:15px}.rn{display:inline-block;margin-left:2px;padding:1px 4px;min-width:22px;text-align:center;font-size:13px;line-height:20px;border-radius:6px;background:var(--sun);text-decoration:none;hyphens:none;-webkit-hyphens:none}.rn:hover{text-decoration:underline}
 #top{padding-bottom:0}#top p{margin-top:10px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}#top:not(.home) .row{margin-top:0}
 .row input{flex:1 1 240px;height:46px;padding:0 14px;border:1px solid var(--soft);background:var(--field);border-radius:12px}
@@ -167,6 +168,7 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <div id="aff"><div class="panel" id="panel"></div></div>
 </header>
 <div class="band" id="idea" role="group" aria-label="Recherches fréquentes"></div>
+<section class="band" id="synthese" hidden></section>
 <section class="band" id="tout" hidden></section>
 <section class="band" id="sujets" hidden><h2>Comparer les candidats sur un sujet</h2><a class="co" href="#comparer">Comparer</a><div id="frise" aria-hidden="true"></div></section>
 <main class="band" id="corps" hidden><nav id="toc" aria-label="Sommaire du thème"></nav><div><p id="etat" aria-live="polite"></p>
@@ -308,6 +310,8 @@ p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}button,input
 <p>Ces textes n’en sont pas au même stade&nbsp;: programme complet, publication en cours, plans thématiques ou programme d’un parti. L’accueil et la page de chaque programme indiquent ce stade et sa date. Une absence peut donc venir d’une page qui n’est pas encore publiée.</p>
 <p>L’onglet «&nbsp;Ce qui fait débat&nbsp;» résume des critiques et des objections, avec leurs sources. En reprendre une ne veut pas dire que ce site la partage. L’onglet «&nbsp;Pourquoi voter&nbsp;» défend la participation, pas un programme.</p>
 <p>Ce site porte sur les idées et les programmes. Il ne traite pas d’affaires judiciaires.</p>
+<h3>Les synthèses</h3>
+<p>La page de chaque candidat propose une synthèse, rédigée avec l’aide d’une intelligence artificielle à partir des seules mesures du site, puis relue. Le plan est le même pour les huit&nbsp;: deux phrases par thème, puis ce qui manque. Le choix des mesures est fait par le site&nbsp;: d’abord les sujets des 24 questions de la page Comparer, puis des mesures chiffrées ou qui changent une règle. D’autres choix étaient possibles.</p>
 <h3>Les réponses en bref</h3>
 <p>La page Comparer pose les mêmes questions aux huit textes, quatre par thème. Le choix des questions est fait par le site, et il oriente forcément la comparaison. Nous avons retenu des questions précises auxquelles au moins trois des huit textes répondent. Chaque réponse est un résumé et mène à la mesure d’origine&nbsp;; aucune n’est déduite du reste du programme ni de déclarations publiques.</p>
 <p>«&nbsp;Non précisé&nbsp;» veut dire que nous n’avons pas trouvé de réponse dans les textes lus. Cela ne veut dire ni «&nbsp;contre&nbsp;» ni «&nbsp;sans avis&nbsp;», et un passage a pu nous échapper. Les programmes encore incomplets ont naturellement plus de cases vides. Pour David Lisnard, les réponses viennent du programme de son parti&nbsp;: ses annonces de campagne peuvent en différer.</p>
@@ -4075,6 +4079,120 @@ L Clauses miroirs pour les produits agricoles|12
 M Accords suspendus|939,484
 R Importations plus contrôlées, réciprocité exigée|39
 </script>
+<script type="text/plain" id="syn">
+@ attal
+ecologie|Le texte vise à réduire de moitié les émissions de gaz à effet de serre en dix ans, avec six réacteurs EPR2 supplémentaires.|8,11
+ecologie|Il prévoit aussi de multiplier par cinq les capacités de géothermie d’ici 2035 et de créer un bouclier tarifaire sur l’eau.|15,0
+economie|Le texte propose de supprimer la CSG sur les revenus d’activité et de n’augmenter aucun impôt pendant cinq ans.|29,72
+economie|Il vise zéro déficit public en 2037, inscrit une règle d’or budgétaire dans la Constitution et supprime 100 000 postes dans l’État et les collectivités.|67,68,75
+social|L’âge légal de départ à la retraite serait supprimé : seule compterait la durée de cotisation.|44
+social|Le texte prévoit une garantie universelle des loyers, le versement automatique des pensions alimentaires et l’interdiction des réseaux sociaux aux moins de 15 ans.|94,86,90
+futur|Les enseignants recevraient 200 à 500 euros nets de plus par mois, et le redoublement serait rétabli.|109,99
+futur|Le texte veut garantir une réponse médicale en 48 heures et investir 200 milliards d’euros dans l’IA et l’innovation.|121,138
+democratie|Le texte prévoit une journée de référendums chaque année et une Assemblée réduite à 350 députés.|185,189
+democratie|Il crée une comparution immédiate pour les mineurs, sans excuse de minorité automatique, et déploie 47 000 réservistes sur la voie publique.|148,149,180
+monde|Le texte propose une immigration choisie par un système à points, avec des quotas votés par le Parlement.|196,197
+monde|Il porte l’effort de défense à 3,5 % du PIB en 2035, refuse l’accord avec le Mercosur et veut construire les « États-Unis d’Europe ».|203,59,210
+fin|Ce programme est en cours de publication : ce résumé s’arrête au 24 décembre 2026. Sur les 24 questions de Comparer, nous n’avons pas trouvé de réponse à 10 d’entre elles, dont le « zéro artificialisation nette », les pesticides et l’impôt sur la fortune.|
+@ glucksmann
+ecologie|Le texte veut investir 200 milliards d’euros d’argent public dans l’écologie en cinq ans et au moins doubler les capacités d’énergie renouvelable d’ici 2035.|2,17
+ecologie|Il garde le nucléaire, prévoit des chèques énergie de 200 et 500 euros et la location d’un million de voitures électriques à 100 euros par mois.|36,9,10,12
+economie|Le texte propose une contribution exceptionnelle sur les patrimoines de plus de 100 millions d’euros, pour 50 milliards d’euros.|37
+economie|Il augmente les salaires nets inférieurs à 4 000 euros de 85 à 150 euros par mois, en taxant les héritages de plus de 2 millions d’euros par héritier.|39,41
+social|Le texte contient trois mesures sur ce thème.|48,49,50
+social|Elles prévoient une réforme des retraites tenant compte de la pénibilité et des carrières hachées, sans âge précisé, le retour de logements vacants sur le marché et une loi contre les violences sexuelles.|48,49,50
+futur|Le texte augmente le salaire de tous les enseignants, jusqu’à 25 % en milieu de carrière, ne supprime aucun poste et abroge Parcoursup.|51,52,54
+futur|Il rend obligatoire un service civique de dix mois et crée un fonds souverain pour l’IA.|58,61
+democratie|Le texte propose d’instaurer la proportionnelle et de redéployer 100 000 agents publics auprès des usagers grâce à l’IA.|68,69
+democratie|Il veut plus de policiers sur le terrain, plus d’enquêteurs contre le trafic de drogue et un milliard d’euros pour la sécurité civile.|70,71,72
+monde|Le texte veut sortir des logiques de libre-échange et imposer des mesures miroirs dans les accords commerciaux.|73,74
+monde|Il prévoit aussi de tenir les engagements de solidarité financière envers les pays du Sud.|75
+fin|Ce programme est en cours de publication : ces premières propositions portent surtout sur l’écologie, et nous n’y avons trouvé aucune mesure sur la santé, l’immigration ou l’agriculture. Sur les 24 questions de Comparer, nous n’avons pas trouvé de réponse à 17 d’entre elles, dont le « zéro artificialisation nette », les pesticides et le déficit public.|
+@ le-pen
+ecologie|Le texte propose de ramener de 20 % à 5,5 % la TVA sur toutes les énergies, carburants compris.|0
+ecologie|Il maintient l’objectif de neutralité carbone en 2050, fonde le prix de l’électricité sur le nucléaire et l’hydraulique et autorise de nouveau la recherche d’hydrocarbures.|6,2,14
+economie|Le texte prévoit 140 milliards d’euros d’économies nettes en 2032 et une dette ramenée de 121 % à 112 % du PIB.|15,17
+economie|Il baisse les impôts d’au moins 30 milliards d’euros nets et remplace l’IFI par un impôt sur la fortune financière.|23,29
+social|Le texte abroge la réforme des retraites d’Emmanuel Macron et calcule les droits selon l’âge du premier emploi stable, avec au moins 160 trimestres.|46,47,48
+social|Il crée une capitalisation obligatoire et réserve aux Français la priorité pour le logement social et les APL.|57,60
+futur|Le texte veut remettre la lecture au centre de l’école et placer une infirmière scolaire dans chaque établissement.|89,87
+futur|Il affecte une part des économies aux soins dentaires, optiques et auditifs et rend le permis gratuit pour les jeunes au casier judiciaire vierge.|88,86
+democratie|Le texte rétablit les peines planchers et abaisse la majorité pénale à 16 ans.|92,98
+democratie|Il propose d’élire les députés à la proportionnelle avec une prime majoritaire et d’inscrire la « priorité nationale » dans la Constitution.|102,105
+monde|Le texte prévoit un référendum sur l’immigration dès l’élection et la fin du droit du sol.|134,135
+monde|Il plafonne à 5 milliards d’euros par an la contribution nette à l’Union européenne, refuse tout élargissement et respecte le budget de défense déjà voté.|138,140,152
+fin|Il n’y a pas encore de programme complet : ce résumé s’appuie sur des plans thématiques et des discours, relevés le 26 décembre 2026. Sur les 24 questions de Comparer, nous n’avons pas trouvé de réponse à 9 d’entre elles, dont l’éolien et le solaire, les pesticides et le nombre de fonctionnaires.|
+@ lisnard
+ecologie|Le texte propose de prolonger les réacteurs nucléaires jusqu’à 60 ans, d’en construire de nouveaux et de mettre fin aux dérogations pour les énergies renouvelables.|0,1,2
+ecologie|Il taxe la pollution sans hausse du total des prélèvements et supprime les règles agricoles plus strictes que celles de l’Europe.|6,11
+economie|Le texte veut réduire la dépense publique de 8 points de PIB en dix ans et inscrire dans la Constitution une règle limitant les déficits, sauf pour l’investissement.|30,29
+economie|Il fait passer 450 000 fonctionnaires des bureaux au terrain et crée un contrat de travail unique pour les nouvelles embauches.|34,49
+social|Le texte porte d’abord l’âge légal de la retraite à 65 ans et remplace peu à peu une part des autres régimes par une capitalisation obligatoire.|57,59
+social|Il abroge l’obligation de logements sociaux de la loi SRU et rétablit les allocations familiales.|64,67
+futur|Le texte propose de supprimer la carte scolaire, de créer un « crédit scolarité » égal pour le public et le privé et d’augmenter le salaire des enseignants de 20 % en cinq ans.|69,70,82
+futur|Il double le nombre d’étudiants en médecine d’ici 2030 et supprime les agences régionales de santé.|96,91
+democratie|Le texte abaisse la majorité pénale à 16 ans et rétablit des peines planchers pour les récidivistes.|114,112
+democratie|Il propose de remplacer départements et régions par 40 à 50 provinces, après référendum.|134
+monde|Le texte veut diviser par huit le nombre de titres de séjour et mettre fin au droit du sol automatique.|140,143
+monde|Il propose de négocier un traité de démocratisation de l’Europe et, en dernier recours, de sortir de la Convention européenne des droits de l’homme.|158,154
+fin|Ce texte est celui de son parti, Nouvelle Énergie : le programme de campagne, attendu en janvier 2027, peut en différer. Sur les 24 questions de Comparer, nous n’avons pas trouvé de réponse à 3 d’entre elles : le « zéro artificialisation nette », l’impôt sur la fortune et la durée du travail.|
+@ melenchon
+ecologie|Le texte propose d’inscrire dans la Constitution la « règle verte » : ne pas prélever sur la nature plus qu’elle ne peut reconstituer.|0
+ecologie|Il vise 100 % d’énergies renouvelables en 2060 au plus tard, ferme progressivement les centrales nucléaires et isole au moins 700 000 logements par an.|94,96,105
+economie|Le texte porte le Smic à 1 700 euros nets, indexe les salaires sur l’inflation et bloque les prix des produits de première nécessité.|200,174
+economie|Il rétablit l’ISF, fait passer l’impôt sur le revenu de 5 à 14 tranches et suspend la règle européenne des 3 % de déficit.|182,180,942
+social|Le texte propose la retraite à 60 ans à taux plein pour 40 annuités et une garantie de revenu de 1 337 euros par mois pour une personne seule.|298,253
+social|Il rembourse à 100 % les soins prescrits et rétablit les 35 heures effectives.|305,269
+futur|Le texte supprime Parcoursup, rend l’école publique gratuite, cantine et transport compris, et crée une conscription citoyenne écologique de neuf mois.|556,498,568
+futur|Il régule l’installation des médecins et légalise le cannabis sous monopole d’État.|649,664
+democratie|Le texte convoque une Constituante pour passer à la 6e République et crée un référendum d’initiative citoyenne, qui permettrait aussi de révoquer des élus.|783,767
+democratie|Il rétablit la police de proximité et démantèle la BAC et la BRAV-M.|845
+monde|Le texte prévoit de quitter le commandement intégré de l’OTAN, puis l’organisation par étapes, et de négocier de nouveaux traités européens, soumis à référendum.|960,948
+monde|Il facilite l’accès aux visas, garantit le droit du sol pour les enfants nés en France et consacre 0,7 % du revenu national à l’aide au développement.|1020,433,1039
+fin|Ce programme est complet ; son chiffrage détaillé est attendu début 2027. Sur les 24 questions de Comparer, nous n’avons pas trouvé de réponse à 2 d’entre elles : les peines planchers et le regroupement familial.|
+@ philippe
+ecologie|Le texte prévoit huit réacteurs EPR en plus des six déjà prévus, avec des énergies renouvelables là où elles sont efficaces.|0,1
+ecologie|Il crée un fonds d’adaptation au climat de 2 milliards d’euros par an et vise 20 % de fret ferroviaire en fin de quinquennat.|10,7
+economie|Le texte ramène le déficit sous 2,5 % de la richesse nationale en fin de quinquennat, avec près de 150 milliards d’euros d’économies et 250 000 postes de fonctionnaires en moins.|59,60,63
+economie|Il baisse de 50 milliards d’euros les impôts de production et supprime autant d’aides aux entreprises.|39
+social|Le texte porte progressivement l’âge de départ à la retraite à 65 ans et étend la capitalisation collective à tous les salariés.|68,74
+social|Il verse une allocation familiale de 350 euros par mois dès le premier enfant, dégressive selon le revenu, et prévoit 4 millions de logements en dix ans.|79,98
+futur|Le texte augmente le salaire des enseignants de 20 % en moyenne et laisse chaque université choisir son mode de sélection.|127,148
+futur|Il forme 14 000 médecins par an et leur impose au moins une semaine de solidarité annuelle.|153,152
+democratie|Le texte crée un « état d’urgence narco » limité dans le temps et rétablit des peines planchers pour les violences graves.|199,212
+democratie|Il prévoit 30 000 places de prison pour les courtes peines et suspend toute immigration à Mayotte pendant le quinquennat.|215,225
+monde|Le texte veut diviser par deux l’immigration légale et suspendre le regroupement familial pendant le quinquennat.|247,249
+monde|Il rétablit un service national obligatoire, militaire ou civil, pour 600 000 jeunes par an et soutient l’entrée de l’Ukraine dans l’OTAN.|264,270
+fin|Ce texte est une première version : une suite est annoncée pour janvier 2027. Sur les 24 questions de Comparer, nous n’avons pas trouvé de réponse à 6 d’entre elles, dont le « zéro artificialisation nette », les pesticides et le quota de logements sociaux.|
+@ retailleau
+ecologie|Le texte prévoit six réacteurs EPR2, puis huit de plus si les coûts et les délais sont tenus, et la fin des aides à l’éolien et aux nouvelles installations solaires.|1,5
+ecologie|Il supprime l’Office français de la biodiversité et reconnaît les autorisations européennes de pesticides sans nouvelle évaluation.|12,13
+economie|Le texte prévoit 197 milliards d’euros d’économies d’ici 2032, un déficit ramené à 2,2 % et 400 000 départs non remplacés dans l’État.|46,47,48
+economie|Il baisse les cotisations de 30 milliards d’euros et remplace le RSA par un revenu de 300 euros, plus 250 euros contre 15 heures d’activité.|22,25
+social|Le texte permet un départ à la retraite dès 63 ans, avec le taux plein garanti à 65 ans, et ouvre un compte de capital retraite à chaque salarié.|51,56
+social|Il verse 240 euros par mois et par enfant, sous conditions, et supprime l’encadrement des loyers.|58,76
+futur|Le texte supprime la carte scolaire et met fin au collège unique.|89,92
+futur|Il augmente le salaire des professeurs de 135 euros nets par mois en début de carrière et porte les frais d’inscription en licence à environ 1 000 euros.|96,104
+democratie|Le texte ouvre le référendum à tous les sujets législatifs et abaisse à 2,5 millions de signatures le seuil du référendum d’initiative partagée.|125,127
+democratie|Il inscrit dans la Constitution la laïcité, les racines judéo-chrétiennes de la France et le droit à la sécurité.|128,129
+monde|Le texte supprime le droit du sol sous toutes ses formes et limite l’immigration de travail par un système à points.|137,138
+monde|Il porte la rétention jusqu’à 24 mois et attend cinq ans avant d’ouvrir les aides sociales aux étrangers.|147,143
+fin|Ce projet est en cours de publication : six pages du site officiel étaient encore sans mesures au 26 décembre 2026, dont Santé, Sécurité et Justice. Sur les 24 questions de Comparer, nous n’avons pas trouvé de réponse à 6 d’entre elles, dont l’impôt sur la fortune, l’installation des médecins et les peines planchers.|
+@ villepin
+ecologie|Le texte propose un prix du carbone, un litre de carburant encadré entre 1,75 et 2,50 euros et six réacteurs EPR2 après évaluation de tous les coûts.|0,2
+ecologie|Il réduit de moitié l’usage des phytosanitaires d’ici 2030 et place 15 % du territoire en protection forte.|20,21
+economie|Le texte vise un déficit public de 2,9 % en 2031 et un nombre stable de fonctionnaires.|43,206
+economie|Il rétablit un impôt sur la fortune proche du barème de 2016 et transfère en dix ans plus de 200 milliards d’euros de cotisations vers la CSG.|46,52
+social|Le texte renvoie la réforme des retraites à un an de concertation et prévoit trois étages obligatoires, dont une capitalisation publique.|102,103
+social|Il prévoit 500 000 logements par an, des bourses remboursables de 400 euros par mois pour les 18-25 ans et une loi-cadre contre la pauvreté.|74,97,86
+futur|Le texte vise 20 % de dépense en plus par élève en dix ans et une hausse d’au moins 10 % pour les métiers pédagogiques.|143,144
+futur|Il plafonne le reste à charge annuel selon le revenu et porte la recherche à 3 % du PIB.|137,161
+democratie|Le texte abaisse le droit de vote à 16 ans, crée un référendum citoyen sur pétition et rend le vote obligatoire, sans sanction.|218,217,219
+democratie|Il crée environ 75 brigades contre le narcotrafic et consacre 3 milliards d’euros par an à la lutte contre les violences faites aux femmes et aux enfants.|209,211
+monde|Le texte définit la politique migratoire après un an de concertation et augmente fortement les réadmissions de personnes sous obligation de quitter le territoire.|236,233
+monde|Il prépare une loi militaire visant 3,5 % du PIB, selon la croissance, et porte l’aide au développement à 0,7 % du PIB.|230,254
+fin|Ce programme est complet et compte 258 propositions. Sur les 24 questions de Comparer, nous n’avons pas trouvé de réponse à 6 d’entre elles, dont le quota de logements sociaux, le RSA et la carte scolaire.|
+</script>
 <script>{
 const $=i=>document.getElementById(i),B='https://melenchon2027.fr/programme/livre/';
 const art=`#17703d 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
@@ -4153,7 +4271,11 @@ const setWho=k=>{who=k;if(k===deja)return;deja=k;
   :`<h1 class="lg"><span class="ph" aria-hidden="true"></span><span>Le programme en clair</span></h1><p class="mi">Présidentielle 2027 : huit programmes résumés et classés. Site indépendant des campagnes.</p>`;
  $('q').placeholder='Chercher : retraite, loyer, IA, eau';$('q').setAttribute('aria-label',c?'Chercher dans les mesures de '+c.n:'Chercher dans les mesures des huit candidats');
  $('panel').innerHTML=P.map(p=>`<button class="af" data-p="${p.id}" style="background:${art[p.i][0]}"><span><b>${p.a}</b><small>${cnt(p)} mesures</small></span><img src="data:image/webp;base64,${art[p.i][1]}" width="400" height="460" alt=""></button>`).join('');
+ $('synthese').innerHTML=c?synth(c):'';
  $('sub').hidden=!c;$('sub').innerHTML=c?`<b>${c.n}</b>`+c.tabs.map(([h,t])=>`<a href="#${h}">${t}</a>`).join(''):''};
+// Synthèse de chaque candidat : phrases de syntheses.txt, chaque numéro mène à la mesure d'origine ; même texte que syn() dans pages.py
+const SY={};{let k;for(const l of $('syn').textContent.trim().split('\n')){if(l[0]=='@'){SY[k=l.slice(2)]=[];continue}const [t,a,r]=l.split('|');SY[k].push({t,a,r:r?r.split(',').map(Number):[]})}}
+const synth=c=>{const L=all.filter(m=>m.p.k==c.id);let n=0;return'<h2>Synthèse</h2>'+[...ids,'fin'].map((t,i)=>`<p${t=='fin'?'':` style="${tint(i)}"`}><b>${t=='fin'?'Ce qui manque':TH[t]}.</b> `+SY[c.id].filter(x=>x.t==t).map(x=>es(nb(x.a))+x.r.map(j=>`<a class="rn" href="#${L[j].h}" title="${es(L[j].t)}" aria-label="Mesure ${++n} : ${es(L[j].t)}">${n}</a>`).join('')).join(' ')+'</p>').join('')+'<p class="pt">Chaque numéro mène à la mesure d’origine. Synthèse rédigée avec l’aide d’une IA à partir des mesures du site. Elle ne remplace ni les textes officiels, ni votre esprit critique.</p>'};
 // Comparaison : sujets et mesures choisis dans comparer.txt
 const par=Object.fromEntries([...'AGNLMPRV'].map((x,i)=>[x,cand[i]])),SU=[];
 for(const c of cand)c.m=all.filter(m=>m.p.k==c.id);
@@ -4219,7 +4341,7 @@ const reperes=()=>{const t=$('toc'),A=[...t.querySelectorAll('[data-s]')],long=!
 $('remonter').onclick=()=>{fixe=-1;$('top').focus({preventScroll:true});scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
 function draw(){
  const w=words(),res=!!(w.length||neu||fav),home=!part&&!res,tous=!who||fav,pi=P.findIndex(p=>p.id==part),cur=res?fil:part,ho=home&&!who;
- $('top').classList.toggle('home',home);$('intro').hidden=!!part;$('aff').hidden=$('idea').hidden=$('tout').hidden=!home||!who;$('choix').hidden=$('sujets').hidden=$('tq').hidden=$('ex').hidden=$('hc').hidden=!ho;$('top').classList.toggle('ac',ho);$('corps').hidden=home;$('tabs').hidden=home;$('new').hidden=who!='melenchon';
+ $('top').classList.toggle('home',home);$('intro').hidden=!!part;$('aff').hidden=$('idea').hidden=$('synthese').hidden=$('tout').hidden=!home||!who;$('choix').hidden=$('sujets').hidden=$('tq').hidden=$('ex').hidden=$('hc').hidden=!ho;$('top').classList.toggle('ac',ho);$('corps').hidden=home;$('tabs').hidden=home;$('new').hidden=who!='melenchon';
  const R=!res?[]:tous?cand.map(c=>({c,...res1(T.filter(p=>p.k==c.id),w,fil||fav?1e9:3)})):P.map(p=>({p,...res1([p],w,1e9)}));
  $('tabs').innerHTML=(res&&tous?[{id:'',a:'Tous les candidats'},...R.map(r=>({id:r.c.id,a:`${r.c.c} (${r.tot})`}))]:[{id:'',a:res?'Tous les thèmes':'Les six thèmes'},...P]).map(p=>`<button class="bt" data-p="${p.id}" aria-pressed="${p.id==cur}"${p.i>=0?` style="${tint(p.i)}"`:''}>${p.a}</button>`).join('');
  const on=$('tabs').querySelector('[aria-pressed=true]');if(on&&!home)$('tabs').scrollLeft=on.offsetLeft-$('tabs').offsetLeft-60;
